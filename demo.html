@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Demo: a missed enquiry, rescued — Zen Automation" data-title-hu="Demó: egy kihagyott megkeresés megmentése — Zen Automation" data-desc-en="A step-by-step sample of how Zen Automation turns a missed call into a booked appointment. All names, times and messages are made-up sample data." data-desc-hu="Lépésről lépésre bemutatjuk, hogyan lesz egy kihagyott hívásból lefoglalt időpont a Zen Automationnal. Minden név, időpont és üzenet kitalált mintaadat.">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo: a missed enquiry, rescued — Zen Automation</title>
+  <meta name="description" content="A step-by-step sample of how Zen Automation turns a missed call into a booked appointment. All names, times and messages are made-up sample data.">
+  <meta name="theme-color" content="#1F4D3D">
+  <script>
+    (function () {
+      var l = "en";
+      try {
+        var q = new URLSearchParams(location.search).get("lang");
+        var s = localStorage.getItem("zen-lang");
+        var b = (navigator.language || "").toLowerCase().indexOf("hu") === 0 ? "hu" : "en";
+        l = (q === "hu" || q === "en") ? q : ((s === "hu" || s === "en") ? s : b);
+      } catch (e) {}
+      document.documentElement.setAttribute("lang", l);
+      document.documentElement.setAttribute("data-lang", l);
+      document.documentElement.classList.add("has-js");
+    })();
+  </script>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main"><span data-lang="en">Skip to content</span><span data-lang="hu">Ugrás a tartalomra</span></a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" alt="" width="34" height="34">
+        <span>Zen Automation</span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary" data-aria-en="Primary" data-aria-hu="Fő navigáció">
+        <ul class="nav-list">
+          <li><a href="index.html"><span data-lang="en">Home</span><span data-lang="hu">Főoldal</span></a></li>
+          <li><a href="services.html"><span data-lang="en">Services</span><span data-lang="hu">Szolgáltatások</span></a></li>
+          <li><a href="who-we-help.html"><span data-lang="en">Who we help</span><span data-lang="hu">Kinek segítünk</span></a></li>
+          <li><a href="demo.html" aria-current="page"><span data-lang="en">Demo</span><span data-lang="hu">Demó</span></a></li>
+          <li><a href="pricing.html"><span data-lang="en">Pricing</span><span data-lang="hu">Árak</span></a></li>
+          <li><a href="about.html"><span data-lang="en">About</span><span data-lang="hu">Rólunk</span></a></li>
+          <li><a href="contact.html"><span data-lang="en">Contact</span><span data-lang="hu">Kapcsolat</span></a></li>
+        </ul>
+        <div class="nav-panel-cta">
+          <a class="btn btn--primary btn--block" href="https://wa.me/36705342407?text=Hello%20Zen%20Automation%2C%20I%20would%20like%20a%20free%20enquiry%20check%20for%20my%20business." data-wa-en="Hello Zen Automation, I would like a free enquiry check for my business." data-wa-hu="Üdvözlöm! Ingyenes megkeresés-ellenőrzést szeretnék kérni a vállalkozásom számára." target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            <span data-lang="en">Ask for a free enquiry check</span><span data-lang="hu">Kérek egy ingyenes megkeresés-ellenőrzést</span>
+          </a>
+          <p class="nav-panel-contact"><span data-lang="en">or email </span><span data-lang="hu">vagy e-mail: </span><a href="mailto:ramwanikirtan@gmail.com?subject=Free%20enquiry%20check" data-mail-en="Free enquiry check" data-mail-hu="Ingyenes megkeresés-ellenőrzés">ramwanikirtan@gmail.com</a></p>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language" data-aria-en="Language" data-aria-hu="Nyelv">
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-set-lang="hu" aria-pressed="false">HU</button>
+        </div>
+        <a class="btn btn--primary btn--small header-cta" href="https://wa.me/36705342407?text=Hello%20Zen%20Automation%2C%20I%20would%20like%20a%20free%20enquiry%20check%20for%20my%20business." data-wa-en="Hello Zen Automation, I would like a free enquiry check for my business." data-wa-hu="Üdvözlöm! Ingyenes megkeresés-ellenőrzést szeretnék kérni a vállalkozásom számára." target="_blank" rel="noopener">
+          <span data-lang="en">Free enquiry check</span><span data-lang="hu">Ingyenes ellenőrzés</span>
+        </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" data-aria-en="Menu" data-aria-hu="Menü">
+          <span class="nav-toggle-box" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="container">
+        <div class="stack">
+          <p class="eyebrow"><span data-lang="en">Demo</span><span data-lang="hu">Demó</span></p>
+          <h1><span data-lang="en">One missed call, rescued.</span><span data-lang="hu">Egy kihagyott hívás, megmentve.</span></h1>
+          <p class="lead"><span data-lang="en">A made-up walkthrough for a sample garage on a busy Friday evening. Follow one enquiry from the missed call to the booked job &mdash; and see exactly where the owner steps in.</span><span data-lang="hu">Kitalált végigvezetés egy minta-autószervizről egy forgalmas péntek estén. Kövessen végig egy megkeresést a kihagyott hívástól a lefoglalt munkáig &ndash; és nézze meg, pontosan hol lép be a tulajdonos.</span></p>
+        </div>
+
+        <div class="notice demo-notice">
+          <span class="badge"><span data-lang="en">Sample data</span><span data-lang="hu">Mintaadatok</span></span>
+          <p><span data-lang="en"><strong>All of this is made up.</strong> Every business name, person, time and message on this page is invented to show how the flow works. This is not a real customer, result or testimonial.</span><span data-lang="hu"><strong>Minden itt kitalált adat.</strong> Az oldalon szereplő cégnevek, személyek, időpontok és üzenetek mind kitaláltak, csak a folyamat bemutatására szolgálnak. Ez nem valódi ügyfél, eredmény vagy vélemény.</span></p>
+        </div>
+
+        <div class="demo-meta">
+          <div class="demo-meta-item">
+            <span class="demo-meta-label"><span data-lang="en">Sample business</span><span data-lang="hu">Minta-vállalkozás</span></span>
+            <span class="demo-meta-value"><span data-lang="en">Sample Garage</span><span data-lang="hu">Minta Autószerviz</span></span>
+          </div>
+          <div class="demo-meta-item">
+            <span class="demo-meta-label"><span data-lang="en">Situation</span><span data-lang="hu">Helyzet</span></span>
+            <span class="demo-meta-value"><span data-lang="en">One missed call about brake pads</span><span data-lang="hu">Egy kihagyott hívás fékbetétekről</span></span>
+          </div>
+          <div class="demo-meta-item">
+            <span class="demo-meta-label"><span data-lang="en">In this sample</span><span data-lang="hu">Ebben a mintában</span></span>
+            <span class="demo-meta-value"><span data-lang="en">Replied, booked, reminded</span><span data-lang="hu">Válasz, foglalás, emlékeztető</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--follow">
+      <div class="container container--narrow">
+        <div class="section-head">
+          <p class="eyebrow"><span data-lang="en">Sample walkthrough</span><span data-lang="hu">Mintafolyamat</span></p>
+          <h2><span data-lang="en">Friday evening, step by step.</span><span data-lang="hu">Péntek este, lépésről lépésre.</span></h2>
+          <p class="lead"><span data-lang="en">Times, names and messages are sample data throughout.</span><span data-lang="hu">Az időpontok, nevek és üzenetek végig mintaadatok.</span></p>
+        </div>
+
+        <div class="demo-steps">
+
+          <article class="card demo-step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <div class="demo-step-content">
+              <p class="demo-time"><span data-lang="en">Friday &middot; 18:42</span><span data-lang="hu">Péntek &middot; 18:42</span></p>
+              <h3><span data-lang="en">A call rings out</span><span data-lang="hu">Kicseng a hívás</span></h3>
+              <p><span data-lang="en">Sample customer Péter calls Sample Garage about new brake pads. The team is still working on a car and cannot pick up.</span><span data-lang="hu">A mintaügyfél, Kiss Péter a Minta Autószervizt hívja új fékbetétek miatt. A csapat még egy autón dolgozik, ezért nem tudja felvenni.</span></p>
+              <div class="chat" data-lang="en" lang="en">
+                <span class="chat-caption">Sample messages</span>
+                <span class="chat-event">Missed call &middot; Péter &middot; 18:42</span>
+              </div>
+              <div class="chat" data-lang="hu" lang="hu">
+                <span class="chat-caption">Mintaüzenetek</span>
+                <span class="chat-event">Kihagyott hívás &middot; Péter &middot; 18:42</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card demo-step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <div class="demo-step-content">
+              <p class="demo-time"><span data-lang="en">Friday &middot; 18:43</span><span data-lang="hu">Péntek &middot; 18:43</span></p>
+              <h3><span data-lang="en">A reply goes out straight away</span><span data-lang="hu">Azonnal elmegy a válasz</span></h3>
+              <p><span data-lang="en">Before the caller tries another garage, a WhatsApp message goes out from Sample Garage. It is sent automatically, using wording the owner approved.</span><span data-lang="hu">Mielőtt a hívó másik szervizt tárcsázna, WhatsApp-üzenet indul a Minta Autószerviztől. Automatikusan megy ki, a tulajdonos által jóváhagyott szöveggel.</span></p>
+              <div class="chat" data-lang="en" lang="en">
+                <span class="chat-caption">Sample messages</span>
+                <p class="bubble bubble--out">Hi, you&rsquo;ve reached Sample Garage. Sorry we missed your call &mdash; what can we help with? Reply here and we&rsquo;ll sort it out.<span class="bubble-tag">18:43 &middot; automatic reply</span></p>
+              </div>
+              <div class="chat" data-lang="hu" lang="hu">
+                <span class="chat-caption">Mintaüzenetek</span>
+                <p class="bubble bubble--out">Szia! Itt a Minta Autószerviz. Sajnos nem tudtuk felvenni a hívását &ndash; miben segíthetünk? Írjon ide, és elintézzük.<span class="bubble-tag">18:43 &middot; automatikus válasz</span></p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card demo-step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <div class="demo-step-content">
+              <p class="demo-time"><span data-lang="en">Friday &middot; 18:45</span><span data-lang="hu">Péntek &middot; 18:45</span></p>
+              <h3><span data-lang="en">The customer writes back</span><span data-lang="hu">Az ügyfél visszaír</span></h3>
+              <p><span data-lang="en">Péter replies with what he needs. The AI chat assistant asks two short questions &mdash; his name, and the car&rsquo;s make, model and year &mdash; so the garage has the details it needs.</span><span data-lang="hu">Péter leírja, mire van szüksége. Az AI chatasszisztens két rövid kérdést tesz fel &ndash; a nevét, valamint az autó márkáját, típusát és évjáratát &ndash;, hogy a szerviz mindent tudjon.</span></p>
+              <div class="chat" data-lang="en" lang="en">
+                <span class="chat-caption">Sample messages</span>
+                <p class="bubble bubble--in">Hi, I need new brake pads for my car. Could you do Tuesday morning?<span class="bubble-tag">18:45 &middot; customer (sample)</span></p>
+                <p class="bubble bubble--out">Happy to help. What is your name, and the car&rsquo;s make, model and year?<span class="bubble-tag">18:45 &middot; AI assistant (sample)</span></p>
+                <p class="bubble bubble--in">Péter Kiss, 2016 Skoda Octavia. Tuesday morning is perfect.<span class="bubble-tag">18:46 &middot; customer (sample)</span></p>
+              </div>
+              <div class="chat" data-lang="hu" lang="hu">
+                <span class="chat-caption">Mintaüzenetek</span>
+                <p class="bubble bubble--in">Sziasztok, új fékbetétekre lenne szükségem. Tudnátok kedden délelőtt?<span class="bubble-tag">18:45 &middot; ügyfél (minta)</span></p>
+                <p class="bubble bubble--out">Szívesen segítünk. Mi a neve, és milyen márkájú, típusú és évjáratú az autó?<span class="bubble-tag">18:45 &middot; AI-asszisztens (minta)</span></p>
+                <p class="bubble bubble--in">Kiss Péter vagyok, 2016-os Skoda Octavia. Kedd délelőtt tökéletes.<span class="bubble-tag">18:46 &middot; ügyfél (minta)</span></p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card demo-step">
+            <span class="step-num" aria-hidden="true">4</span>
+            <div class="demo-step-content">
+              <p class="demo-time"><span data-lang="en">Friday &middot; 18:46</span><span data-lang="hu">Péntek &middot; 18:46</span></p>
+              <h3><span data-lang="en">The enquiry is saved</span><span data-lang="hu">A megkeresés rögzítve</span></h3>
+              <p><span data-lang="en">The assistant logs the name, number and request, and opens a lead in the pipeline with the next step attached. The owner gets one clear notification &mdash; not a mystery missed call.</span><span data-lang="hu">Az asszisztens rögzíti a nevet, a telefonszámot és a kérést, és létrehozza az érdeklődőt a pipeline-ban a következő lépéssel együtt. A tulajdonos egyetlen világos értesítést kap &ndash; nem egy rejtélyes kihagyott hívást.</span></p>
+            </div>
+          </article>
+
+          <article class="card demo-step">
+            <span class="step-num" aria-hidden="true">5</span>
+            <div class="demo-step-content">
+              <p class="demo-time"><span data-lang="en">Friday &middot; 18:47</span><span data-lang="hu">Péntek &middot; 18:47</span></p>
+              <h3><span data-lang="en">Tuesday 9:00 is booked</span><span data-lang="hu">Kedd 9:00 lefoglalva</span></h3>
+              <p><span data-lang="en">The assistant offers two open slots. Péter picks 9:00. A confirmation goes out, and a reminder is scheduled for Monday at 16:00.</span><span data-lang="hu">Az asszisztens két szabad időpontot kínál. Péter a 9:00-t választja. Elmegy a visszaigazolás, és beütemeződik egy emlékeztető hétfőre 16:00-ra.</span></p>
+              <div class="chat" data-lang="en" lang="en">
+                <span class="chat-caption">Sample messages</span>
+                <p class="bubble bubble--out">I have Tuesday 9:00 or 11:00 open. Which suits you?<span class="bubble-tag">18:47 &middot; AI assistant (sample)</span></p>
+                <p class="bubble bubble--in">9:00 works, thank you!<span class="bubble-tag">18:47 &middot; customer (sample)</span></p>
+                <p class="bubble bubble--out">Booked: Tuesday 9:00. See you then &mdash; we&rsquo;ll send a reminder the day before.<span class="bubble-tag">18:47 &middot; confirmation (sample)</span></p>
+              </div>
+              <div class="chat" data-lang="hu" lang="hu">
+                <span class="chat-caption">Mintaüzenetek</span>
+                <p class="bubble bubble--out">Kedd 9:00 vagy 11:00 szabad. Melyik felel meg?<span class="bubble-tag">18:47 &middot; AI-asszisztens (minta)</span></p>
+                <p class="bubble bubble--in">A 9:00 jó lesz, köszönöm!<span class="bubble-tag">18:47 &middot; ügyfél (minta)</span></p>
+                <p class="bubble bubble--out">Foglalva: kedd 9:00. Viszontlátásra &ndash; előtte egy nappal emlékeztetőt küldünk.<span class="bubble-tag">18:47 &middot; visszaigazolás (minta)</span></p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card demo-step">
+            <span class="step-num" aria-hidden="true">6</span>
+            <div class="demo-step-content">
+              <p class="demo-time"><span data-lang="en">Monday &middot; 16:00</span><span data-lang="hu">Hétfő &middot; 16:00</span></p>
+              <h3><span data-lang="en">The reminder does its job</span><span data-lang="hu">Az emlékeztető teszi a dolgát</span></h3>
+              <p><span data-lang="en">The day before, a reminder goes out. Péter confirms with one tap. On Tuesday morning the owner sees a booked job with every detail attached.</span><span data-lang="hu">Egy nappal korábban elmegy az emlékeztető. Péter egy koppintással visszaigazol. Kedden reggel a tulajdonos egy lefoglalt munkát lát, minden adattal együtt.</span></p>
+              <div class="chat" data-lang="en" lang="en">
+                <span class="chat-caption">Sample messages</span>
+                <p class="bubble bubble--out">Reminder: your brake pad appointment at Sample Garage is tomorrow at 9:00. Reply 1 to confirm.<span class="bubble-tag">Mon 16:00 &middot; reminder (sample)</span></p>
+                <p class="bubble bubble--in">1<span class="bubble-tag">16:02 &middot; customer (sample)</span></p>
+              </div>
+              <div class="chat" data-lang="hu" lang="hu">
+                <span class="chat-caption">Mintaüzenetek</span>
+                <p class="bubble bubble--out">Emlékeztető: holnap 9:00-kor fékbetétcsere a Minta Autószervizben. Kérjük, erősítse meg egy üzenettel.<span class="bubble-tag">hétfő 16:00 &middot; emlékeztető (minta)</span></p>
+                <p class="bubble bubble--in">Megerősítem, köszönöm!<span class="bubble-tag">16:02 &middot; ügyfél (minta)</span></p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card demo-step">
+            <span class="step-num" aria-hidden="true">7</span>
+            <div class="demo-step-content">
+              <p class="demo-time"><span data-lang="en">Next morning, if quiet</span><span data-lang="hu">Másnap reggel, ha csend marad</span></p>
+              <h3><span data-lang="en">Follow-up if nobody replies</span><span data-lang="hu">Utánkövetés, ha senki sem válaszol</span></h3>
+              <p><span data-lang="en">This step is not needed in our sample, because Péter replied. If he had gone quiet, a short, polite follow-up would have been scheduled for the next morning. Nothing would depend on someone remembering to check.</span><span data-lang="hu">Erre a lépésre a mintában nincs szükség, mert Péter válaszolt. Ha elhallgatott volna, másnap reggelre rövid, udvarias utánkövetés lett volna beütemezve. Semmi sem múlna azon, hogy valaki eszébe jut-e megnézni.</span></p>
+            </div>
+          </article>
+
+          <article class="card demo-step">
+            <span class="step-num" aria-hidden="true">8</span>
+            <div class="demo-step-content">
+              <p class="demo-time"><span data-lang="en">After the visit &middot; optional</span><span data-lang="hu">A látogatás után &middot; opcionális</span></p>
+              <h3><span data-lang="en">One review request</span><span data-lang="hu">Egyetlen értékeléskérés</span></h3>
+              <p><span data-lang="en">When the owner marks the job as done, one short review request can go out &mdash; if the owner has switched it on. That is the only ask.</span><span data-lang="hu">Amikor a tulajdonos elkészültként jelöli a munkát, egyetlen rövid értékeléskérés mehet ki &ndash; ha bekapcsolta. Ez az egyetlen kérés.</span></p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span data-lang="en">Human touchpoints</span><span data-lang="hu">Emberi pontok</span></p>
+          <h2><span data-lang="en">Three small moments, not a second job.</span><span data-lang="hu">Három apró pillanat, nem egy másodállás.</span></h2>
+          <p class="lead"><span data-lang="en">Automation handles the routine. The owner stays in charge of the few decisions that need a person.</span><span data-lang="hu">Az automatizálás a rutint viszi. A tulajdonosé marad az a néhány döntés, amelyhez ember kell.</span></p>
+        </div>
+        <div class="owner-grid">
+          <article class="card owner-card">
+            <span class="owner-when"><span data-lang="en">Once, at setup</span><span data-lang="hu">Egyszer, a beállításnál</span></span>
+            <h3><span data-lang="en">Approve the wording</span><span data-lang="hu">A szövegek jóváhagyása</span></h3>
+            <p><span data-lang="en">You approve the reply text, opening hours and when the system should alert a person instead of answering.</span><span data-lang="hu">Jóváhagyja a válaszok szövegét, a nyitvatartást és azt, mikor szóljon a rendszer inkább embernek, mint hogy válaszoljon.</span></p>
+          </article>
+          <article class="card owner-card">
+            <span class="owner-when"><span data-lang="en">Friday, 18:46</span><span data-lang="hu">Péntek, 18:46</span></span>
+            <h3><span data-lang="en">Read one notification</span><span data-lang="hu">Elolvas egy értesítést</span></h3>
+            <p><span data-lang="en">You see the enquiry and the booking in one message. No callback needed, no details to copy.</span><span data-lang="hu">Egyetlen üzenetben látja a megkeresést és a foglalást. Nem kell visszahívnia senkit, és nem kell adatokat másolnia.</span></p>
+          </article>
+          <article class="card owner-card">
+            <span class="owner-when"><span data-lang="en">Tuesday, after the job</span><span data-lang="hu">Kedd, a munka után</span></span>
+            <h3><span data-lang="en">Mark the job done</span><span data-lang="hu">Elkészültként jelöli a munkát</span></h3>
+            <p><span data-lang="en">That can trigger one optional review request. Everything else has already happened on its own.</span><span data-lang="hu">Ez elindíthat egy opcionális értékeléskérést. Minden más magától megtörtént.</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="callout">
+          <p class="eyebrow"><span data-lang="en">Read this before you dream</span><span data-lang="hu">Olvassa el, mielőtt álmodozni kezd</span></p>
+          <h2><span data-lang="en">What this demo is &mdash; and is not</span><span data-lang="hu">Ez a demó mit mutat &mdash; és mit nem</span></h2>
+          <p><span data-lang="en">This is a sample scenario, not a promise of results. Real setups depend on your opening hours, your tools, how enquiries reach you and who handles the exceptions. We will map the real flow with you before anything is built.</span><span data-lang="hu">Ez egy bemutató folyamat, nem eredményígéret. A valós beállítás a nyitvatartásától, az eszközeitől, a megkeresések útjától és a kivételek kezelésétől függ. A valódi folyamatot Önnel együtt térképezzük fel, mielőtt bármi elkészül.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-grid">
+        <div class="cta-copy">
+          <p class="eyebrow"><span data-lang="en">Free enquiry check</span><span data-lang="hu">Ingyenes megkeresés-ellenőrzés</span></p>
+          <h2><span data-lang="en">Want this mapped for your business?</span><span data-lang="hu">Szeretné, ha ezt a saját vállalkozására térképeznénk fel?</span></h2>
+          <p class="lead"><span data-lang="en">Ask for a free enquiry check. We will look at how your enquiries arrive today and tell you plainly whether a flow like this makes sense for you.</span><span data-lang="hu">Kérjen ingyenes megkeresés-ellenőrzést. Megnézzük, hogyan érkeznek ma a megkeresései, és őszintén elmondjuk, van-e értelme egy ilyen folyamatnak az Ön esetében.</span></p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn--light" href="https://wa.me/36705342407?text=Hello%20Zen%20Automation%2C%20I%20would%20like%20a%20free%20enquiry%20check%20for%20my%20business." data-wa-en="Hello Zen Automation, I would like a free enquiry check for my business." data-wa-hu="Üdvözlöm! Ingyenes megkeresés-ellenőrzést szeretnék kérni a vállalkozásom számára." target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            <span data-lang="en">Ask for a free enquiry check</span><span data-lang="hu">Kérek egy ingyenes megkeresés-ellenőrzést</span>
+          </a>
+          <a class="btn btn--ghost" href="mailto:ramwanikirtan@gmail.com?subject=Free%20enquiry%20check" data-mail-en="Free enquiry check" data-mail-hu="Ingyenes megkeresés-ellenőrzés">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7.5 9 5.5 9-5.5"/></svg>
+            <span data-lang="en">Email instead</span><span data-lang="hu">Inkább e-mailt írok</span>
+          </a>
+          <p class="cta-contact"><span data-lang="en">WhatsApp: +36&nbsp;70&nbsp;534&nbsp;2407<br><a href="mailto:ramwanikirtan@gmail.com?subject=Free%20enquiry%20check" data-mail-en="Free enquiry check" data-mail-hu="Ingyenes megkeresés-ellenőrzés">ramwanikirtan@gmail.com</a></span><span data-lang="hu">WhatsApp: +36&nbsp;70&nbsp;534&nbsp;2407<br><a href="mailto:ramwanikirtan@gmail.com?subject=Ingyenes%20megkeres%C3%A9s-ellen%C5%91rz%C3%A9s" data-mail-en="Free enquiry check" data-mail-hu="Ingyenes megkeresés-ellenőrzés">ramwanikirtan@gmail.com</a></span></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand--light" href="index.html">
+          <img src="assets/logo-light.svg" alt="" width="34" height="34">
+          <span>Zen Automation</span>
+        </a>
+        <p class="footer-tagline" data-lang="en" lang="en">No enquiry left waiting.</p>
+        <p class="footer-tagline" data-lang="hu" lang="hu">Egy megkeresés se maradjon válasz nélkül.</p>
+        <p class="footer-note" data-lang="en" lang="en">AI automation for small businesses. We help you reply fast and follow up.</p>
+        <p class="footer-note" data-lang="hu" lang="hu">AI-automatizálás kisvállalkozásoknak. Segítünk gyorsan válaszolni és utánkövetni.</p>
+      </div>
+
+      <nav aria-label="Footer pages" data-aria-en="Footer pages" data-aria-hu="Lábléc oldalai">
+        <h2 class="footer-heading"><span data-lang="en">Pages</span><span data-lang="hu">Oldalak</span></h2>
+        <ul class="footer-list">
+          <li><a href="index.html"><span data-lang="en">Home</span><span data-lang="hu">Főoldal</span></a></li>
+          <li><a href="services.html"><span data-lang="en">Services</span><span data-lang="hu">Szolgáltatások</span></a></li>
+          <li><a href="who-we-help.html"><span data-lang="en">Who we help</span><span data-lang="hu">Kinek segítünk</span></a></li>
+          <li><a href="demo.html"><span data-lang="en">Demo</span><span data-lang="hu">Demó</span></a></li>
+          <li><a href="pricing.html"><span data-lang="en">Pricing</span><span data-lang="hu">Árak</span></a></li>
+          <li><a href="about.html"><span data-lang="en">About</span><span data-lang="hu">Rólunk</span></a></li>
+          <li><a href="contact.html"><span data-lang="en">Contact</span><span data-lang="hu">Kapcsolat</span></a></li>
+          <li><a href="privacy.html"><span data-lang="en">Privacy</span><span data-lang="hu">Adatvédelem</span></a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="footer-heading"><span data-lang="en">Contact</span><span data-lang="hu">Kapcsolat</span></h2>
+        <ul class="footer-list">
+          <li><a href="https://wa.me/36705342407?text=Hello%20Zen%20Automation%2C%20I%20would%20like%20a%20free%20enquiry%20check%20for%20my%20business." data-wa-en="Hello Zen Automation, I would like a free enquiry check for my business." data-wa-hu="Üdvözlöm! Ingyenes megkeresés-ellenőrzést szeretnék kérni a vállalkozásom számára." target="_blank" rel="noopener">WhatsApp &middot; +36&nbsp;70&nbsp;534&nbsp;2407</a></li>
+          <li><a href="mailto:ramwanikirtan@gmail.com?subject=Free%20enquiry%20check" data-mail-en="Free enquiry check" data-mail-hu="Ingyenes megkeresés-ellenőrzés">ramwanikirtan@gmail.com</a></li>
+        </ul>
+        <a class="text-link text-link--light footer-cta" href="https://wa.me/36705342407?text=Hello%20Zen%20Automation%2C%20I%20would%20like%20a%20free%20enquiry%20check%20for%20my%20business." data-wa-en="Hello Zen Automation, I would like a free enquiry check for my business." data-wa-hu="Üdvözlöm! Ingyenes megkeresés-ellenőrzést szeretnék kérni a vállalkozásom számára." target="_blank" rel="noopener"><span data-lang="en">Ask for a free enquiry check</span><span data-lang="hu">Kérek egy ingyenes megkeresés-ellenőrzést</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Zen Automation</p>
+      <div class="lang-switch" role="group" aria-label="Language" data-aria-en="Language" data-aria-hu="Nyelv">
+        <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <button type="button" class="lang-btn" data-set-lang="hu" aria-pressed="false">HU</button>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
