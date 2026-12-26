@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zen Automation — No enquiry left waiting</title>
   <meta name="description" content="Zen Automation helps small businesses reply fast and follow up on enquiries, quotes and past customers. Ask for a free enquiry check.">
-  <meta name="theme-color" content="#1F4D3D">
+  <meta name="theme-color" content="#101010">
   <script>
     (function () {
       var l = "en";
@@ -28,10 +28,23 @@
 <body>
   <a class="skip-link" href="#main"><span data-lang="en">Skip to content</span><span data-lang="hu">Ugrás a tartalomra</span></a>
 
+  <!-- Top Announcement Bar -->
+  <div class="announce-bar" role="region" aria-label="Announcement" data-aria-en="Announcement" data-aria-hu="Közlemény">
+    <a class="announce-link" href="https://wa.me/36705342407?text=Hello%20Zen%20Automation%2C%20I%20would%20like%20a%20free%20enquiry%20check%20for%20my%20business." data-wa-en="Hello Zen Automation, I would like a free enquiry check for my business." data-wa-hu="Üdvözlöm! Ingyenes megkeresés-ellenőrzést szeretnék kérni a vállalkozásom számára." target="_blank" rel="noopener">
+      <span class="announce-dot" aria-hidden="true"></span>
+      <span data-lang="en">Free enquiry check &middot; English &amp; Hungarian &middot; No pressure, no obligation</span>
+      <span data-lang="hu">Ingyenes megkeresés-ellenőrzés &middot; Angolul és magyarul &middot; Kötelezettség nélkül</span>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+    </a>
+    <button type="button" class="announce-close" aria-label="Dismiss" data-aria-en="Dismiss" data-aria-hu="Bezárás">&times;</button>
+  </div>
+
+  <!-- Adaptive Sticky Header -->
   <header class="site-header">
-    <div class="container header-inner">
+    <div class="header-inner">
       <a class="brand" href="index.html">
-        <img src="assets/logo.svg" alt="" width="34" height="34">
+        <img class="brand-mark--dark" src="assets/logo.svg" alt="" width="26" height="26">
+        <img class="brand-mark--light" src="assets/logo-light.svg" alt="" width="26" height="26">
         <span>Zen Automation</span>
       </a>
 
@@ -47,7 +60,6 @@
         </ul>
         <div class="nav-panel-cta">
           <a class="btn btn--primary btn--block" href="https://wa.me/36705342407?text=Hello%20Zen%20Automation%2C%20I%20would%20like%20a%20free%20enquiry%20check%20for%20my%20business." data-wa-en="Hello Zen Automation, I would like a free enquiry check for my business." data-wa-hu="Üdvözlöm! Ingyenes megkeresés-ellenőrzést szeretnék kérni a vállalkozásom számára." target="_blank" rel="noopener">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
             <span data-lang="en">Ask for a free enquiry check</span><span data-lang="hu">Kérek egy ingyenes megkeresés-ellenőrzést</span>
           </a>
           <p class="nav-panel-contact"><span data-lang="en">or email </span><span data-lang="hu">vagy e-mail: </span><a href="mailto:ramwanikirtan@gmail.com?subject=Free%20enquiry%20check" data-mail-en="Free enquiry check" data-mail-hu="Ingyenes megkeresés-ellenőrzés">ramwanikirtan@gmail.com</a></p>
@@ -60,7 +72,7 @@
           <span class="lang-sep" aria-hidden="true">/</span>
           <button type="button" class="lang-btn" data-set-lang="hu" aria-pressed="false">HU</button>
         </div>
-        <a class="btn btn--primary btn--small header-cta" href="https://wa.me/36705342407?text=Hello%20Zen%20Automation%2C%20I%20would%20like%20a%20free%20enquiry%20check%20for%20my%20business." data-wa-en="Hello Zen Automation, I would like a free enquiry check for my business." data-wa-hu="Üdvözlöm! Ingyenes megkeresés-ellenőrzést szeretnék kérni a vállalkozásom számára." target="_blank" rel="noopener">
+        <a class="btn btn--primary btn--sm header-cta" href="https://wa.me/36705342407?text=Hello%20Zen%20Automation%2C%20I%20would%20like%20a%20free%20enquiry%20check%20for%20my%20business." data-wa-en="Hello Zen Automation, I would like a free enquiry check for my business." data-wa-hu="Üdvözlöm! Ingyenes megkeresés-ellenőrzést szeretnék kérni a vállalkozásom számára." target="_blank" rel="noopener">
           <span data-lang="en">Free enquiry check</span><span data-lang="hu">Ingyenes ellenőrzés</span>
         </a>
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" data-aria-en="Menu" data-aria-hu="Menü">
@@ -72,439 +84,1022 @@
 
   <main id="main">
 
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span data-lang="en">AI automation studio for small businesses</span><span data-lang="hu">AI-automatizálási stúdió kisvállalkozásoknak</span></p>
-          <h1><span data-lang="en">Win back the customers you&rsquo;re <em>already losing.</em></span><span data-lang="hu">Hozza vissza azokat az ügyfeleket, akiket már <em>elveszített.</em></span></h1>
-          <p class="hero-lead"><span data-lang="en">Enquiries, quotes and past customers slip away without follow-up. We set up simple AI automations that reply fast and keep following up &mdash; so fewer leads go cold.</span><span data-lang="hu">A megkeresések, az ajánlatok és a régi ügyfelek könnyen eltűnnek, ha nincs utánkövetés. Egyszerű AI-automatizálásokat állítunk be, amelyek gyorsan válaszolnak és következetesen utánkövetnek &ndash; így kevesebb megkeresés marad válasz nélkül.</span></p>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="https://wa.me/36705342407?text=Hello%20Zen%20Automation%2C%20I%20would%20like%20a%20free%20enquiry%20check%20for%20my%20business." data-wa-en="Hello Zen Automation, I would like a free enquiry check for my business." data-wa-hu="Üdvözlöm! Ingyenes megkeresés-ellenőrzést szeretnék kérni a vállalkozásom számára." target="_blank" rel="noopener">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+    <!-- 1. HERO SECTION -->
+    <section class="band hero-section">
+      <div class="frame">
+        <div class="hero-top">
+          <div class="shimmer-pill">
+            <span class="shimmer-pill-dot" aria-hidden="true"></span>
+            <span data-lang="en">AI automation studio for small businesses</span>
+            <span data-lang="hu">AI-automatizálási stúdió kisvállalkozásoknak</span>
+          </div>
+
+          <h1 class="hero-h1">
+            <span data-lang="en">Win back the customers you&rsquo;re <span class="hero-accent">already losing.</span></span>
+            <span data-lang="hu">Hozza vissza azokat az ügyfeleket, akiket már <span class="hero-accent">elveszített.</span></span>
+          </h1>
+
+          <p class="hero-sub">
+            <span data-lang="en">Enquiries, quotes and past customers slip away without follow-up. We set up simple AI automations that reply fast and keep following up &mdash; so fewer leads go cold.</span>
+            <span data-lang="hu">A megkeresések, az ajánlatok és a régi ügyfelek könnyen eltűnnek, ha nincs utánkövetés. Egyszerű AI-automatizálásokat állítunk be, amelyek gyorsan válaszolnak és következetesen utánkövetnek.</span>
+          </p>
+
+          <div class="btn-row btn-row--center">
+            <a class="btn btn--outline btn--lg" href="demo.html">
+              <span data-lang="en">See the sample rescue</span><span data-lang="hu">Nézze meg a mintaesetet</span>
+            </a>
+            <a class="btn btn--primary btn--lg" href="https://wa.me/36705342407?text=Hello%20Zen%20Automation%2C%20I%20would%20like%20a%20free%20enquiry%20check%20for%20my%20business." data-wa-en="Hello Zen Automation, I would like a free enquiry check for my business." data-wa-hu="Üdvözlöm! Ingyenes megkeresés-ellenőrzést szeretnék kérni a vállalkozásom számára." target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
               <span data-lang="en">Ask for a free enquiry check</span><span data-lang="hu">Kérek egy ingyenes megkeresés-ellenőrzést</span>
             </a>
-            <a class="btn btn--secondary" href="demo.html"><span data-lang="en">See the sample rescue</span><span data-lang="hu">Nézze meg a mintaesetet</span></a>
           </div>
-          <ul class="hero-points">
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span data-lang="en">Free and no obligation</span><span data-lang="hu">Ingyenes, semmire sem kötelez</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span data-lang="en">No pressure, no script</span><span data-lang="hu">Nincs nyomás, nincs sablon</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span data-lang="en">English and Hungarian</span><span data-lang="hu">Angolul és magyarul</span></li>
-          </ul>
-          <p class="hero-note"><span data-lang="en">Free, no obligation. Opens WhatsApp at +36&nbsp;70&nbsp;534&nbsp;2407. Prefer email? Write to <a href="mailto:ramwanikirtan@gmail.com?subject=Free%20enquiry%20check" data-mail-en="Free enquiry check" data-mail-hu="Ingyenes megkeresés-ellenőrzés">ramwanikirtan@gmail.com</a>.</span><span data-lang="hu">Ingyenes, és semmire sem kötelez. A gomb a WhatsAppot nyitja meg a +36&nbsp;70&nbsp;534&nbsp;2407 számon. Inkább e-mailt írna? Írjon a <a href="mailto:ramwanikirtan@gmail.com?subject=Ingyenes%20megkeres%C3%A9s-ellen%C5%91rz%C3%A9s" data-mail-en="Free enquiry check" data-mail-hu="Ingyenes megkeresés-ellenőrzés">ramwanikirtan@gmail.com</a> címre.</span></p>
+
+          <p class="hero-meta">
+            <span data-lang="en">Free, no obligation &middot; No pressure, no script &middot; WhatsApp +36&nbsp;70&nbsp;534&nbsp;2407 or <a href="mailto:ramwanikirtan@gmail.com?subject=Free%20enquiry%20check" data-mail-en="Free enquiry check" data-mail-hu="Ingyenes megkeresés-ellenőrzés">ramwanikirtan@gmail.com</a></span>
+            <span data-lang="hu">Ingyenes, kötelezettség nélkül &middot; Nincs nyomás, nincs sablon &middot; WhatsApp +36&nbsp;70&nbsp;534&nbsp;2407 vagy <a href="mailto:ramwanikirtan@gmail.com?subject=Ingyenes%20megkeres%C3%A9s-ellen%C5%91rz%C3%A9s" data-mail-en="Free enquiry check" data-mail-hu="Ingyenes megkeresés-ellenőrzés">ramwanikirtan@gmail.com</a></span>
+          </p>
         </div>
 
-        <div class="hero-visual">
-          <span class="hero-orbit hero-orbit--1" aria-hidden="true"></span>
-          <span class="hero-orbit hero-orbit--2" aria-hidden="true"></span>
+        <!-- Interactive macOS Workspace Preview -->
+        <div class="hero-stage">
+          <div class="app-window" data-tabs>
+            <div class="app-window-bar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
 
-          <div class="hero-float hero-float--a" aria-hidden="true">
-            <span class="hero-float-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
-            <span class="hero-float-text">
-              <strong><span data-lang="en">Auto-reply sent</span><span data-lang="hu">Automatikus válasz elment</span></strong>
-              <small><span data-lang="en">Sample &middot; 18:43</span><span data-lang="hu">Minta &middot; 18:43</span></small>
-            </span>
-          </div>
+              <div class="window-tabs" role="tablist" aria-label="Preview views" data-aria-en="Preview views" data-aria-hu="Előnézeti nézetek">
+                <button type="button" class="window-tab" role="tab" aria-selected="true" data-tab-btn="rescue">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                  <span data-lang="en">Missed-call rescue</span><span data-lang="hu">Kihagyott hívás mentése</span>
+                </button>
+                <button type="button" class="window-tab" role="tab" aria-selected="false" data-tab-btn="workflow">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h6a2 2 0 0 1 2 2V14"/><path d="M6.5 10v6a2 2 0 0 0 2 2H14"/></svg>
+                  <span data-lang="en">Workflow graph</span><span data-lang="hu">Munkafolyamat</span>
+                </button>
+                <button type="button" class="window-tab" role="tab" aria-selected="false" data-tab-btn="pipeline">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.2"/><rect x="9.5" y="4" width="5" height="11" rx="1.2"/><rect x="16" y="4" width="5" height="7" rx="1.2"/></svg>
+                  <span data-lang="en">Enquiry pipeline</span><span data-lang="hu">Pipeline nézet</span>
+                </button>
+              </div>
 
-          <figure class="phone" data-lang="en" lang="en">
-            <div class="phone-frame">
-              <div class="phone-screen">
-                <div class="phone-head">
-                  <span class="phone-avatar" aria-hidden="true">SG</span>
-                  <span class="phone-name">Sample Garage</span>
-                  <span class="badge">Sample data</span>
+              <span class="pill--sample pill">
+                <span data-lang="en">Sample data</span><span data-lang="hu">Mintaadatok</span>
+              </span>
+            </div>
+
+            <div class="window-body">
+              <!-- TAB 1: Missed-call Rescue -->
+              <div class="window-panel" role="tabpanel" data-tab-panel="rescue">
+                <div class="rescue-grid">
+                  <aside class="rescue-sidebar">
+                    <span class="ui-label"><span data-lang="en">Sample queue</span><span data-lang="hu">Minta várólista</span></span>
+
+                    <div class="queue-item is-active">
+                      <div class="queue-top">
+                        <span><span data-lang="en">Péter Kiss</span><span data-lang="hu">Kiss Péter</span></span>
+                        <span class="queue-time">18:47</span>
+                      </div>
+                      <span class="queue-sub"><span data-lang="en">Sample Garage &middot; Brake pads</span><span data-lang="hu">Minta Autószerviz &middot; Fékbetét</span></span>
+                      <span class="status-chip status-chip--green"><span data-lang="en">Booked Tue 9:00</span><span data-lang="hu">Foglalva kedd 9:00</span></span>
+                    </div>
+
+                    <div class="queue-item">
+                      <div class="queue-top">
+                        <span><span data-lang="en">Anna Kovács (sample)</span><span data-lang="hu">Kovács Anna (minta)</span></span>
+                        <span class="queue-time">20:14</span>
+                      </div>
+                      <span class="queue-sub"><span data-lang="en">Sample Clinic &middot; Check-up</span><span data-lang="hu">Minta Rendelő &middot; Kontroll</span></span>
+                      <span class="status-chip status-chip--blue"><span data-lang="en">Auto-replied</span><span data-lang="hu">Válasz elment</span></span>
+                    </div>
+
+                    <div class="queue-item">
+                      <div class="queue-top">
+                        <span><span data-lang="en">Gábor Nagy (sample)</span><span data-lang="hu">Nagy Gábor (minta)</span></span>
+                        <span class="queue-time">Fri</span>
+                      </div>
+                      <span class="queue-sub"><span data-lang="en">Quote sent &middot; No reply yet</span><span data-lang="hu">Ajánlat kiküldve &middot; Nincs válasz</span></span>
+                      <span class="status-chip status-chip--amber"><span data-lang="en">Follow-up queued</span><span data-lang="hu">Utánkövetés vár</span></span>
+                    </div>
+                  </aside>
+
+                  <div class="rescue-main">
+                    <div class="thread-head">
+                      <div class="thread-title">
+                        <span class="avatar-mono" aria-hidden="true">SG</span>
+                        <div>
+                          <div class="thread-name"><span data-lang="en">Sample Garage &mdash; WhatsApp thread</span><span data-lang="hu">Minta Autószerviz &mdash; WhatsApp</span></div>
+                          <div class="thread-sub"><span data-lang="en">Missed call at 18:42 &middot; Auto-reply approved by owner</span><span data-lang="hu">Kihagyott hívás 18:42 &middot; Tulajdonos által jóváhagyott szöveg</span></div>
+                        </div>
+                      </div>
+                      <span class="status-chip status-chip--green"><span data-lang="en">Reminder set</span><span data-lang="hu">Emlékeztető beállítva</span></span>
+                    </div>
+
+                    <div class="chat-stream" data-lang="en" lang="en">
+                      <div class="chat-event-line">Missed call &middot; Fri 18:42</div>
+                      <p class="msg msg--out">Hi, you&rsquo;ve reached Sample Garage. Sorry we missed your call &mdash; what can we help with?<span class="msg-meta">18:43 &middot; auto-reply</span></p>
+                      <p class="msg msg--in">Hi! I need new brake pads for a 2016 Skoda Octavia. Could you do Tuesday morning?<span class="msg-meta">18:45 &middot; customer (sample)</span></p>
+                      <p class="msg msg--out">Tuesday 9:00 works. Booked &mdash; we&rsquo;ll send a reminder the day before.<span class="msg-meta">18:47 &middot; booked</span></p>
+                    </div>
+
+                    <div class="chat-stream" data-lang="hu" lang="hu">
+                      <div class="chat-event-line">Kihagyott hívás &middot; péntek 18:42</div>
+                      <p class="msg msg--out">Szia! Itt a Minta Autószerviz. Sajnos nem tudtuk felvenni a hívását &ndash; miben segíthetünk?<span class="msg-meta">18:43 &middot; automatikus válasz</span></p>
+                      <p class="msg msg--in">Sziasztok! Új fékbetétek kellenének egy 2016-os Skoda Octaviára. Kedden délelőtt jó lenne.<span class="msg-meta">18:45 &middot; ügyfél (minta)</span></p>
+                      <p class="msg msg--out">Kedd 9:00 jó lesz. Foglalva &ndash; előtte egy nappal emlékeztetőt küldünk.<span class="msg-meta">18:47 &middot; lefoglalva</span></p>
+                    </div>
+
+                    <div class="thread-foot">
+                      <span><span data-lang="en">Sample data &middot; invented conversation to illustrate the flow</span><span data-lang="hu">Mintaadatok &middot; kitalált beszélgetés a folyamat bemutatására</span></span>
+                      <a class="text-link" href="demo.html"><span data-lang="en">Full 8-step walkthrough</span><span data-lang="hu">Teljes 8 lépéses bemutató</span><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+                    </div>
+                  </div>
                 </div>
-                <div class="chat">
-                  <span class="chat-event">Missed call &middot; Fri 18:42</span>
-                  <p class="bubble bubble--out">Hi, you&rsquo;ve reached Sample Garage. Sorry we missed your call &mdash; what can we help with?<span class="bubble-tag">18:43 &middot; auto-reply</span></p>
-                  <p class="bubble bubble--in">Hi! I need new brake pads for a 2016 Skoda Octavia. Could you do Tuesday morning?<span class="bubble-tag">18:45 &middot; customer (sample)</span></p>
-                  <p class="bubble bubble--out">Tuesday 9:00 works. Booked &mdash; we&rsquo;ll send a reminder the day before.<span class="bubble-tag">18:47 &middot; booked</span></p>
+              </div>
+
+              <!-- TAB 2: Workflow Graph -->
+              <div class="window-panel" role="tabpanel" data-tab-panel="workflow" hidden>
+                <div class="graph-canvas dot-canvas">
+                  <div class="graph-flow">
+                    <div class="wf-node wf-node--trigger">
+                      <span class="wf-node-tag"><span data-lang="en">Trigger</span><span data-lang="hu">Indítás</span></span>
+                      <span class="wf-node-title"><span data-lang="en">Missed call / after hours</span><span data-lang="hu">Kihagyott hívás / zárás után</span></span>
+                      <span class="wf-node-desc"><span data-lang="en">Phone, WhatsApp or web chat</span><span data-lang="hu">Telefon, WhatsApp vagy webchat</span></span>
+                    </div>
+                    <span class="wf-arrow" aria-hidden="true"><svg class="icon icon--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+                    <div class="wf-node">
+                      <span class="wf-node-tag"><span data-lang="en">Instant step</span><span data-lang="hu">Azonnali lépés</span></span>
+                      <span class="wf-node-title"><span data-lang="en">Auto-reply sent</span><span data-lang="hu">Automatikus válasz</span></span>
+                      <span class="wf-node-desc"><span data-lang="en">Approved wording on WhatsApp</span><span data-lang="hu">Jóváhagyott szöveg WhatsAppon</span></span>
+                    </div>
+                    <span class="wf-arrow" aria-hidden="true"><svg class="icon icon--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+                    <div class="wf-node">
+                      <span class="wf-node-tag"><span data-lang="en">Assistant</span><span data-lang="hu">Asszisztens</span></span>
+                      <span class="wf-node-title"><span data-lang="en">Collects key details</span><span data-lang="hu">Összegyűjti az adatokat</span></span>
+                      <span class="wf-node-desc"><span data-lang="en">Name, need &amp; preferred time</span><span data-lang="hu">Név, kérés és időpont</span></span>
+                    </div>
+                  </div>
+
+                  <div class="graph-branches">
+                    <div class="wf-node">
+                      <span class="wf-node-tag" style="color:var(--zen-green);"><span data-lang="en">Branch A &middot; Replied</span><span data-lang="hu">A ág &middot; Válaszolt</span></span>
+                      <span class="wf-node-title"><span data-lang="en">Offer open slot &amp; alert owner</span><span data-lang="hu">Időpont-ajánlat és jelzés</span></span>
+                      <span class="wf-node-desc"><span data-lang="en">Confirmation + day-before reminder</span><span data-lang="hu">Visszaigazolás és emlékeztető</span></span>
+                    </div>
+                    <div class="wf-node">
+                      <span class="wf-node-tag" style="color:#8c6200;"><span data-lang="en">Branch B &middot; Quiet</span><span data-lang="hu">B ág &middot; Csend marad</span></span>
+                      <span class="wf-node-title"><span data-lang="en">Schedule polite follow-up</span><span data-lang="hu">Udvarias utánkövetés</span></span>
+                      <span class="wf-node-desc"><span data-lang="en">Short nudge the next morning</span><span data-lang="hu">Rövid emlékeztető másnap reggel</span></span>
+                    </div>
+                  </div>
                 </div>
-                <p class="phone-foot">Sample data &middot; not a real conversation</p>
+              </div>
+
+              <!-- TAB 3: Enquiry Pipeline -->
+              <div class="window-panel" role="tabpanel" data-tab-panel="pipeline" hidden>
+                <div class="table-wrap">
+                  <table class="ui-table">
+                    <thead>
+                      <tr>
+                        <th><span data-lang="en">Enquiry (sample)</span><span data-lang="hu">Megkeresés (minta)</span></th>
+                        <th><span data-lang="en">Channel</span><span data-lang="hu">Csatorna</span></th>
+                        <th><span data-lang="en">Status</span><span data-lang="hu">Státusz</span></th>
+                        <th><span data-lang="en">Next step</span><span data-lang="hu">Következő lépés</span></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Péter Kiss</strong> &middot; <span data-lang="en">Brake pads</span><span data-lang="hu">Fékbetétcsere</span></td>
+                        <td><span data-lang="en">Missed call &rarr; WhatsApp</span><span data-lang="hu">Hívás &rarr; WhatsApp</span></td>
+                        <td><span class="status-chip status-chip--green"><span data-lang="en">Booked</span><span data-lang="hu">Foglalva</span></span></td>
+                        <td><span data-lang="en">Reminder Mon 16:00</span><span data-lang="hu">Emlékeztető hétfő 16:00</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Anna Kovács</strong> &middot; <span data-lang="en">Clinic check-up</span><span data-lang="hu">Kontrollvizsgálat</span></td>
+                        <td><span data-lang="en">After-hours WhatsApp</span><span data-lang="hu">Esti WhatsApp</span></td>
+                        <td><span class="status-chip status-chip--blue"><span data-lang="en">Details collected</span><span data-lang="hu">Adatok rögzítve</span></span></td>
+                        <td><span data-lang="en">Offer Thursday slots</span><span data-lang="hu">Csütörtöki időpontok</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Gábor Nagy</strong> &middot; <span data-lang="en">Price quote</span><span data-lang="hu">Árajánlat</span></td>
+                        <td><span data-lang="en">Email</span><span data-lang="hu">E-mail</span></td>
+                        <td><span class="status-chip status-chip--amber"><span data-lang="en">Waiting reply</span><span data-lang="hu">Válaszra vár</span></span></td>
+                        <td><span data-lang="en">Polite nudge tomorrow</span><span data-lang="hu">Utánkövetés holnap</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Eszter Tóth</strong> &middot; <span data-lang="en">Completed job</span><span data-lang="hu">Elkészült munka</span></td>
+                        <td><span data-lang="en">WhatsApp</span><span data-lang="hu">WhatsApp</span></td>
+                        <td><span class="status-chip status-chip--green"><span data-lang="en">Done</span><span data-lang="hu">Kész</span></span></td>
+                        <td><span data-lang="en">Optional review link</span><span data-lang="hu">Opcionális értékeléskérés</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
-            <figcaption>Sample data &mdash; a made-up chat showing how a missed call can be rescued.</figcaption>
-          </figure>
+          </div>
+        </div>
+      </div>
+    </section>
 
-          <figure class="phone" data-lang="hu" lang="hu">
-            <div class="phone-frame">
-              <div class="phone-screen">
-                <div class="phone-head">
-                  <span class="phone-avatar" aria-hidden="true">MA</span>
-                  <span class="phone-name">Minta Autószerviz</span>
-                  <span class="badge">Mintaadatok</span>
+    <!-- 2. 5×2 HAIRLINE CAPABILITY & INDUSTRY GRID (No fake client logos) -->
+    <section class="band band--secondary" aria-label="Capabilities and industries" data-aria-en="Capabilities and industries" data-aria-hu="Megoldások és iparágak">
+      <div class="frame">
+        <div class="hairline-grid-5">
+          <a class="cap-cell" href="services.html#speed-to-lead">
+            <svg class="cap-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+            <span><span data-lang="en">Speed-to-lead</span><span data-lang="hu">Gyors reagálás</span></span>
+          </a>
+          <a class="cap-cell" href="services.html#ai-chat">
+            <svg class="cap-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            <span><span data-lang="en">WhatsApp &amp; chat</span><span data-lang="hu">WhatsApp és chat</span></span>
+          </a>
+          <a class="cap-cell" href="services.html#booking">
+            <svg class="cap-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+            <span><span data-lang="en">Booking &amp; reminders</span><span data-lang="hu">Foglalás és emlékeztető</span></span>
+          </a>
+          <a class="cap-cell" href="services.html#crm">
+            <svg class="cap-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.2"/><rect x="9.5" y="4" width="5" height="11" rx="1.2"/><rect x="16" y="4" width="5" height="7" rx="1.2"/></svg>
+            <span><span data-lang="en">CRM &amp; pipeline</span><span data-lang="hu">CRM és pipeline</span></span>
+          </a>
+          <a class="cap-cell" href="services.html#reviews">
+            <svg class="cap-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z"/></svg>
+            <span><span data-lang="en">Review automation</span><span data-lang="hu">Értékeléskérés</span></span>
+          </a>
+          <a class="cap-cell" href="who-we-help.html">
+            <svg class="cap-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            <span><span data-lang="en">Garages &amp; trades</span><span data-lang="hu">Autószervizek</span></span>
+          </a>
+          <a class="cap-cell" href="who-we-help.html">
+            <svg class="cap-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 6v12M6 12h12"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
+            <span><span data-lang="en">Clinics</span><span data-lang="hu">Rendelők</span></span>
+          </a>
+          <a class="cap-cell" href="who-we-help.html">
+            <svg class="cap-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>
+            <span><span data-lang="en">Salons</span><span data-lang="hu">Szalonok</span></span>
+          </a>
+          <a class="cap-cell" href="who-we-help.html">
+            <svg class="cap-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+            <span><span data-lang="en">Restaurants</span><span data-lang="hu">Éttermek</span></span>
+          </a>
+          <a class="cap-cell" href="who-we-help.html">
+            <svg class="cap-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            <span><span data-lang="en">Professional services</span><span data-lang="hu">Szakmai szolgáltatók</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. STICKY-RAIL SERVICES SHOWCASE (Attio Platform section) -->
+    <section class="band band--secondary">
+      <div class="frame frame-pad">
+        <div class="sec-head-row">
+          <div class="sec-head">
+            <span class="pill"><span data-lang="en">Services</span><span data-lang="hu">Szolgáltatások</span></span>
+            <h2 class="sec-title">
+              <span data-lang="en"><span class="ink-strong">Start with the gap that costs you most.</span> <span class="ink-muted">Our lead offer is speed-to-lead and follow-up. Add the rest only where it closes a real gap.</span></span>
+              <span data-lang="hu"><span class="ink-strong">Kezdje azzal a réssel, amely a legtöbbe kerül.</span> <span class="ink-muted">Fő ajánlatunk a gyors reagálás és az utánkövetés. A többit csak ott érdemes hozzáadni, ahol valódi hiányt zár be.</span></span>
+            </h2>
+          </div>
+          <a class="btn btn--outline" href="services.html">
+            <span data-lang="en">All 7 services</span><span data-lang="hu">Mind a 7 szolgáltatás</span>
+            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+        </div>
+
+        <div class="platform-layout">
+          <nav class="platform-rail" aria-label="Service overview" data-aria-en="Service overview" data-aria-hu="Szolgáltatások áttekintése">
+            <a class="rail-link is-active" href="#mod-speed"><span data-lang="en">Speed-to-lead</span><span data-lang="hu">Gyors reagálás</span></a>
+            <a class="rail-link" href="#mod-chat"><span data-lang="en">AI chat assistant</span><span data-lang="hu">AI chatasszisztens</span></a>
+            <a class="rail-link" href="#mod-crm"><span data-lang="en">CRM &amp; pipeline</span><span data-lang="hu">CRM és pipeline</span></a>
+            <a class="rail-link" href="#mod-booking"><span data-lang="en">Booking &amp; reminders</span><span data-lang="hu">Foglalás és emlékeztetők</span></a>
+            <a class="rail-link" href="#mod-more"><span data-lang="en">Workflows, reviews &amp; SEO</span><span data-lang="hu">Folyamatok, értékelés, SEO</span></a>
+          </nav>
+
+          <div class="platform-stack">
+            <!-- Module 1 -->
+            <article class="showcase-item" id="mod-speed">
+              <div class="showcase-head">
+                <span class="pill pill--neutral"><span data-lang="en">Lead offer</span><span data-lang="hu">Fő ajánlat</span></span>
+                <h3>
+                  <span data-lang="en"><span class="ink-strong">Speed-to-lead and follow-up.</span> <span class="ink-muted">An automatic reply goes out straight away, and a polite nudge follows if the conversation goes quiet.</span></span>
+                  <span data-lang="hu"><span class="ink-strong">Gyors reagálás és utánkövetés.</span> <span class="ink-muted">Azonnal elmegy egy automatikus válasz, és udvarias emlékeztető követi, ha az érdeklődő elhallgat.</span></span>
+                </h3>
+              </div>
+              <div class="showcase-card">
+                <div class="showcase-card-top">
+                  <span><span data-lang="en">Follow-up sequence</span><span data-lang="hu">Utánkövetési folyamat</span></span>
+                  <span class="pill pill--sample"><span data-lang="en">Sample data</span><span data-lang="hu">Mintaadatok</span></span>
                 </div>
-                <div class="chat">
-                  <span class="chat-event">Kihagyott hívás &middot; péntek 18:42</span>
-                  <p class="bubble bubble--out">Szia! Itt a Minta Autószerviz. Sajnos nem tudtuk felvenni a hívását &ndash; miben segíthetünk?<span class="bubble-tag">18:43 &middot; automatikus válasz</span></p>
-                  <p class="bubble bubble--in">Sziasztok! Új fékbetétek kellenének egy 2016-os Skoda Octaviára. Kedden délelőtt jó lenne.<span class="bubble-tag">18:45 &middot; ügyfél (minta)</span></p>
-                  <p class="bubble bubble--out">Kedd 9:00 jó lesz. Foglalva &ndash; előtte egy nappal emlékeztetőt küldünk.<span class="bubble-tag">18:47 &middot; lefoglalva</span></p>
+                <div class="showcase-card-body dot-canvas--soft">
+                  <div class="graph-flow" style="justify-content:flex-start;">
+                    <div class="wf-node wf-node--trigger">
+                      <span class="wf-node-tag">01</span>
+                      <span class="wf-node-title"><span data-lang="en">Missed call / quote sent</span><span data-lang="hu">Kihagyott hívás / ajánlat</span></span>
+                    </div>
+                    <span class="wf-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+                    <div class="wf-node">
+                      <span class="wf-node-tag">02</span>
+                      <span class="wf-node-title"><span data-lang="en">Instant WhatsApp reply</span><span data-lang="hu">Azonnali WhatsApp-válasz</span></span>
+                    </div>
+                    <span class="wf-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+                    <div class="wf-node">
+                      <span class="wf-node-tag">03</span>
+                      <span class="wf-node-title"><span data-lang="en">Polite follow-up if quiet</span><span data-lang="hu">Udvarias utánkövetés</span></span>
+                    </div>
+                  </div>
                 </div>
-                <p class="phone-foot">Mintaadatok &middot; nem valódi beszélgetés</p>
+              </div>
+              <div class="subcard-grid">
+                <div class="subcard">
+                  <h4><span data-lang="en">Missed calls &amp; after-hours</span><span data-lang="hu">Kihagyott hívások és esti üzenetek</span></h4>
+                  <p><span data-lang="en">Catch enquiries arriving while your hands are full or after eight in the evening &mdash; before the caller dials the next number.</span><span data-lang="hu">Kapja el a megkereséseket akkor is, amikor dolgozik vagy zárás után érkeznek &ndash; mielőtt más számot tárcsáznának.</span></p>
+                </div>
+                <div class="subcard">
+                  <h4><span data-lang="en">Unanswered quotes</span><span data-lang="hu">Megválaszolatlan ajánlatok</span></h4>
+                  <p><span data-lang="en">Send a short, owner-approved check-in when a price goes quiet, so nothing depends on remembering to chase.</span><span data-lang="hu">Rövid, jóváhagyott rákérdezés megy ki, ha egy ajánlatra nem érkezik válasz, így nem múlik emlékezeten.</span></p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Module 2 -->
+            <article class="showcase-item" id="mod-chat">
+              <div class="showcase-head">
+                <h3>
+                  <span data-lang="en"><span class="ink-strong">AI chat assistant.</span> <span class="ink-muted">Answers the questions you hear every day on your website or WhatsApp and gathers the details you actually need.</span></span>
+                  <span data-lang="hu"><span class="ink-strong">AI chatasszisztens.</span> <span class="ink-muted">Válaszol a gyakori kérdésekre a weboldalán vagy WhatsAppon, és összegyűjti a szükséges adatokat.</span></span>
+                </h3>
+              </div>
+              <div class="showcase-card">
+                <div class="showcase-card-top">
+                  <span><span data-lang="en">Website / WhatsApp assistant</span><span data-lang="hu">Weboldal / WhatsApp asszisztens</span></span>
+                  <span class="pill pill--sample"><span data-lang="en">Sample data</span><span data-lang="hu">Mintaadatok</span></span>
+                </div>
+                <div class="showcase-card-body">
+                  <div class="chat-stream" data-lang="en" lang="en">
+                    <p class="msg msg--in">What are your opening hours on Saturday?<span class="msg-meta">customer (sample)</span></p>
+                    <p class="msg msg--out">We&rsquo;re open Saturday 8:00&ndash;13:00. What can we help you with? Leave your name and I&rsquo;ll pass it to the team.<span class="msg-meta">AI assistant &middot; uses your own business details</span></p>
+                  </div>
+                  <div class="chat-stream" data-lang="hu" lang="hu">
+                    <p class="msg msg--in">Mettől meddig vagytok nyitva szombaton?<span class="msg-meta">ügyfél (minta)</span></p>
+                    <p class="msg msg--out">Szombaton 8:00&ndash;13:00 között vagyunk nyitva. Miben segíthetünk? Adja meg a nevét, és továbbítom a csapatnak.<span class="msg-meta">AI-asszisztens &middot; saját adatai alapján</span></p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Module 3 -->
+            <article class="showcase-item" id="mod-crm">
+              <div class="showcase-head">
+                <h3>
+                  <span data-lang="en"><span class="ink-strong">CRM and pipeline automation.</span> <span class="ink-muted">Every enquiry lands in one clear place, with the next step visible and nothing left to memory.</span></span>
+                  <span data-lang="hu"><span class="ink-strong">CRM- és pipeline-automatizálás.</span> <span class="ink-muted">Minden megkeresés egy átlátható helyre kerül, világos következő lépéssel.</span></span>
+                </h3>
+              </div>
+              <div class="showcase-card">
+                <div class="showcase-card-top">
+                  <span><span data-lang="en">Simple pipeline board</span><span data-lang="hu">Egyszerű pipeline tábla</span></span>
+                  <span class="pill pill--sample"><span data-lang="en">Sample data</span><span data-lang="hu">Mintaadatok</span></span>
+                </div>
+                <div class="showcase-card-body">
+                  <div class="kanban-mini">
+                    <div class="kanban-col">
+                      <div class="kanban-col-head"><span><span data-lang="en">New</span><span data-lang="hu">Új</span></span><span>1</span></div>
+                      <div class="kanban-card">
+                        <strong>Anna K.</strong>
+                        <span><span data-lang="en">Evening message</span><span data-lang="hu">Esti üzenet</span></span>
+                      </div>
+                    </div>
+                    <div class="kanban-col">
+                      <div class="kanban-col-head"><span><span data-lang="en">Follow-up</span><span data-lang="hu">Utánkövetés</span></span><span>1</span></div>
+                      <div class="kanban-card">
+                        <strong>Gábor N.</strong>
+                        <span><span data-lang="en">Quote sent Fri</span><span data-lang="hu">Ajánlat pénteken</span></span>
+                      </div>
+                    </div>
+                    <div class="kanban-col">
+                      <div class="kanban-col-head"><span><span data-lang="en">Booked</span><span data-lang="hu">Foglalva</span></span><span>1</span></div>
+                      <div class="kanban-card" style="border-color:var(--pill-border);background:var(--pill-bg);">
+                        <strong>Péter K.</strong>
+                        <span><span data-lang="en">Tue 9:00 &middot; Reminded</span><span data-lang="hu">Kedd 9:00 &middot; Emlékeztetve</span></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Module 4 -->
+            <article class="showcase-item" id="mod-booking">
+              <div class="showcase-head">
+                <h3>
+                  <span data-lang="en"><span class="ink-strong">AI booking and reminders.</span> <span class="ink-muted">Customers pick an open time that suits them. Confirmations and reminders go out on their own.</span></span>
+                  <span data-lang="hu"><span class="ink-strong">AI időpontfoglalás és emlékeztetők.</span> <span class="ink-muted">Az ügyfél kiválasztja a neki megfelelő időpontot, a visszaigazolás és az emlékeztető magától elmegy.</span></span>
+                </h3>
+              </div>
+              <div class="showcase-card">
+                <div class="showcase-card-top">
+                  <span><span data-lang="en">Open slots</span><span data-lang="hu">Szabad időpontok</span></span>
+                  <span class="pill pill--sample"><span data-lang="en">Sample data</span><span data-lang="hu">Mintaadatok</span></span>
+                </div>
+                <div class="showcase-card-body">
+                  <div class="slot-grid">
+                    <div class="slot-tile slot-tile--booked">
+                      <strong>Tue 09:00</strong>
+                      <span><span data-lang="en">Booked &middot; Reminder</span><span data-lang="hu">Foglalva &middot; Emlékeztető</span></span>
+                    </div>
+                    <div class="slot-tile">
+                      <strong>Tue 11:00</strong>
+                      <span><span data-lang="en">Available</span><span data-lang="hu">Szabad</span></span>
+                    </div>
+                    <div class="slot-tile">
+                      <strong>Wed 14:00</strong>
+                      <span><span data-lang="en">Available</span><span data-lang="hu">Szabad</span></span>
+                    </div>
+                    <div class="slot-tile">
+                      <strong>Thu 10:30</strong>
+                      <span><span data-lang="en">Available</span><span data-lang="hu">Szabad</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Module 5 -->
+            <article class="showcase-item" id="mod-more">
+              <div class="showcase-head">
+                <h3>
+                  <span data-lang="en"><span class="ink-strong">And the quiet admin around it.</span> <span class="ink-muted">Connect the tools you already use, ask happy customers for a review, and stay findable locally.</span></span>
+                  <span data-lang="hu"><span class="ink-strong">És a mögötte lévő csendes adminisztráció.</span> <span class="ink-muted">Összekötjük meglévő eszközeit, értékelést kérünk, és helyben is láthatóvá tesszük.</span></span>
+                </h3>
+              </div>
+              <div class="subcard-grid">
+                <div class="subcard">
+                  <h4><span data-lang="en">Workflow automation</span><span data-lang="hu">Munkafolyamat-automatizálás</span></h4>
+                  <p><span data-lang="en">Repetitive steps between tools &mdash; copying details, sending updates, chasing paperwork &mdash; run without you.</span><span data-lang="hu">Az eszközök közötti ismétlődő lépések &ndash; adatok másolása, értesítések &ndash; Ön nélkül is lefutnak.</span></p>
+                </div>
+                <div class="subcard">
+                  <h4><span data-lang="en">Reviews &amp; local SEO</span><span data-lang="hu">Értékelések és helyi SEO</span></h4>
+                  <p><span data-lang="en">One-tap review requests after completed jobs, plus clean local visibility on Google and in AI assistants.</span><span data-lang="hu">Egykoppintásos értékeléskérés elkészült munka után, és tiszta helyi láthatóság a Google-ön és AI-asszisztensekben.</span></p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WIDE RECORD DETAIL ("Sample rescue" — Attio Self-building style) -->
+    <section class="band band--secondary">
+      <div class="frame frame-pad">
+        <div class="sec-head sec-head--center">
+          <span class="pill"><span data-lang="en">Demo</span><span data-lang="hu">Demó</span></span>
+          <h2 class="sec-title">
+            <span data-lang="en"><span class="ink-strong">A missed call at 18:42. A booked job by 18:47.</span> <span class="ink-muted">Follow one made-up enquiry through the whole flow &mdash; and see where the owner steps in.</span></span>
+            <span data-lang="hu"><span class="ink-strong">Kihagyott hívás 18:42-kor. Lefoglalt munka 18:47-re.</span> <span class="ink-muted">Kövessen végig egy kitalált megkeresést a teljes folyamaton &ndash; és nézze meg, hol lép be a tulajdonos.</span></span>
+          </h2>
+          <a class="btn btn--outline" href="demo.html">
+            <span data-lang="en">Walk through the demo</span><span data-lang="hu">Végigkövetem a demót</span>
+            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+        </div>
+
+        <div class="record-card">
+          <aside class="record-left">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <div class="thread-title">
+                <span class="avatar-mono" aria-hidden="true">PK</span>
+                <div>
+                  <div class="thread-name"><span data-lang="en">Péter Kiss (sample)</span><span data-lang="hu">Kiss Péter (minta)</span></div>
+                  <div class="thread-sub"><span data-lang="en">Sample Garage</span><span data-lang="hu">Minta Autószerviz</span></div>
+                </div>
+              </div>
+              <span class="pill pill--sample"><span data-lang="en">Sample data</span><span data-lang="hu">Mintaadatok</span></span>
+            </div>
+
+            <div class="attr-list">
+              <div class="attr-row">
+                <span class="attr-label"><span data-lang="en">Request</span><span data-lang="hu">Kérés</span></span>
+                <span class="attr-val"><span data-lang="en">Brake pads &middot; 2016 Skoda Octavia</span><span data-lang="hu">Fékbetét &middot; 2016 Skoda Octavia</span></span>
+              </div>
+              <div class="attr-row">
+                <span class="attr-label"><span data-lang="en">Channel</span><span data-lang="hu">Csatorna</span></span>
+                <span class="attr-val"><span data-lang="en">Missed call &rarr; WhatsApp</span><span data-lang="hu">Kihagyott hívás &rarr; WhatsApp</span></span>
+              </div>
+              <div class="attr-row">
+                <span class="attr-label"><span data-lang="en">Appointment</span><span data-lang="hu">Időpont</span></span>
+                <span class="attr-val"><span data-lang="en">Tuesday, 9:00 (reminder Mon 16:00)</span><span data-lang="hu">Kedd, 9:00 (emlékeztető hétfő 16:00)</span></span>
+              </div>
+              <div class="attr-row">
+                <span class="attr-label"><span data-lang="en">Owner effort</span><span data-lang="hu">Tulajdonosi teendő</span></span>
+                <span class="attr-val"><span data-lang="en">Read 1 summary notification</span><span data-lang="hu">1 összefoglaló értesítés</span></span>
               </div>
             </div>
-            <figcaption>Mintaadatok &ndash; kitalált beszélgetés arról, hogyan menthető meg egy kihagyott hívás.</figcaption>
-          </figure>
+          </aside>
 
-          <div class="hero-float hero-float--b" aria-hidden="true">
-            <span class="hero-float-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M9 15.2l2 2 4-4"/></svg></span>
-            <span class="hero-float-text">
-              <strong><span data-lang="en">Appointment booked</span><span data-lang="hu">Időpont lefoglalva</span></strong>
-              <small><span data-lang="en">Sample &middot; Tue 9:00</span><span data-lang="hu">Minta &middot; kedd 9:00</span></small>
-            </span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Service marquee -->
-    <section class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <ul class="marquee-group">
-          <li><span data-lang="en">Speed-to-lead</span><span data-lang="hu">Gyors reagálás</span><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></li>
-          <li><span data-lang="en">Follow-up on autopilot</span><span data-lang="hu">Automatikus utánkövetés</span><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></li>
-          <li><span data-lang="en">AI chat assistant</span><span data-lang="hu">AI chatasszisztens</span><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></li>
-          <li><span data-lang="en">Booking &amp; reminders</span><span data-lang="hu">Foglalás és emlékeztetők</span><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></li>
-          <li><span data-lang="en">CRM &amp; pipeline</span><span data-lang="hu">CRM és pipeline</span><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></li>
-          <li><span data-lang="en">Review automation</span><span data-lang="hu">Értékeléskérés</span><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></li>
-          <li><span data-lang="en">Workflow automation</span><span data-lang="hu">Munkafolyamat-automatizálás</span><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></li>
-          <li><span data-lang="en">Local SEO &amp; AI visibility</span><span data-lang="hu">Helyi SEO és AI-láthatóság</span><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></li>
-        </ul>
-        <ul class="marquee-group">
-          <li><span data-lang="en">Speed-to-lead</span><span data-lang="hu">Gyors reagálás</span><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></li>
-          <li><span data-lang="en">Follow-up on autopilot</span><span data-lang="hu">Automatikus utánkövetés</span><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></li>
-          <li><span data-lang="en">AI chat assistant</span><span data-lang="hu">AI chatasszisztens</span><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></li>
-          <li><span data-lang="en">Booking &amp; reminders</span><span data-lang="hu">Foglalás és emlékeztetők</span><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></li>
-          <li><span data-lang="en">CRM &amp; pipeline</span><span data-lang="hu">CRM és pipeline</span><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></li>
-          <li><span data-lang="en">Review automation</span><span data-lang="hu">Értékeléskérés</span><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></li>
-          <li><span data-lang="en">Workflow automation</span><span data-lang="hu">Munkafolyamat-automatizálás</span><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></li>
-          <li><span data-lang="en">Local SEO &amp; AI visibility</span><span data-lang="hu">Helyi SEO és AI-láthatóság</span><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Tagline band -->
-    <section class="tagline-band">
-      <span class="tagline-art" aria-hidden="true">
-        <span class="tagline-ring tagline-ring--a"></span>
-        <span class="tagline-ring tagline-ring--b"></span>
-        <span class="tagline-spark tagline-spark--a"></span>
-        <span class="tagline-spark tagline-spark--b"></span>
-      </span>
-      <div class="container">
-        <h2 data-lang="en" lang="en">No enquiry left waiting.</h2>
-        <h2 data-lang="hu" lang="hu">Egy megkeresés se maradjon válasz nélkül.</h2>
-        <p data-lang="en" lang="en">That is the whole idea: reply while the interest is fresh, follow up when it goes quiet, and make saying yes easy.</p>
-        <p data-lang="hu" lang="hu">Ennyi az egész: válaszolni, amíg még friss az érdeklődés, utánkövetni, ha elcsendesedik, és könnyűvé tenni az igent.</p>
-      </div>
-    </section>
-
-    <!-- Problem -->
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow"><span data-lang="en">The quiet leak</span><span data-lang="hu">A csendes szivárgás</span></p>
-          <h2><span data-lang="en">Most lost business doesn&rsquo;t walk away angry. It just goes quiet.</span><span data-lang="hu">A legtöbb elveszett ügyfél nem dühösen megy el. Egyszerűen csak nem jelentkezik többé.</span></h2>
-          <p class="lead"><span data-lang="en">A missed call while you are busy. A quote sent on Friday and never followed up. A past customer who would happily come back if someone asked. These are small gaps &mdash; and they add up.</span><span data-lang="hu">Egy kihagyott hívás, amíg Ön épp dolgozik. Egy pénteken elküldött ajánlat, amelyre senki sem kérdezett rá. Egy régi ügyfél, aki szívesen visszajönne, ha valaki szólna neki. Ezek apró rések &ndash; és összeadódnak.</span></p>
-        </div>
-
-        <div class="gap-grid">
-          <article class="gap-card">
-            <span class="gap-num">01</span>
-            <h3><span data-lang="en">The missed call</span><span data-lang="hu">A kihagyott hívás</span></h3>
-            <p><span data-lang="en">The phone rings while you are with a customer. The caller tries the next number.</span><span data-lang="hu">Csörög a telefon, miközben Ön épp egy ügyféllel foglalkozik. A hívó inkább a következő számot tárcsázza.</span></p>
-          </article>
-          <article class="gap-card">
-            <span class="gap-num">02</span>
-            <h3><span data-lang="en">The unanswered quote</span><span data-lang="hu">A megválaszolatlan ajánlat</span></h3>
-            <p><span data-lang="en">You send the price. No reply. You mean to follow up, but the week takes over.</span><span data-lang="hu">Elküldi az árat. Válasz nincs. Szándékában áll utánkövetni, de a hét közbeszól.</span></p>
-          </article>
-          <article class="gap-card">
-            <span class="gap-num">03</span>
-            <h3><span data-lang="en">The after-hours message</span><span data-lang="hu">Az esti üzenet</span></h3>
-            <p><span data-lang="en">A message arrives after eight. By nine the next morning, the customer has moved on.</span><span data-lang="hu">Este nyolc után érkezik egy üzenet. Másnap kilenc órára az ügyfél már továbblépett.</span></p>
-          </article>
-          <article class="gap-card">
-            <span class="gap-num">04</span>
-            <h3><span data-lang="en">The past customer</span><span data-lang="hu">A régi ügyfél</span></h3>
-            <p><span data-lang="en">A happy customer would come back for the same job &mdash; if anyone reminded them.</span><span data-lang="hu">Egy elégedett ügyfél szívesen visszatérne ugyanarra a munkára &ndash; ha valaki emlékeztetné.</span></p>
-          </article>
-        </div>
-
-        <p class="pull-line"><span data-lang="en">None of these is a people problem. They are follow-up gaps &mdash; and follow-up is what automation does well.</span><span data-lang="hu">Egyik sem emberi hiba. Ezek utánkövetési rések &ndash; és az utánkövetés az, amit az automatizálás jól csinál.</span></p>
-      </div>
-    </section>
-
-    <!-- Services overview -->
-    <section class="section section--tint">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow"><span data-lang="en">Services</span><span data-lang="hu">Szolgáltatások</span></p>
-          <h2><span data-lang="en">Start with the gap that costs you most.</span><span data-lang="hu">Kezdje azzal a réssel, amely a legtöbbe kerül.</span></h2>
-          <p class="lead"><span data-lang="en">Our lead offer is speed-to-lead and follow-up. The other services support it &mdash; or stand on their own.</span><span data-lang="hu">Fő ajánlatunk a gyors reagálás és az utánkövetés. A többi szolgáltatás támogatja ezt &ndash; vagy önállóan is megállja a helyét.</span></p>
-        </div>
-
-        <article class="service-feature">
-          <div class="stack">
-            <p class="eyebrow"><span data-lang="en">Lead offer</span><span data-lang="hu">Fő ajánlat</span></p>
-            <h3><span data-lang="en">Speed-to-lead and follow-up</span><span data-lang="hu">Gyors reagálás és utánkövetés</span></h3>
-            <p class="feature-lead"><span data-lang="en">An automatic reply goes out straight away, so a new enquiry does not wait until you are free &mdash; and a polite follow-up goes out if it goes quiet.</span><span data-lang="hu">Azonnal elmegy egy automatikus válasz, így az új megkeresés nem vár addig, amíg Ön ráér &ndash; és udvarias utánkövetés is indul, ha az érdeklődő elhallgat.</span></p>
-          </div>
-          <div class="feature-side">
-            <div class="flow-mini" aria-hidden="true">
-              <span class="flow-node"><span data-lang="en">Missed call</span><span data-lang="hu">Kihagyott hívás</span></span>
-              <span class="flow-line"></span>
-              <span class="flow-node"><span data-lang="en">Auto-reply</span><span data-lang="hu">Automatikus válasz</span></span>
-              <span class="flow-line"></span>
-              <span class="flow-node flow-node--accent"><span data-lang="en">Booked</span><span data-lang="hu">Lefoglalva</span></span>
+          <div class="record-right">
+            <span class="ui-label"><span data-lang="en">Sample timeline &middot; invented scenario</span><span data-lang="hu">Minta-idővonal &middot; kitalált eset</span></span>
+            <div class="timeline-list">
+              <div class="timeline-row">
+                <span class="timeline-time">18:42</span>
+                <span class="timeline-axis"><span class="timeline-dot"></span></span>
+                <div class="timeline-body">
+                  <strong><span data-lang="en">Missed call</span><span data-lang="hu">Kihagyott hívás</span></strong>
+                  <span><span data-lang="en">The phone rings out while the team is working on a car.</span><span data-lang="hu">Csörög a telefon, de a csapat épp egy autón dolgozik.</span></span>
+                </div>
+              </div>
+              <div class="timeline-row">
+                <span class="timeline-time">18:43</span>
+                <span class="timeline-axis"><span class="timeline-dot"></span></span>
+                <div class="timeline-body">
+                  <strong><span data-lang="en">Auto-reply</span><span data-lang="hu">Automatikus válasz</span></strong>
+                  <span><span data-lang="en">An owner-approved WhatsApp message goes out straight away.</span><span data-lang="hu">Azonnal elmegy a jóváhagyott WhatsApp-üzenet.</span></span>
+                </div>
+              </div>
+              <div class="timeline-row">
+                <span class="timeline-time">18:45</span>
+                <span class="timeline-axis"><span class="timeline-dot"></span></span>
+                <div class="timeline-body">
+                  <strong><span data-lang="en">Customer replies</span><span data-lang="hu">Az ügyfél válaszol</span></strong>
+                  <span><span data-lang="en">The AI assistant collects name, car details and preferred morning.</span><span data-lang="hu">Az AI-asszisztens összegyűjti a nevet, az autó adatait és az időpont-igényt.</span></span>
+                </div>
+              </div>
+              <div class="timeline-row timeline-row--hot">
+                <span class="timeline-time">18:47</span>
+                <span class="timeline-axis"><span class="timeline-dot"></span></span>
+                <div class="timeline-body">
+                  <strong><span data-lang="en">Booked</span><span data-lang="hu">Lefoglalva</span></strong>
+                  <span><span data-lang="en">Tuesday 9:00 confirmed. Monday reminder scheduled automatically.</span><span data-lang="hu">Kedd 9:00 visszaigazolva. Hétfői emlékeztető beütemezve.</span></span>
+                </div>
+              </div>
+              <div class="timeline-row">
+                <span class="timeline-time"><span data-lang="en">Next day</span><span data-lang="hu">Másnap</span></span>
+                <span class="timeline-axis"><span class="timeline-dot"></span></span>
+                <div class="timeline-body">
+                  <strong><span data-lang="en">Follow-up if quiet</span><span data-lang="hu">Utánkövetés, ha csend marad</span></strong>
+                  <span><span data-lang="en">If the customer hadn&rsquo;t replied, a short polite nudge would go out automatically.</span><span data-lang="hu">Ha nem válaszolt volna, rövid udvarias emlékeztető ment volna ki.</span></span>
+                </div>
+              </div>
             </div>
-            <ul class="chip-list">
-              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span data-lang="en">Missed calls</span><span data-lang="hu">Kihagyott hívások</span></li>
-              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span data-lang="en">After-hours messages</span><span data-lang="hu">Munkaidőn kívüli üzenetek</span></li>
-              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span data-lang="en">Unanswered quotes</span><span data-lang="hu">Megválaszolatlan ajánlatok</span></li>
-            </ul>
-            <a class="text-link text-link--light" href="services.html#speed-to-lead"><span data-lang="en">See how it works</span><span data-lang="hu">Hogyan működik</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
           </div>
-        </article>
-
-        <div class="service-grid">
-          <article class="card service-card">
-            <span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
-            <h3><span data-lang="en">AI chat assistant</span><span data-lang="hu">AI chatasszisztens</span></h3>
-            <p><span data-lang="en">A chat helper on your website or WhatsApp that answers common questions and collects the details you need.</span><span data-lang="hu">Chatsegítő a weboldalán vagy WhatsAppon, amely válaszol a gyakori kérdésekre, és összegyűjti a szükséges adatokat.</span></p>
-          </article>
-          <article class="card service-card">
-            <span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="5" height="16" rx="1.4"/><rect x="9.5" y="4" width="5" height="11" rx="1.4"/><rect x="16" y="4" width="5" height="7" rx="1.4"/></svg></span>
-            <h3><span data-lang="en">CRM and pipeline automation</span><span data-lang="hu">CRM- és pipeline-automatizálás</span></h3>
-            <p><span data-lang="en">Every enquiry lands in one place, with the next step clear and nothing left to memory.</span><span data-lang="hu">Minden megkeresés egy helyre kerül, világos következő lépéssel, és semmi sem múlik azon, ki emlékszik rá.</span></p>
-          </article>
-          <article class="card service-card">
-            <span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M9 15.2l2 2 4-4"/></svg></span>
-            <h3><span data-lang="en">AI booking and reminders</span><span data-lang="hu">AI időpontfoglalás és emlékeztetők</span></h3>
-            <p><span data-lang="en">Customers pick a time that suits them. Confirmations and reminders go out on their own.</span><span data-lang="hu">Az ügyfél kiválasztja az időpontot, amely neki megfelel. A visszaigazolás és az emlékeztető magától elmegy.</span></p>
-          </article>
-          <article class="card service-card">
-            <span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h6a2 2 0 0 1 2 2V14"/><path d="M6.5 10v6a2 2 0 0 0 2 2H14"/></svg></span>
-            <h3><span data-lang="en">AI workflow automation</span><span data-lang="hu">AI munkafolyamat-automatizálás</span></h3>
-            <p><span data-lang="en">The repetitive steps between tools &mdash; copying details, sending updates, chasing paperwork &mdash; run without you.</span><span data-lang="hu">Az eszközök közötti ismétlődő lépések &ndash; adatok másolgatása, státuszüzenetek, papírmunka utánkérése &ndash; Ön nélkül is lefutnak.</span></p>
-          </article>
-          <article class="card service-card">
-            <span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.47L12 17.32l-5.8 3.05 1.11-6.47-4.7-4.58 6.49-.94L12 2.5z"/></svg></span>
-            <h3><span data-lang="en">Review automation</span><span data-lang="hu">Értékeléskérés automatizálása</span></h3>
-            <p><span data-lang="en">Ask happy customers for a review at the right moment, and make it one tap.</span><span data-lang="hu">Kérjen értékelést az elégedett ügyfelektől a megfelelő pillanatban, egyetlen koppintással.</span></p>
-          </article>
-          <article class="card service-card">
-            <span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 5.4-6.6 10.5-8 11.5C10.6 20.5 4 15.4 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
-            <h3><span data-lang="en">Local SEO and AI visibility</span><span data-lang="hu">Helyi SEO és AI-láthatóság</span></h3>
-            <p><span data-lang="en">Be findable when someone nearby searches &mdash; on Google and in AI assistants.</span><span data-lang="hu">Legyen megtalálható, amikor valaki a közelében keres &ndash; a Google-ön és az AI-asszisztensekben is.</span></p>
-          </article>
-        </div>
-
-        <div class="section-foot">
-          <a class="btn btn--secondary" href="services.html"><span data-lang="en">See all seven services in detail</span><span data-lang="hu">Mind a hét szolgáltatás részletesen</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
         </div>
       </div>
     </section>
 
-    <!-- Who we help -->
-    <section class="section section--tight">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow"><span data-lang="en">Who we help</span><span data-lang="hu">Kinek segítünk</span></p>
-          <h2><span data-lang="en">Built for small teams that are already busy.</span><span data-lang="hu">Olyan kis csapatoknak készült, akiknek már így is sok a dolguk.</span></h2>
+    <!-- 5. OBSIDIAN DARK NARRATIVE BAND -->
+    <section class="section--dark band--dark fluted-dark">
+      <div class="frame">
+        <!-- Horizon Glow Manifesto -->
+        <div class="horizon-block">
+          <div class="horizon-arc" aria-hidden="true"></div>
+          <span class="pill pill--dark" style="position:relative;margin-bottom:18px;">Zen Automation</span>
+          <h2 class="horizon-title">
+            <span data-lang="en">No enquiry left waiting.</span>
+            <span data-lang="hu">Egy megkeresés se maradjon válasz nélkül.</span>
+          </h2>
+          <p class="horizon-sub">
+            <span data-lang="en">That is the whole idea: reply while the interest is fresh, follow up when it goes quiet, and make saying yes easy.</span>
+            <span data-lang="hu">Ennyi az egész: válaszolni, amíg még friss az érdeklődés, utánkövetni, ha elcsendesedik, és könnyűvé tenni az igent.</span>
+          </p>
         </div>
 
-        <div class="audience-grid">
-          <div class="audience-item">
-            <h3><span data-lang="en">Garages and trades</span><span data-lang="hu">Autószervizek és szakiparosok</span></h3>
-            <p><span data-lang="en">Calls while your hands are busy.</span><span data-lang="hu">Hívások, miközben épp dolgozik.</span></p>
+        <!-- 5-column horizontal value strip -->
+        <div class="value-strip">
+          <div class="value-cell">
+            <strong><span data-lang="en">Fast first reply.</span><span data-lang="hu">Gyors első válasz.</span></strong>
+            <span><span data-lang="en">New enquiries hear back before they move on.</span><span data-lang="hu">A megkeresés választ kap, mielőtt továbblépne.</span></span>
           </div>
-          <div class="audience-item">
-            <h3><span data-lang="en">Clinics</span><span data-lang="hu">Rendelők</span></h3>
-            <p><span data-lang="en">Booking requests while the desk is full.</span><span data-lang="hu">Foglalási kérések, miközben a recepció le van kötve.</span></p>
+          <div class="value-cell">
+            <strong><span data-lang="en">Covers after hours.</span><span data-lang="hu">Esti lefedettség.</span></strong>
+            <span><span data-lang="en">Messages after eight don&rsquo;t wait until morning.</span><span data-lang="hu">A nyolc utáni üzenet sem vár reggelig.</span></span>
           </div>
-          <div class="audience-item">
-            <h3><span data-lang="en">Salons</span><span data-lang="hu">Szalonok</span></h3>
-            <p><span data-lang="en">Messages arriving between clients.</span><span data-lang="hu">Üzenetek az ügyfelek között.</span></p>
+          <div class="value-cell">
+            <strong><span data-lang="en">Follows up quietly.</span><span data-lang="hu">Csendes utánkövetés.</span></strong>
+            <span><span data-lang="en">Polite reminders for quotes that went silent.</span><span data-lang="hu">Udvarias emlékeztetők az elakadt ajánlatokra.</span></span>
           </div>
-          <div class="audience-item">
-            <h3><span data-lang="en">Restaurants</span><span data-lang="hu">Éttermek</span></h3>
-            <p><span data-lang="en">Table enquiries during service.</span><span data-lang="hu">Asztalfoglalások szolgálat közben.</span></p>
+          <div class="value-cell">
+            <strong><span data-lang="en">Fits your tools.</span><span data-lang="hu">Meglévő eszközök.</span></strong>
+            <span><span data-lang="en">We build on what you already use where we can.</span><span data-lang="hu">A már használt eszközeire építünk.</span></span>
           </div>
-          <div class="audience-item">
-            <h3><span data-lang="en">Shops</span><span data-lang="hu">Üzletek</span></h3>
-            <p><span data-lang="en">Questions across three channels.</span><span data-lang="hu">Kérdések három csatornán.</span></p>
-          </div>
-          <div class="audience-item">
-            <h3><span data-lang="en">Professional services</span><span data-lang="hu">Szakmai szolgáltatók</span></h3>
-            <p><span data-lang="en">Quotes that nobody follows up.</span><span data-lang="hu">Ajánlatok, amelyek után senki sem kérdez újra.</span></p>
+          <div class="value-cell">
+            <strong><span data-lang="en">You stay in charge.</span><span data-lang="hu">Önnél a döntés.</span></strong>
+            <span><span data-lang="en">Every message approved, easy human handoff.</span><span data-lang="hu">Minden szöveg jóváhagyva, emberi átvétel.</span></span>
           </div>
         </div>
 
-        <div class="section-foot">
-          <a class="text-link" href="who-we-help.html"><span data-lang="en">Find your business</span><span data-lang="hu">Keresse meg a sajátját</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        <!-- Interactive 3-Item Dark Accordion + Wireframe SVGs -->
+        <div class="accordion-split" data-accordion>
+          <div>
+            <span class="pill pill--dark" style="margin-bottom:16px;"><span data-lang="en">The quiet leak</span><span data-lang="hu">A csendes szivárgás</span></span>
+            <h2 class="sec-title">
+              <span data-lang="en"><span class="ink-strong">Most lost business doesn&rsquo;t walk away angry.</span> <span class="ink-muted">It just goes quiet.</span></span>
+              <span data-lang="hu"><span class="ink-strong">A legtöbb elveszett ügyfél nem dühösen megy el.</span> <span class="ink-muted">Egyszerűen csak elhallgat.</span></span>
+            </h2>
+
+            <div class="accordion-list">
+              <div class="acc-item">
+                <button type="button" class="acc-trigger" aria-expanded="true" data-acc-trigger="leak-1">
+                  <span><span data-lang="en">01 &middot; Missed calls &amp; after-hours messages</span><span data-lang="hu">01 &middot; Kihagyott hívások és esti üzenetek</span></span>
+                  <span class="acc-plus" aria-hidden="true">+</span>
+                </button>
+                <div class="acc-panel" data-acc-panel="leak-1">
+                  <span data-lang="en">The phone rings while you are with a customer, or a message arrives after eight. An instant, approved reply holds the conversation while the interest is still fresh.</span>
+                  <span data-lang="hu">Csörög a telefon, miközben ügyféllel dolgozik, vagy este nyolc után érkezik üzenet. Egy azonnali, jóváhagyott válasz megtartja a beszélgetést, amíg friss az érdeklődés.</span>
+                </div>
+              </div>
+
+              <div class="acc-item">
+                <button type="button" class="acc-trigger" aria-expanded="false" data-acc-trigger="leak-2">
+                  <span><span data-lang="en">02 &middot; Unanswered quotes &amp; past customers</span><span data-lang="hu">02 &middot; Ajánlatok és régi ügyfelek</span></span>
+                  <span class="acc-plus" aria-hidden="true">+</span>
+                </button>
+                <div class="acc-panel" data-acc-panel="leak-2" hidden>
+                  <span data-lang="en">You send the price and mean to follow up, but the week takes over. And happy past customers would happily come back if someone sent a gentle reminder.</span>
+                  <span data-lang="hu">Elküldi az árat, de a hét közbeszól. A régi elégedett ügyfelek pedig szívesen visszatérnének, ha valaki udvariasan emlékeztetné őket.</span>
+                </div>
+              </div>
+
+              <div class="acc-item">
+                <button type="button" class="acc-trigger" aria-expanded="false" data-acc-trigger="leak-3">
+                  <span><span data-lang="en">03 &middot; Human handoff &amp; calm control</span><span data-lang="hu">03 &middot; Emberi átvétel és nyugodt kontroll</span></span>
+                  <span class="acc-plus" aria-hidden="true">+</span>
+                </button>
+                <div class="acc-panel" data-acc-panel="leak-3" hidden>
+                  <span data-lang="en">Automation handles the routine replies and logs the details. Whenever a question needs judgment, you receive one clear notification and step right in.</span>
+                  <span data-lang="hu">Az automatizálás a rutint viszi. Amikor emberi döntésre van szükség, egyetlen világos értesítést kap, és azonnal átveheti a beszélgetést.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wireframe-stage">
+            <!-- Wireframe 1: Signal Rings -->
+            <div class="wireframe-panel" data-acc-visual="leak-1">
+              <svg class="wireframe-svg" viewBox="0 0 320 240" fill="none" role="img" aria-label="Signal wave wireframe">
+                <circle cx="160" cy="120" r="96" stroke="#2b2e34" stroke-dasharray="4 6"/>
+                <circle cx="160" cy="120" r="66" stroke="#3d424b"/>
+                <circle cx="160" cy="120" r="36" stroke="#34d399" stroke-width="1.5"/>
+                <circle cx="160" cy="120" r="8" fill="#34d399"/>
+                <circle cx="226" cy="120" r="5" fill="#101010" stroke="#9de2c8" stroke-width="1.5"/>
+                <circle cx="114" cy="74" r="4" fill="#101010" stroke="#8f99a8" stroke-width="1.5"/>
+                <path d="M160 120 226 120" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3 4"/>
+              </svg>
+            </div>
+            <!-- Wireframe 2: Follow-up Timeline Nodes -->
+            <div class="wireframe-panel" data-acc-visual="leak-2" hidden>
+              <svg class="wireframe-svg" viewBox="0 0 320 240" fill="none" role="img" aria-label="Follow-up nodes wireframe">
+                <line x1="44" y1="120" x2="276" y2="120" stroke="#3d424b" stroke-width="1.5"/>
+                <rect x="30" y="96" width="52" height="48" rx="10" fill="#1c1d1f" stroke="#505967"/>
+                <rect x="134" y="96" width="52" height="48" rx="10" fill="#11241d" stroke="#34d399" stroke-width="1.5"/>
+                <rect x="238" y="96" width="52" height="48" rx="10" fill="#1c1d1f" stroke="#9de2c8"/>
+                <path d="M108 60 Q160 30 212 60" stroke="#34d399" stroke-dasharray="4 5"/>
+                <circle cx="56" cy="120" r="5" fill="#8f99a8"/>
+                <circle cx="160" cy="120" r="6" fill="#34d399"/>
+                <circle cx="264" cy="120" r="5" fill="#9de2c8"/>
+              </svg>
+            </div>
+            <!-- Wireframe 3: Human Handoff Grid -->
+            <div class="wireframe-panel" data-acc-visual="leak-3" hidden>
+              <svg class="wireframe-svg" viewBox="0 0 320 240" fill="none" role="img" aria-label="Control handoff wireframe">
+                <rect x="44" y="42" width="232" height="156" rx="14" stroke="#2b2e34" stroke-dasharray="4 5"/>
+                <rect x="74" y="72" width="172" height="32" rx="8" fill="#1c1d1f" stroke="#3d424b"/>
+                <rect x="74" y="118" width="112" height="48" rx="8" fill="#11241d" stroke="#34d399"/>
+                <rect x="198" y="118" width="48" height="48" rx="8" fill="#1c1d1f" stroke="#9de2c8"/>
+                <circle cx="222" cy="142" r="7" fill="#34d399"/>
+                <path d="M186 142h12" stroke="#34d399" stroke-width="1.5"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tools You Already Use -->
+        <div class="stack-section">
+          <span class="pill pill--dark"><span data-lang="en">Your tools</span><span data-lang="hu">Az eszközei</span></span>
+          <h2 class="sec-title">
+            <span data-lang="en"><span class="ink-strong">Built around the tools you already use.</span></span>
+            <span data-lang="hu"><span class="ink-strong">A már használt eszközeire építve.</span></span>
+          </h2>
+          <p class="sec-lead" style="margin-inline:auto;">
+            <span data-lang="en">No bloated software overhaul. We connect the everyday channels small teams already live in.</span>
+            <span data-lang="hu">Nincs felesleges szoftvercsere. A kis csapatok által naponta használt csatornákat kötjük össze.</span>
+          </p>
+          <div class="tile-row">
+            <div class="dark-tile">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+              <span>WhatsApp</span>
+            </div>
+            <div class="dark-tile">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.09 5.18 2 2 0 0 1 5.11 3h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L9.09 10.91a16 16 0 0 0 4 4l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span><span data-lang="en">Phone</span><span data-lang="hu">Telefon</span></span>
+            </div>
+            <div class="dark-tile">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7.5 9 5.5 9-5.5"/></svg>
+              <span>Email</span>
+            </div>
+            <div class="dark-tile">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+              <span><span data-lang="en">Calendar</span><span data-lang="hu">Naptár</span></span>
+            </div>
+            <div class="dark-tile">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+              <span><span data-lang="en">Web chat</span><span data-lang="hu">Webchat</span></span>
+            </div>
+            <div class="dark-tile">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5.4-6.6 10.5-8 11.5C10.6 20.5 4 15.4 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Google</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Radical Honesty Architectural Block -->
+        <div class="honesty-split">
+          <div style="display:grid;gap:16px;justify-items:start;">
+            <span class="pill pill--dark"><span data-lang="en">New studio</span><span data-lang="hu">Új stúdió</span></span>
+            <h2 class="sec-title">
+              <span data-lang="en"><span class="ink-strong">Plain words. Real scope.</span> <span class="ink-muted">No invented proof.</span></span>
+              <span data-lang="hu"><span class="ink-strong">Egyenes beszéd. Valós hatókör.</span> <span class="ink-muted">Nincs kitalált bizonyíték.</span></span>
+            </h2>
+            <p class="sec-lead">
+              <span data-lang="en">We are at the beginning of our story. You won&rsquo;t find fake logos, invented reviews or inflated numbers on this site &mdash; every demo is clearly labelled as sample data.</span>
+              <span data-lang="hu">Történetünk elején járunk. Ezen az oldalon nem talál hamis logókat, kitalált értékeléseket vagy felfújt számokat &ndash; minden bemutató egyértelműen mintaadatként szerepel.</span>
+            </p>
+            <a class="btn btn--dark-outline" href="about.html">
+              <span data-lang="en">Read our story</span><span data-lang="hu">Rólunk</span>
+              <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+          </div>
+          <div class="iso-box" aria-hidden="true">
+            <img src="assets/logo-light.svg" alt="" width="88" height="88" style="opacity:0.9;">
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- How it works -->
-    <section class="section section--tint">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow"><span data-lang="en">How it works</span><span data-lang="hu">Így működik</span></p>
-          <h2><span data-lang="en">Three small steps, starting with a free check.</span><span data-lang="hu">Három kis lépés, egy ingyenes ellenőrzéssel.</span></h2>
+    <!-- 6. EDITORIAL SERIF PULL-QUOTE -->
+    <section class="band dot-canvas--soft">
+      <div class="frame quote-block">
+        <blockquote class="serif-quote">
+          <span data-lang="en">&ldquo;None of these is a people problem. They are follow-up gaps &mdash; and follow-up is what automation does well.&rdquo;</span>
+          <span data-lang="hu">&ldquo;Egyik sem emberi hiba. Ezek utánkövetési rések &ndash; és az utánkövetés az, amit az automatizálás jól csinál.&rdquo;</span>
+        </blockquote>
+        <p class="quote-attr"><span data-lang="en">Zen Automation &middot; Principles</span><span data-lang="hu">Zen Automation &middot; Alapelvek</span></p>
+      </div>
+    </section>
+
+    <!-- 7. INTERACTIVE 6-TAB "WHO WE HELP" SWITCHER -->
+    <section class="band">
+      <div class="frame frame-pad">
+        <div class="sec-head-row">
+          <div class="sec-head">
+            <span class="pill"><span data-lang="en">Who we help</span><span data-lang="hu">Kinek segítünk</span></span>
+            <h2 class="sec-title">
+              <span data-lang="en"><span class="ink-strong">Built for small teams that are already busy.</span> <span class="ink-muted">See where enquiries slip away and what helps first.</span></span>
+              <span data-lang="hu"><span class="ink-strong">Olyan kis csapatoknak készült, akiknek már így is sok a dolguk.</span> <span class="ink-muted">Nézze meg, hol csúsznak el a megkeresések, és mi segít először.</span></span>
+            </h2>
+          </div>
+          <a class="btn btn--outline" href="who-we-help.html">
+            <span data-lang="en">See all 6 industries</span><span data-lang="hu">Mind a 6 iparág</span>
+            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
         </div>
 
-        <div class="steps">
-          <article class="card step-card">
-            <span class="step-num" aria-hidden="true">1</span>
+        <div data-tabs>
+          <div class="tab-bar-6" role="tablist" aria-label="Industries" data-aria-en="Industries" data-aria-hu="Iparágak">
+            <button type="button" class="industry-tab" role="tab" aria-selected="true" data-tab-btn="ind-garages"><span data-lang="en">Garages &amp; trades</span><span data-lang="hu">Autószervizek</span></button>
+            <button type="button" class="industry-tab" role="tab" aria-selected="false" data-tab-btn="ind-clinics"><span data-lang="en">Clinics</span><span data-lang="hu">Rendelők</span></button>
+            <button type="button" class="industry-tab" role="tab" aria-selected="false" data-tab-btn="ind-salons"><span data-lang="en">Salons</span><span data-lang="hu">Szalonok</span></button>
+            <button type="button" class="industry-tab" role="tab" aria-selected="false" data-tab-btn="ind-restaurants"><span data-lang="en">Restaurants</span><span data-lang="hu">Éttermek</span></button>
+            <button type="button" class="industry-tab" role="tab" aria-selected="false" data-tab-btn="ind-shops"><span data-lang="en">Shops</span><span data-lang="hu">Üzletek</span></button>
+            <button type="button" class="industry-tab" role="tab" aria-selected="false" data-tab-btn="ind-pro"><span data-lang="en">Professional</span><span data-lang="hu">Szakmai</span></button>
+          </div>
+
+          <div class="industry-panel" role="tabpanel" data-tab-panel="ind-garages">
+            <div class="industry-visual">
+              <div class="scenario-card">
+                <div class="scenario-line"><span><span data-lang="en">Common gap &middot; Sample scenario</span><span data-lang="hu">Tipikus rés &middot; Mintapélda</span></span><strong><span data-lang="en">Calls while your hands are busy</span><span data-lang="hu">Hívások munka közben</span></strong></div>
+                <div class="scenario-line"><span><span data-lang="en">First reply</span><span data-lang="hu">Első válasz</span></span><p><span data-lang="en">Instant WhatsApp reply when a call rings out.</span><span data-lang="hu">Azonnali WhatsApp-válasz, ha nem tudja felvenni.</span></p></div>
+              </div>
+            </div>
+            <div class="industry-copy">
+              <h3><span data-lang="en">Garages and trades</span><span data-lang="hu">Autószervizek és szakiparosok</span></h3>
+              <p><span data-lang="en">You are under a car or up a ladder when the phone rings. By the time you call back, the job is booked elsewhere.</span><span data-lang="hu">Épp egy autó alatt vagy egy létrán dolgozik, amikor csörög a telefon. Mire visszahívná, a munkát máshol már lefoglalták.</span></p>
+              <div class="industry-fit"><strong><span data-lang="en">What helps first</span><span data-lang="hu">Ami először segít</span></strong><span data-lang="en">Speed-to-lead and follow-up, then AI booking and reminders.</span><span data-lang="hu">Gyors reagálás és utánkövetés, majd AI időpontfoglalás és emlékeztetők.</span></div>
+            </div>
+          </div>
+
+          <div class="industry-panel" role="tabpanel" data-tab-panel="ind-clinics" hidden>
+            <div class="industry-visual">
+              <div class="scenario-card">
+                <div class="scenario-line"><span><span data-lang="en">Common gap &middot; Sample scenario</span><span data-lang="hu">Tipikus rés &middot; Mintapélda</span></span><strong><span data-lang="en">Booking requests while the desk is full</span><span data-lang="hu">Foglalási kérések telt pultnál</span></strong></div>
+                <div class="scenario-line"><span><span data-lang="en">First reply</span><span data-lang="hu">Első válasz</span></span><p><span data-lang="en">Common questions answered &amp; slots offered automatically.</span><span data-lang="hu">Gyakori kérdések megválaszolva, szabad időpontok felkínálva.</span></p></div>
+              </div>
+            </div>
+            <div class="industry-copy">
+              <h3><span data-lang="en">Clinics</span><span data-lang="hu">Rendelők</span></h3>
+              <p><span data-lang="en">Booking requests arrive all day, and the front desk cannot answer while helping a patient.</span><span data-lang="hu">Egész nap érkeznek foglalási kérések, a recepció pedig nem tud válaszolni, miközben egy pácienssel foglalkozik.</span></p>
+              <div class="industry-fit"><strong><span data-lang="en">What helps first</span><span data-lang="hu">Ami először segít</span></strong><span data-lang="en">AI booking and reminders, plus a chat assistant for common questions.</span><span data-lang="hu">AI időpontfoglalás és emlékeztetők, valamint chatasszisztens a gyakori kérdésekre.</span></div>
+            </div>
+          </div>
+
+          <div class="industry-panel" role="tabpanel" data-tab-panel="ind-salons" hidden>
+            <div class="industry-visual">
+              <div class="scenario-card">
+                <div class="scenario-line"><span><span data-lang="en">Common gap &middot; Sample scenario</span><span data-lang="hu">Tipikus rés &middot; Mintapélda</span></span><strong><span data-lang="en">Messages arriving between clients</span><span data-lang="hu">Üzenetek vendégek között</span></strong></div>
+                <div class="scenario-line"><span><span data-lang="en">First reply</span><span data-lang="hu">Első válasz</span></span><p><span data-lang="en">Automatic slot suggestions &amp; day-before reminders.</span><span data-lang="hu">Automatikus időpont-ajánlás és emlékeztetők.</span></p></div>
+              </div>
+            </div>
+            <div class="industry-copy">
+              <h3><span data-lang="en">Salons</span><span data-lang="hu">Szalonok</span></h3>
+              <p><span data-lang="en">Messages arrive between clients. Rebooking and reminders happen only when there is a quiet minute.</span><span data-lang="hu">Az üzenetek az ügyfelek között érkeznek. Az újrafoglalásra és az emlékeztetőkre csak egy csendes percben jut idő.</span></p>
+              <div class="industry-fit"><strong><span data-lang="en">What helps first</span><span data-lang="hu">Ami először segít</span></strong><span data-lang="en">AI booking and reminders, with speed-to-lead for new enquiries.</span><span data-lang="hu">AI időpontfoglalás és emlékeztetők, új megkereséseknél gyors reagálással.</span></div>
+            </div>
+          </div>
+
+          <div class="industry-panel" role="tabpanel" data-tab-panel="ind-restaurants" hidden>
+            <div class="industry-visual">
+              <div class="scenario-card">
+                <div class="scenario-line"><span><span data-lang="en">Common gap &middot; Sample scenario</span><span data-lang="hu">Tipikus rés &middot; Mintapélda</span></span><strong><span data-lang="en">Table enquiries during service</span><span data-lang="hu">Asztalfoglalás szolgálat közben</span></strong></div>
+                <div class="scenario-line"><span><span data-lang="en">First reply</span><span data-lang="hu">Első válasz</span></span><p><span data-lang="en">Group and table requests logged &amp; confirmed calmly.</span><span data-lang="hu">Csoportos és asztalfoglalások rögzítve, visszaigazolva.</span></p></div>
+              </div>
+            </div>
+            <div class="industry-copy">
+              <h3><span data-lang="en">Restaurants</span><span data-lang="hu">Éttermek</span></h3>
+              <p><span data-lang="en">Table and group enquiries come in while the team is on the floor. A message left unanswered can become a booking somewhere else.</span><span data-lang="hu">Asztal- és csoportos foglalások érkeznek, miközben a csapat a teremben dolgozik. Egy válasz nélküli üzenet máshol válik foglalássá.</span></p>
+              <div class="industry-fit"><strong><span data-lang="en">What helps first</span><span data-lang="hu">Ami először segít</span></strong><span data-lang="en">AI chat assistant for bookings and common questions, plus reminders.</span><span data-lang="hu">AI chatasszisztens a foglalásokhoz és a gyakori kérdésekhez, plusz emlékeztetők.</span></div>
+            </div>
+          </div>
+
+          <div class="industry-panel" role="tabpanel" data-tab-panel="ind-shops" hidden>
+            <div class="industry-visual">
+              <div class="scenario-card">
+                <div class="scenario-line"><span><span data-lang="en">Common gap &middot; Sample scenario</span><span data-lang="hu">Tipikus rés &middot; Mintapélda</span></span><strong><span data-lang="en">Questions across three channels</span><span data-lang="hu">Kérdések három csatornán</span></strong></div>
+                <div class="scenario-line"><span><span data-lang="en">First reply</span><span data-lang="hu">Első válasz</span></span><p><span data-lang="en">Hours, stock &amp; delivery answered automatically.</span><span data-lang="hu">Nyitvatartás, készlet és szállítás automatikusan megválaszolva.</span></p></div>
+              </div>
+            </div>
+            <div class="industry-copy">
+              <h3><span data-lang="en">Shops</span><span data-lang="hu">Üzletek</span></h3>
+              <p><span data-lang="en">Customers ask about stock, opening hours or delivery on three different channels while you are serving at the counter.</span><span data-lang="hu">Az ügyfelek készletről, nyitvatartásról vagy szállításról kérdeznek három csatornán, miközben Ön a pultnál áll.</span></p>
+              <div class="industry-fit"><strong><span data-lang="en">What helps first</span><span data-lang="hu">Ami először segít</span></strong><span data-lang="en">AI chat assistant, plus review automation and local SEO.</span><span data-lang="hu">AI chatasszisztens, értékeléskérés automatizálása és helyi SEO.</span></div>
+            </div>
+          </div>
+
+          <div class="industry-panel" role="tabpanel" data-tab-panel="ind-pro" hidden>
+            <div class="industry-visual">
+              <div class="scenario-card">
+                <div class="scenario-line"><span><span data-lang="en">Common gap &middot; Sample scenario</span><span data-lang="hu">Tipikus rés &middot; Mintapélda</span></span><strong><span data-lang="en">Quotes that nobody follows up</span><span data-lang="hu">Ajánlatok utánkövetés nélkül</span></strong></div>
+                <div class="scenario-line"><span><span data-lang="en">First reply</span><span data-lang="hu">Első válasz</span></span><p><span data-lang="en">Every proposal tracked with timely follow-ups.</span><span data-lang="hu">Minden ajánlat szem előtt, időzített utánkövetéssel.</span></p></div>
+              </div>
+            </div>
+            <div class="industry-copy">
+              <h3><span data-lang="en">Professional services</span><span data-lang="hu">Szakmai szolgáltatók</span></h3>
+              <p><span data-lang="en">Enquiries are few but valuable. A proposal that goes unanswered for a week is easy to forget &mdash; and so is the second follow-up.</span><span data-lang="hu">Kevés, de értékes megkeresés érkezik. Egy hétig válasz nélkül maradt ajánlatról könnyű megfeledkezni.</span></p>
+              <div class="industry-fit"><strong><span data-lang="en">What helps first</span><span data-lang="hu">Ami először segít</span></strong><span data-lang="en">Speed-to-lead and follow-up, with CRM and pipeline automation keeping every opportunity visible.</span><span data-lang="hu">Gyors reagálás és utánkövetés, valamint CRM- és pipeline-automatizálás.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="rail-spacer" aria-hidden="true"><div class="frame"></div></div>
+
+    <!-- 8. HOW IT WORKS + RULER TICKS + DIRECT CONTACT BAR -->
+    <section class="band">
+      <div class="frame frame-pad">
+        <div class="sec-head-row">
+          <div class="sec-head">
+            <span class="pill"><span data-lang="en">How it works</span><span data-lang="hu">Így működik</span></span>
+            <h2 class="sec-title">
+              <span data-lang="en"><span class="ink-strong">Three small steps, starting with a free check.</span> <span class="ink-muted">Fixed price in writing before anything begins.</span></span>
+              <span data-lang="hu"><span class="ink-strong">Három kis lépés, egy ingyenes ellenőrzéssel.</span> <span class="ink-muted">Fix ár írásban, mielőtt bármi elkezdődik.</span></span>
+            </h2>
+          </div>
+          <a class="btn btn--outline" href="pricing.html">
+            <span data-lang="en">How pricing works</span><span data-lang="hu">Hogyan működik az árazás</span>
+            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-cell">
+            <span class="step-idx">01</span>
             <h3><span data-lang="en">Free enquiry check</span><span data-lang="hu">Ingyenes megkeresés-ellenőrzés</span></h3>
-            <p><span data-lang="en">Tell us how enquiries reach you today. We look at where they wait and what is worth fixing first. If nothing is worth fixing yet, we will say so.</span><span data-lang="hu">Mesélje el, hogyan érkeznek ma a megkeresések. Megnézzük, hol várakoznak, és mi az, amit érdemes először rendbe tenni. Ha most semmi sem indokolt, ezt is megmondjuk.</span></p>
+            <p><span data-lang="en">Tell us how enquiries reach you today. We look at where they wait and what is worth fixing first. If nothing is worth fixing yet, we will say so.</span><span data-lang="hu">Mesélje el, hogyan érkeznek ma a megkeresések. Megnézzük, hol várakoznak, és mi az, amit érdemes először rendbe tenni.</span></p>
           </article>
-          <article class="card step-card">
-            <span class="step-num" aria-hidden="true">2</span>
+          <article class="step-cell">
+            <span class="step-idx">02</span>
             <h3><span data-lang="en">A clear, small plan</span><span data-lang="hu">Világos, kis léptékű terv</span></h3>
             <p><span data-lang="en">You get a short written summary: what we would set up, how it works and what it costs. Nothing starts until you approve it.</span><span data-lang="hu">Rövid írásos összefoglalót kap: mit állítanánk be, hogyan működik, és mennyibe kerül. Semmi sem indul el, amíg jóvá nem hagyja.</span></p>
           </article>
-          <article class="card step-card">
-            <span class="step-num" aria-hidden="true">3</span>
+          <article class="step-cell">
+            <span class="step-idx">03</span>
             <h3><span data-lang="en">Set up, checked, handed over</span><span data-lang="hu">Beállítás, ellenőrzés, átadás</span></h3>
-            <p><span data-lang="en">We build it using the tools you already have where we can, test it with sample data, and show you exactly what happens and where you can step in.</span><span data-lang="hu">Lehetőség szerint a már meglévő eszközeit használjuk, mintaadatokkal leteszteljük, majd megmutatjuk pontosan, mi történik, és hol tud belenyúlni.</span></p>
+            <p><span data-lang="en">We build it using the tools you already have where we can, test it with sample data, and show you exactly where you can step in.</span><span data-lang="hu">Meglévő eszközeit használva építjük fel, mintaadatokkal leteszteljük, és megmutatjuk, hol tud belenyúlni.</span></p>
           </article>
         </div>
-      </div>
-    </section>
 
-    <!-- Demo teaser -->
-    <section class="section">
-      <div class="container split">
-        <div class="stack">
-          <p class="eyebrow"><span data-lang="en">Demo</span><span data-lang="hu">Demó</span></p>
-          <h2 class="section-title"><span data-lang="en">A missed call at 18:42. A booked job by 18:47.</span><span data-lang="hu">Kihagyott hívás 18:42-kor. Lefoglalt munka 18:47-re.</span></h2>
-          <p class="lead"><span data-lang="en">Follow one made-up enquiry through the whole flow, from the missed call to the booked appointment &mdash; and see where the owner steps in. Every name and message is sample data.</span><span data-lang="hu">Kövessen végig egy kitalált megkeresést a kihagyott hívástól a lefoglalt időpontig, és nézze meg, hol lép be a tulajdonos. Minden név és üzenet mintaadat.</span></p>
-          <a class="btn btn--secondary" href="demo.html"><span data-lang="en">Walk through the demo</span><span data-lang="hu">Végigkövetem a demót</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        <div class="ruler-ticks" aria-hidden="true"></div>
+
+        <div class="direct-bar">
+          <div>
+            <h3><span data-lang="en">No forms, no newsletters &mdash; just reply directly.</span><span data-lang="hu">Nincs űrlap, nincs hírlevél &ndash; írjon közvetlenül.</span></h3>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn--outline" href="mailto:ramwanikirtan@gmail.com?subject=Free%20enquiry%20check" data-mail-en="Free enquiry check" data-mail-hu="Ingyenes megkeresés-ellenőrzés">ramwanikirtan@gmail.com</a>
+            <a class="btn btn--primary" href="https://wa.me/36705342407?text=Hello%20Zen%20Automation%2C%20I%20would%20like%20a%20free%20enquiry%20check%20for%20my%20business." data-wa-en="Hello Zen Automation, I would like a free enquiry check for my business." data-wa-hu="Üdvözlöm! Ingyenes megkeresés-ellenőrzést szeretnék kérni a vállalkozásom számára." target="_blank" rel="noopener">WhatsApp &rarr;</a>
+          </div>
         </div>
-
-        <aside class="mini-timeline" aria-label="Sample timeline" data-aria-en="Sample timeline" data-aria-hu="Minta-idővonal">
-          <div class="mini-timeline-head">
-            <span class="mini-timeline-title"><span data-lang="en">Sample rescue</span><span data-lang="hu">Mintaeset</span></span>
-            <span class="badge"><span data-lang="en">Sample data</span><span data-lang="hu">Mintaadatok</span></span>
-          </div>
-          <div data-lang="en" lang="en">
-            <div class="tl-item">
-              <span class="tl-time">18:42</span>
-              <p class="tl-text"><strong>Missed call</strong><span>The phone rings out while the team is busy.</span></p>
-            </div>
-            <div class="tl-item">
-              <span class="tl-time">18:43</span>
-              <p class="tl-text"><strong>Auto-reply</strong><span>A WhatsApp message goes out straight away.</span></p>
-            </div>
-            <div class="tl-item">
-              <span class="tl-time">18:45</span>
-              <p class="tl-text"><strong>Customer replies</strong><span>The AI assistant collects the details.</span></p>
-            </div>
-            <div class="tl-item tl-item--hot">
-              <span class="tl-time">18:47</span>
-              <p class="tl-text"><strong>Booked</strong><span>Tuesday 9:00 confirmed. Reminder scheduled.</span></p>
-            </div>
-            <div class="tl-item">
-              <span class="tl-time">Next day</span>
-              <p class="tl-text"><strong>Follow-up if quiet</strong><span>A short nudge goes out if the customer has not replied.</span></p>
-            </div>
-          </div>
-          <div data-lang="hu" lang="hu">
-            <div class="tl-item">
-              <span class="tl-time">18:42</span>
-              <p class="tl-text"><strong>Kihagyott hívás</strong><span>Csörög a telefon, de a csapat épp dolgozik.</span></p>
-            </div>
-            <div class="tl-item">
-              <span class="tl-time">18:43</span>
-              <p class="tl-text"><strong>Automatikus válasz</strong><span>Azonnal elmegy egy WhatsApp-üzenet.</span></p>
-            </div>
-            <div class="tl-item">
-              <span class="tl-time">18:45</span>
-              <p class="tl-text"><strong>Az ügyfél válaszol</strong><span>Az AI-asszisztens összegyűjti az adatokat.</span></p>
-            </div>
-            <div class="tl-item tl-item--hot">
-              <span class="tl-time">18:47</span>
-              <p class="tl-text"><strong>Lefoglalva</strong><span>Kedd 9:00 visszaigazolva. Emlékeztető beütemezve.</span></p>
-            </div>
-            <div class="tl-item">
-              <span class="tl-time">Másnap</span>
-              <p class="tl-text"><strong>Utánkövetés, ha csend marad</strong><span>Rövid emlékeztető megy ki, ha az ügyfél nem válaszolt.</span></p>
-            </div>
-          </div>
-        </aside>
       </div>
     </section>
 
-    <!-- CTA -->
+    <!-- 9. FINAL DARK CTA -->
     <section class="cta-band">
-      <div class="container cta-grid">
-        <div class="cta-copy">
-          <p class="eyebrow"><span data-lang="en">Free enquiry check</span><span data-lang="hu">Ingyenes megkeresés-ellenőrzés</span></p>
-          <h2><span data-lang="en">Let&rsquo;s check where your enquiries go.</span><span data-lang="hu">Nézzük meg, hová lesznek a megkeresései.</span></h2>
-          <p class="lead"><span data-lang="en">No pressure and no obligation. We look at how one part of your follow-up works today, tell you plainly whether automation can help, and suggest the smallest useful first step.</span><span data-lang="hu">Nincs nyomás és nincs kötelezettség. Megnézzük, hogyan működik ma az utánkövetés egy szelete, őszintén elmondjuk, segíthet-e az automatizálás, és javaslunk egy legkisebb hasznos első lépést.</span></p>
-        </div>
-        <div class="cta-actions">
-          <a class="btn btn--light" href="https://wa.me/36705342407?text=Hello%20Zen%20Automation%2C%20I%20would%20like%20a%20free%20enquiry%20check%20for%20my%20business." data-wa-en="Hello Zen Automation, I would like a free enquiry check for my business." data-wa-hu="Üdvözlöm! Ingyenes megkeresés-ellenőrzést szeretnék kérni a vállalkozásom számára." target="_blank" rel="noopener">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-            <span data-lang="en">Ask for a free enquiry check</span><span data-lang="hu">Kérek egy ingyenes megkeresés-ellenőrzést</span>
-          </a>
-          <a class="btn btn--ghost" href="mailto:ramwanikirtan@gmail.com?subject=Free%20enquiry%20check" data-mail-en="Free enquiry check" data-mail-hu="Ingyenes megkeresés-ellenőrzés">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7.5 9 5.5 9-5.5"/></svg>
+      <div class="frame cta-inner">
+        <span class="pill pill--dark"><span data-lang="en">Free enquiry check</span><span data-lang="hu">Ingyenes megkeresés-ellenőrzés</span></span>
+        <h2 class="cta-title">
+          <span data-lang="en">Let&rsquo;s check where your enquiries go.</span>
+          <span data-lang="hu">Nézzük meg, hová lesznek a megkeresései.</span>
+        </h2>
+        <p class="cta-lead">
+          <span data-lang="en">No pressure and no obligation. We look at how one part of your follow-up works today, tell you plainly whether automation can help, and suggest the smallest useful first step.</span>
+          <span data-lang="hu">Nincs nyomás és nincs kötelezettség. Megnézzük, hogyan működik ma az utánkövetés egy szelete, őszintén elmondjuk, segíthet-e az automatizálás, és javaslunk egy legkisebb hasznos első lépést.</span>
+        </p>
+        <div class="btn-row btn-row--center">
+          <a class="btn btn--dark-outline btn--lg" href="mailto:ramwanikirtan@gmail.com?subject=Free%20enquiry%20check" data-mail-en="Free enquiry check" data-mail-hu="Ingyenes megkeresés-ellenőrzés">
             <span data-lang="en">Email instead</span><span data-lang="hu">Inkább e-mailt írok</span>
           </a>
-          <p class="cta-contact"><span data-lang="en">WhatsApp: +36&nbsp;70&nbsp;534&nbsp;2407<br><a href="mailto:ramwanikirtan@gmail.com?subject=Free%20enquiry%20check" data-mail-en="Free enquiry check" data-mail-hu="Ingyenes megkeresés-ellenőrzés">ramwanikirtan@gmail.com</a></span><span data-lang="hu">WhatsApp: +36&nbsp;70&nbsp;534&nbsp;2407<br><a href="mailto:ramwanikirtan@gmail.com?subject=Ingyenes%20megkeres%C3%A9s-ellen%C5%91rz%C3%A9s" data-mail-en="Free enquiry check" data-mail-hu="Ingyenes megkeresés-ellenőrzés">ramwanikirtan@gmail.com</a></span></p>
+          <a class="btn btn--dark-primary btn--lg" href="https://wa.me/36705342407?text=Hello%20Zen%20Automation%2C%20I%20would%20like%20a%20free%20enquiry%20check%20for%20my%20business." data-wa-en="Hello Zen Automation, I would like a free enquiry check for my business." data-wa-hu="Üdvözlöm! Ingyenes megkeresés-ellenőrzést szeretnék kérni a vállalkozásom számára." target="_blank" rel="noopener">
+            <span data-lang="en">Ask for a free enquiry check</span><span data-lang="hu">Kérek egy ingyenes megkeresés-ellenőrzést</span>
+          </a>
         </div>
+        <p class="cta-contact">WhatsApp: +36&nbsp;70&nbsp;534&nbsp;2407 &middot; <a href="mailto:ramwanikirtan@gmail.com?subject=Free%20enquiry%20check" data-mail-en="Free enquiry check" data-mail-hu="Ingyenes megkeresés-ellenőrzés">ramwanikirtan@gmail.com</a></p>
       </div>
     </section>
 
   </main>
 
+  <!-- 10. DARK ARCHITECTURAL FOOTER -->
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a class="brand brand--light" href="index.html">
-          <img src="assets/logo-light.svg" alt="" width="34" height="34">
-          <span>Zen Automation</span>
-        </a>
-        <p class="footer-tagline" data-lang="en" lang="en">No enquiry left waiting.</p>
-        <p class="footer-tagline" data-lang="hu" lang="hu">Egy megkeresés se maradjon válasz nélkül.</p>
-        <p class="footer-note" data-lang="en" lang="en">AI automation for small businesses. We help you reply fast and follow up.</p>
-        <p class="footer-note" data-lang="hu" lang="hu">AI-automatizálás kisvállalkozásoknak. Segítünk gyorsan válaszolni és utánkövetni.</p>
+    <div class="frame">
+      <div class="ruler-ticks ruler-ticks--dark" aria-hidden="true"></div>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand brand--light" href="index.html">
+            <img src="assets/logo-light.svg" alt="" width="28" height="28">
+            <span>Zen Automation</span>
+          </a>
+          <p class="footer-tagline" data-lang="en" lang="en">No enquiry left waiting.</p>
+          <p class="footer-tagline" data-lang="hu" lang="hu">Egy megkeresés se maradjon válasz nélkül.</p>
+          <p class="footer-note" data-lang="en" lang="en">AI automation for small businesses. We help you reply fast and follow up.</p>
+          <p class="footer-note" data-lang="hu" lang="hu">AI-automatizálás kisvállalkozásoknak. Segítünk gyorsan válaszolni és utánkövetni.</p>
+        </div>
+
+        <nav aria-label="Footer pages" data-aria-en="Footer pages" data-aria-hu="Lábléc oldalai">
+          <h2 class="footer-heading"><span data-lang="en">Pages</span><span data-lang="hu">Oldalak</span></h2>
+          <ul class="footer-list">
+            <li><a href="index.html"><span data-lang="en">Home</span><span data-lang="hu">Főoldal</span></a></li>
+            <li><a href="services.html"><span data-lang="en">Services</span><span data-lang="hu">Szolgáltatások</span></a></li>
+            <li><a href="who-we-help.html"><span data-lang="en">Who we help</span><span data-lang="hu">Kinek segítünk</span></a></li>
+            <li><a href="demo.html"><span data-lang="en">Demo</span><span data-lang="hu">Demó</span></a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="footer-heading"><span data-lang="en">Studio</span><span data-lang="hu">Stúdió</span></h2>
+          <ul class="footer-list">
+            <li><a href="pricing.html"><span data-lang="en">Pricing</span><span data-lang="hu">Árak</span></a></li>
+            <li><a href="about.html"><span data-lang="en">About</span><span data-lang="hu">Rólunk</span></a></li>
+            <li><a href="contact.html"><span data-lang="en">Contact</span><span data-lang="hu">Kapcsolat</span></a></li>
+            <li><a href="privacy.html"><span data-lang="en">Privacy</span><span data-lang="hu">Adatvédelem</span></a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading"><span data-lang="en">Contact</span><span data-lang="hu">Kapcsolat</span></h2>
+          <ul class="footer-list">
+            <li><a href="https://wa.me/36705342407?text=Hello%20Zen%20Automation%2C%20I%20would%20like%20a%20free%20enquiry%20check%20for%20my%20business." data-wa-en="Hello Zen Automation, I would like a free enquiry check for my business." data-wa-hu="Üdvözlöm! Ingyenes megkeresés-ellenőrzést szeretnék kérni a vállalkozásom számára." target="_blank" rel="noopener">WhatsApp &middot; +36&nbsp;70&nbsp;534&nbsp;2407</a></li>
+            <li><a href="mailto:ramwanikirtan@gmail.com?subject=Free%20enquiry%20check" data-mail-en="Free enquiry check" data-mail-hu="Ingyenes megkeresés-ellenőrzés">ramwanikirtan@gmail.com</a></li>
+            <li style="margin-top:6px;"><a class="text-link text-link--light" href="https://wa.me/36705342407?text=Hello%20Zen%20Automation%2C%20I%20would%20like%20a%20free%20enquiry%20check%20for%20my%20business." data-wa-en="Hello Zen Automation, I would like a free enquiry check for my business." data-wa-hu="Üdvözlöm! Ingyenes megkeresés-ellenőrzést szeretnék kérni a vállalkozásom számára." target="_blank" rel="noopener"><span data-lang="en">Free enquiry check</span><span data-lang="hu">Ingyenes ellenőrzés</span><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+          </ul>
+        </div>
       </div>
 
-      <nav aria-label="Footer pages" data-aria-en="Footer pages" data-aria-hu="Lábléc oldalai">
-        <h2 class="footer-heading"><span data-lang="en">Pages</span><span data-lang="hu">Oldalak</span></h2>
-        <ul class="footer-list">
-          <li><a href="index.html"><span data-lang="en">Home</span><span data-lang="hu">Főoldal</span></a></li>
-          <li><a href="services.html"><span data-lang="en">Services</span><span data-lang="hu">Szolgáltatások</span></a></li>
-          <li><a href="who-we-help.html"><span data-lang="en">Who we help</span><span data-lang="hu">Kinek segítünk</span></a></li>
-          <li><a href="demo.html"><span data-lang="en">Demo</span><span data-lang="hu">Demó</span></a></li>
-          <li><a href="pricing.html"><span data-lang="en">Pricing</span><span data-lang="hu">Árak</span></a></li>
-          <li><a href="about.html"><span data-lang="en">About</span><span data-lang="hu">Rólunk</span></a></li>
-          <li><a href="contact.html"><span data-lang="en">Contact</span><span data-lang="hu">Kapcsolat</span></a></li>
-          <li><a href="privacy.html"><span data-lang="en">Privacy</span><span data-lang="hu">Adatvédelem</span></a></li>
-        </ul>
-      </nav>
-
-      <div>
-        <h2 class="footer-heading"><span data-lang="en">Contact</span><span data-lang="hu">Kapcsolat</span></h2>
-        <ul class="footer-list">
-          <li><a href="https://wa.me/36705342407?text=Hello%20Zen%20Automation%2C%20I%20would%20like%20a%20free%20enquiry%20check%20for%20my%20business." data-wa-en="Hello Zen Automation, I would like a free enquiry check for my business." data-wa-hu="Üdvözlöm! Ingyenes megkeresés-ellenőrzést szeretnék kérni a vállalkozásom számára." target="_blank" rel="noopener">WhatsApp &middot; +36&nbsp;70&nbsp;534&nbsp;2407</a></li>
-          <li><a href="mailto:ramwanikirtan@gmail.com?subject=Free%20enquiry%20check" data-mail-en="Free enquiry check" data-mail-hu="Ingyenes megkeresés-ellenőrzés">ramwanikirtan@gmail.com</a></li>
-        </ul>
-        <a class="text-link text-link--light footer-cta" href="https://wa.me/36705342407?text=Hello%20Zen%20Automation%2C%20I%20would%20like%20a%20free%20enquiry%20check%20for%20my%20business." data-wa-en="Hello Zen Automation, I would like a free enquiry check for my business." data-wa-hu="Üdvözlöm! Ingyenes megkeresés-ellenőrzést szeretnék kérni a vállalkozásom számára." target="_blank" rel="noopener"><span data-lang="en">Ask for a free enquiry check</span><span data-lang="hu">Kérek egy ingyenes megkeresés-ellenőrzést</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-      </div>
-    </div>
-
-    <div class="container footer-bottom">
-      <p>&copy; 2026 Zen Automation</p>
-      <div class="lang-switch" role="group" aria-label="Language" data-aria-en="Language" data-aria-hu="Nyelv">
-        <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
-        <span class="lang-sep" aria-hidden="true">/</span>
-        <button type="button" class="lang-btn" data-set-lang="hu" aria-pressed="false">HU</button>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Zen Automation</p>
+        <div class="lang-switch" role="group" aria-label="Language" data-aria-en="Language" data-aria-hu="Nyelv">
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-set-lang="hu" aria-pressed="false">HU</button>
+        </div>
       </div>
     </div>
   </footer>
