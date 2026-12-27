@@ -1,0 +1,1 @@
+import{t}from"./motion.DXS_guzD.js";var e=document.querySelector(`[data-tools]`),n=e?.querySelector(`button`);e&&n&&!t&&(e.dataset.live=``,n.addEventListener(`click`,()=>{let t=n.getAttribute(`aria-pressed`)!==`true`;n.setAttribute(`aria-pressed`,String(t)),e.toggleAttribute(`data-paused`,t)}));

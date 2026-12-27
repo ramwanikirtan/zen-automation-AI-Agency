@@ -1,0 +1,1 @@
+var e=matchMedia(`(prefers-reduced-motion: reduce)`).matches,t=matchMedia(`(min-width: 900px)`),n=e=>Math.max(0,Math.min(1,e));function r(e){let t=!1,n=()=>{t||(t=!0,requestAnimationFrame(()=>{t=!1,e()}))};addEventListener(`scroll`,n,{passive:!0}),addEventListener(`resize`,n),e()}export{t as i,n,r,e as t};
