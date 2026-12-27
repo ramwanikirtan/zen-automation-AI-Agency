@@ -1,0 +1,170 @@
+---
+import Icon from './Icon.astro';
+import { nav, site, ui } from '../content/site';
+import { href, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  path: string;
+}
+const { lang, path } = Astro.props;
+const current = (p: string) => (p === path ? 'page' : undefined);
+---
+
+<header class="header on-pine">
+  <div class="wrap bar">
+    <a class="brand" href={href(lang)} aria-label={ui.homeLink[lang]}>
+      <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M35.39 9.42A18.5 18.5 0 1 0 35.39 38.58" />
+        <path d="M15 17.5H32.5L15 31H38.8" />
+        <path d="M33.8 27.2L38.8 31L33.8 34.8" />
+      </svg>
+      <span>{site.name}</span>
+    </a>
+
+    <nav class="links" aria-label={ui.mainNav[lang]}>
+      <ul>
+        {nav.map((n) => <li><a href={href(lang, n.path)} aria-current={current(n.path)}>{n.label[lang]}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="langs" role="group" aria-label={ui.language[lang]}>
+      <a href={href('en', path)} lang="en" hreflang="en" aria-label="English" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+      <span aria-hidden="true">/</span>
+      <a href={href('hu', path)} lang="hu" hreflang="hu" aria-label="Magyar" aria-current={lang === 'hu' ? 'true' : undefined}>HU</a>
+    </div>
+
+    <a class="button button--quiet button--small book" href={href(lang, 'contact')}>{ui.bookShort[lang]}</a>
+
+    <button class="toggle" type="button" popovertarget="menu" aria-label={ui.menu[lang]}><Icon name="list" /></button>
+  </div>
+
+  <!-- Native popover: opens, closes on Escape and works without JavaScript. -->
+  <div id="menu" class="menu on-pine" popover>
+    <button class="toggle" type="button" popovertarget="menu" popovertargetaction="hide" aria-label={ui.close[lang]}><Icon name="x" /></button>
+    <nav aria-label={ui.mainNav[lang]}>
+      <ul>
+        {nav.map((n) => <li><a href={href(lang, n.path)} aria-current={current(n.path)}>{n.label[lang]}</a></li>)}
+      </ul>
+    </nav>
+    <a class="button" href={href(lang, 'contact')}>{ui.bookShort[lang]}<Icon name="arrowRight" /></a>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 5;
+    background: none;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    height: 72px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    margin-right: auto;
+    font: 500 1.25rem/1 var(--font-display);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .links,
+  .book {
+    display: none;
+  }
+  .langs {
+    display: flex;
+    align-items: center;
+    color: var(--sage);
+    font-size: 1rem;
+  }
+  .langs a {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .langs a[aria-current] {
+    color: var(--mist);
+    font-weight: 600;
+  }
+  .toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .toggle :global(svg) {
+    width: 26px;
+    height: 26px;
+  }
+  .menu {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: 14px var(--margin) 32px;
+    border: 0;
+  }
+  .menu:popover-open {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .menu .toggle {
+    align-self: flex-end;
+  }
+  .menu li a {
+    display: block;
+    padding: 12px 0;
+    font: 500 2.75rem/1 var(--font-display);
+    letter-spacing: -0.03em;
+    text-decoration: none;
+  }
+  @media (hover: hover) {
+    .links a:hover,
+    .langs a:hover {
+      color: var(--mist);
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+  }
+  @media (min-width: 900px) {
+    .bar {
+      height: 88px;
+      gap: 20px;
+    }
+    .links {
+      display: block;
+    }
+    .links ul {
+      display: flex;
+      gap: 4px;
+    }
+    .links a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: 12px;
+      font-size: 1rem;
+      text-decoration: none;
+    }
+    .book {
+      display: inline-flex;
+    }
+    .bar > .toggle {
+      display: none;
+    }
+  }
+</style>

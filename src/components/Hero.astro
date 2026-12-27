@@ -1,0 +1,237 @@
+---
+import Icon from './Icon.astro';
+import Tangle from './Tangle.astro';
+import { hero } from '../content/home';
+import { href, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<section class="hero on-pine" data-hero>
+  <div class="art" aria-hidden="true">
+    <div class="box" data-hero-box>
+      <div class="still wide"><Tangle variant="wide" /></div>
+      <div class="still narrow"><Tangle variant="narrow" /></div>
+    </div>
+    <div class="calm"></div>
+  </div>
+
+  <div class="wrap copy">
+    <h1>
+      {hero.headline[lang].map((line, i) => <span class="word" style={`--i:${i}`}>{line}{' '}</span>)}
+    </h1>
+    <div class="side">
+      <p>{hero.text[lang]}</p>
+      <div class="actions">
+        <a class="button" href={href(lang, 'contact')}>{hero.primary[lang]}<Icon name="arrowRight" /></a>
+        <a class="button button--quiet" href="#services">{hero.secondary[lang]}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- The line arrives here in Pine. Section 2 is built on this after approval. -->
+<div class="handoff on-mist" aria-hidden="true"></div>
+
+<script>
+  import '../scripts/hero';
+</script>
+
+<style>
+  .hero,
+  .handoff {
+    /* One x position, shared by the hero and the section below it. */
+    --content: min(100%, var(--max));
+    --exit: calc(100% - 17px);
+    --size: min(88vw, 400px);
+    --stroke: calc(var(--size) * 0.021);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 100svh;
+    padding-top: 340px;
+  }
+  .art,
+  .art :global(canvas) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .art :global(canvas) {
+    opacity: 0;
+  }
+  .art[data-live] :global(canvas) {
+    opacity: 1;
+  }
+  .art[data-live] .still {
+    visibility: hidden;
+  }
+
+  /* Phones: exitX is 0.86, so the exit sits at 93% of the box. */
+  .box {
+    position: absolute;
+    left: var(--exit);
+    top: 62px;
+    width: var(--size);
+    height: var(--size);
+    margin-left: calc(var(--size) * -0.93);
+  }
+  .wide {
+    display: none;
+  }
+  .still {
+    height: 100%;
+  }
+
+  /* Straight state, for visitors who ask for less motion. */
+  .calm {
+    display: none;
+    position: absolute;
+    top: 190px;
+    bottom: 0;
+    left: 0;
+    width: calc(var(--exit) + var(--stroke) / 2);
+    border: solid var(--line);
+    border-width: var(--stroke) var(--stroke) 0 0;
+    border-top-right-radius: 72px;
+  }
+  .handoff::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--exit);
+    width: var(--stroke);
+    margin-left: calc(var(--stroke) / -2);
+    background: var(--line);
+  }
+  .handoff {
+    height: 40vh;
+  }
+
+  .copy {
+    position: relative;
+    padding-bottom: 32px;
+  }
+  h1 {
+    font-size: var(--size-hero);
+  }
+  .word {
+    display: block;
+    width: max-content;
+    animation: rise 0.9s var(--ease) calc(0.15s + var(--i) * 0.14s) backwards;
+  }
+  .side {
+    margin-top: 22px;
+    animation: rise 0.7s var(--ease) 0.5s backwards;
+  }
+  .side p {
+    max-width: 300px;
+  }
+  .actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  /* Position only: the text is readable from the first frame. */
+  @keyframes rise {
+    from {
+      transform: translateY(24px);
+    }
+  }
+
+  @media (min-width: 600px) and (max-width: 899px) {
+    .side p {
+      max-width: 480px;
+    }
+    .hero,
+    .handoff {
+      --size: min(76vw, 52svh);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .hero,
+    .handoff {
+      --exit: calc(50% + var(--content) * 0.04);
+      --size: min(54vw, 84svh, 860px);
+      --stroke: calc(var(--size) * 0.0165);
+    }
+    .hero {
+      min-height: max(100svh, 620px);
+      padding-top: 88px;
+    }
+    /* Wide: exitX is -0.3, so the exit sits at 35% of the box. */
+    .box {
+      top: calc((100svh - 190px - var(--size)) / 2);
+      width: var(--size);
+      height: var(--size);
+      margin-left: calc(var(--size) * -0.35);
+    }
+    .calm {
+      top: 34%;
+      border-top-right-radius: 160px;
+    }
+    .wide {
+      display: block;
+    }
+    .narrow {
+      display: none;
+    }
+    .copy {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: var(--gap);
+      align-items: end;
+      padding-bottom: 48px;
+    }
+    h1 {
+      grid-column: 1 / 8;
+      margin-left: -0.04em;
+    }
+    /* The Hungarian headline is wider and must stay clear of the line. */
+    :global(html[lang='hu']) h1 {
+      font-size: clamp(3.25rem, 7.4vw, 7.4rem);
+    }
+    .side {
+      grid-column: 8 / 13;
+      margin: 0;
+    }
+    .side p {
+      max-width: 46ch;
+    }
+    .actions {
+      flex-flow: row wrap;
+    }
+  }
+
+  @media (min-width: 900px) and (max-width: 1399px) {
+    /* The text column is taller here, so the tangle keeps clear of it. */
+    .hero,
+    .handoff {
+      --size: clamp(280px, (100svh - 420px) * 1.46, 54vw);
+    }
+    .box {
+      top: calc(84px - var(--size) * 0.157);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .box {
+      display: none;
+    }
+    .calm {
+      display: block;
+    }
+  }
+</style>

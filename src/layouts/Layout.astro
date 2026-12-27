@@ -1,0 +1,42 @@
+---
+import '../styles/global.css';
+import displayFont from '@fontsource-variable/funnel-display/files/funnel-display-latin-wght-normal.woff2?url';
+import bodyFont from '@fontsource/hanken-grotesk/files/hanken-grotesk-latin-400-normal.woff2?url';
+import Header from '../components/Header.astro';
+import { site, ui } from '../content/site';
+import { href, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  /** Path without language prefix, for example "services". Empty for the home page. */
+  path?: string;
+  title: string;
+  description: string;
+}
+const { lang, path = '', title, description } = Astro.props;
+const abs = (l: Lang) => new URL(href(l, path), Astro.site).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!site.indexable && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#0B2B24" />
+    <link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={bodyFont} crossorigin />
+    <link rel="canonical" href={abs(lang)} />
+    <link rel="alternate" hreflang="en" href={abs('en')} />
+    <link rel="alternate" hreflang="hu" href={abs('hu')} />
+    <link rel="alternate" hreflang="x-default" href={abs('en')} />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{ui.skip[lang]}</a>
+    <Header lang={lang} path={path} />
+    <main id="main"><slot /></main>
+  </body>
+</html>

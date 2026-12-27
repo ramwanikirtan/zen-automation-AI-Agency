@@ -1,0 +1,15 @@
+---
+import Hero from './Hero.astro';
+import Layout from '../layouts/Layout.astro';
+import { homeMeta } from '../content/home';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<Layout lang={lang} title={homeMeta.title[lang]} description={homeMeta.description[lang]}>
+  <Hero lang={lang} />
+</Layout>

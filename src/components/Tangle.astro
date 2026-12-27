@@ -1,0 +1,62 @@
+---
+/**
+ * Still SVG of the tangle: shown while WebGL loads, if it fails, and on phones.
+ * Cut into short pieces sorted by depth, so strands pass over and under each other.
+ */
+import { light, perspective, RADIUS, tangle, type Variant } from '../lib/zen-line';
+
+interface Props {
+  variant: Variant;
+}
+const { variant } = Astro.props;
+const STEP = 4;
+const points = tangle(variant, variant === 'wide' ? 721 : 801).map(([x, y, z]) => {
+  const p = perspective(z);
+  return { x: Math.round(x * p * 1000), y: Math.round(y * p * 1000), z };
+});
+
+const pine = [11, 43, 36];
+const marigold = [255, 181, 46];
+const count = (points.length - 1) / STEP;
+const pieces = Array.from({ length: count }, (_, i) => {
+  const run = points.slice(i * STEP, i * STEP + STEP + 1);
+  const z = run[STEP / 2].z;
+  const l = light(z);
+  const d = run.map((p, k) => (k ? `l${p.x - run[k - 1].x} ${p.y - run[k - 1].y}` : `M${p.x} ${p.y}`)).join('');
+  return {
+    d,
+    z,
+    delay: Math.round((i / count) * 1300),
+    width: Math.round(RADIUS[variant] * 2000 * perspective(z)),
+    colour: `rgb(${pine.map((c, k) => Math.round(c + (marigold[k] - c) * l)).join(' ')})`,
+  };
+}).sort((a, b) => a.z - b.z);
+---
+
+<svg viewBox="-1000 -1000 2000 2000" fill="none" stroke-linejoin="round" aria-hidden="true">
+  {
+    pieces.map((p) => (
+      <g style={`--t:${p.delay}ms`}>
+        <path d={p.d} stroke="#0B2B24" stroke-width={Math.round(p.width * 1.7)} />
+        <path d={p.d} stroke={p.colour} stroke-width={p.width} stroke-linecap="round" />
+      </g>
+    ))
+  }
+</svg>
+
+<style>
+  svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  /* The pieces appear in order, so the line draws itself in without JavaScript. */
+  g {
+    animation: appear 0.1s linear var(--t) backwards;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+</style>
