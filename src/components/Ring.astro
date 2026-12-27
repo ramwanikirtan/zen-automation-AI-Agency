@@ -1,0 +1,63 @@
+---
+/** The end of the line: it turns in from the left and almost closes around what is inside. */
+---
+
+<div class="end">
+  <span class="path" aria-hidden="true"></span>
+  <div class="ring" data-ring><slot /></div>
+</div>
+
+<style>
+  .end {
+    /* Distance from the line to the ring. The section around it can change this. */
+    --from: 28px;
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+  }
+  .path {
+    position: absolute;
+    bottom: calc(50% - var(--stroke) / 2);
+    left: calc(var(--from) * -1 - var(--stroke) / 2);
+    width: calc(var(--from) + var(--stroke));
+    height: 400vh;
+    border: solid var(--line);
+    border-width: 0 0 var(--stroke) var(--stroke);
+    border-bottom-left-radius: calc(var(--from) * 0.9);
+    pointer-events: none;
+  }
+  .ring {
+    position: relative;
+    padding: 12px;
+    border: var(--stroke) solid var(--line);
+    border-radius: 34px;
+  }
+  /* The opening. It closes once a message has really been accepted. */
+  .ring::after {
+    content: '';
+    position: absolute;
+    top: calc(var(--stroke) * -1 - 1px);
+    right: 34px;
+    width: 40px;
+    height: calc(var(--stroke) + 2px);
+    background: var(--ground);
+    transform-origin: right;
+    transition: transform 0.6s var(--ease);
+  }
+  .ring:global([data-closed])::after {
+    transform: scaleX(0);
+  }
+  @media (min-width: 900px) {
+    .end {
+      --from: 68px;
+    }
+    .ring {
+      padding: 16px;
+      border-radius: 46px;
+    }
+    .ring::after {
+      right: 46px;
+      width: 56px;
+    }
+  }
+</style>

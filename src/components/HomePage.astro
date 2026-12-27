@@ -1,5 +1,13 @@
 ---
+import Contact from './Contact.astro';
+import Day from './Day.astro';
 import Hero from './Hero.astro';
+import People from './People.astro';
+import Process from './Process.astro';
+import Samples from './Samples.astro';
+import Services from './Services.astro';
+import Tools from './Tools.astro';
+import TryIt from './TryIt.astro';
 import Layout from '../layouts/Layout.astro';
 import { homeMeta } from '../content/home';
 import type { Lang } from '../lib/i18n';
@@ -12,4 +20,12 @@ const { lang } = Astro.props;
 
 <Layout lang={lang} title={homeMeta.title[lang]} description={homeMeta.description[lang]}>
   <Hero lang={lang} />
+  <Tools lang={lang} />
+  <Day lang={lang} />
+  <Services lang={lang} />
+  <TryIt lang={lang} />
+  <Samples lang={lang} />
+  <Process lang={lang} />
+  <People lang={lang} />
+  <Contact lang={lang} />
 </Layout>

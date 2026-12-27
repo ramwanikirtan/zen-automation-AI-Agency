@@ -24,7 +24,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # Both are public values, set under Settings > Secrets and variables > Actions > Variables.
       - run: npm run build
+        env:
+          PUBLIC_WEB3FORMS_KEY: ${{ vars.PUBLIC_WEB3FORMS_KEY }}
+          PUBLIC_HCAPTCHA_SITEKEY: ${{ vars.PUBLIC_HCAPTCHA_SITEKEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

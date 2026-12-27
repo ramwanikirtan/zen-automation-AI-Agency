@@ -40,7 +40,7 @@ export const RADIUS: Record<Variant, number> = { wide: 0.0165, narrow: 0.021 };
 
 const TAU = Math.PI * 2;
 
-function catmullRom(points: Vec3[], perSpan: number): Vec3[] {
+export function catmullRom(points: Vec3[], perSpan: number): Vec3[] {
   const out: Vec3[] = [];
   const at = (i: number) => points[Math.max(0, Math.min(points.length - 1, i))];
   for (let i = 0; i < points.length - 1; i++) {
@@ -64,7 +64,7 @@ function catmullRom(points: Vec3[], perSpan: number): Vec3[] {
 }
 
 /** Spreads n points evenly along the length of a polyline. */
-function resample(points: Vec3[], n: number): Vec3[] {
+export function resample(points: Vec3[], n: number): Vec3[] {
   const len = [0];
   for (let i = 1; i < points.length; i++) {
     const [p, q] = [points[i - 1], points[i]];

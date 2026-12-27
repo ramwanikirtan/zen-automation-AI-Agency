@@ -1,0 +1,69 @@
+---
+// GitHub Pages serves this one file for every missing address, so it speaks both languages.
+import Icon from '../components/Icon.astro';
+import { notFound as copy } from '../content/form';
+import { site } from '../content/site';
+import Layout from '../layouts/Layout.astro';
+import { href } from '../lib/i18n';
+---
+
+<Layout lang="en" title={`404 | ${site.name}`} description={copy.text.en} hidden>
+  <section class="lost on-pine">
+    <!-- The line runs in, makes one loop and stops. -->
+    <svg viewBox="0 0 1200 300" fill="none" aria-hidden="true">
+      <path d="M-900 150H430C640 150 720 40 640 40S560 150 700 210S880 230 880 150" vector-effect="non-scaling-stroke" stroke-linecap="round" />
+    </svg>
+    <div class="wrap">
+      {
+        (['en', 'hu'] as const).map((lang) => {
+          const Title = lang === 'en' ? 'h1' : 'h2';
+          return (
+            <div lang={lang}>
+              <Title class="title">{copy.headline[lang]}</Title>
+              <p>{copy.text[lang]}</p>
+              <a class:list={['button', { 'button--quiet': lang === 'hu' }]} href={href(lang)}>{copy.home[lang]}<Icon name="arrowRight" /></a>
+            </div>
+          );
+        })
+      }
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .lost {
+    overflow: clip;
+    padding-block: 110px 88px;
+  }
+  svg:not(.button svg) {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    overflow: visible;
+  }
+  path {
+    stroke: var(--line);
+    stroke-width: clamp(8px, 1vw, 14px);
+  }
+  .wrap {
+    display: grid;
+    gap: 64px;
+    margin-top: 40px;
+  }
+  .title {
+    font-size: clamp(2.25rem, 4.6vw, 4.5rem);
+    text-wrap: balance;
+  }
+  p {
+    margin-block: 20px 28px;
+  }
+  @media (min-width: 900px) {
+    .wrap {
+      grid-template-columns: 7fr 5fr;
+      gap: 48px;
+    }
+    [lang='hu'] .title {
+      font-size: clamp(2rem, 3.2vw, 3rem);
+    }
+  }
+</style>

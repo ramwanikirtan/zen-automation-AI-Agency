@@ -1,0 +1,150 @@
+---
+/** Contact section: on the home page and, with the main heading, on the Contact page. */
+import Form from './Form.astro';
+import { contact } from '../content/home';
+import { bookingLink, contactDetails, ui } from '../content/site';
+import { showPlaceholders } from '../lib/draft';
+import type { Lang } from '../lib/i18n';
+import { mailLink, whatsappLink } from '../lib/links';
+
+interface Props {
+  lang: Lang;
+  page?: boolean;
+}
+const { lang, page = false } = Astro.props;
+const Title = page ? 'h1' : 'h2';
+const booking = showPlaceholders || !bookingLink.isPlaceholder;
+---
+
+<section id="contact" class:list={['contact on-pine zen', { page }]}>
+  <div class="track">
+    <div class="inner">
+      <div class="ask rail">
+        <Title class="title">{contact.headline[lang]}</Title>
+        <p>{contact.text[lang]}</p>
+        <ul>
+          <li><a href={whatsappLink(lang)}>WhatsApp<span>{contactDetails.whatsappShown}</span></a></li>
+          <li><a href={mailLink(lang)}>{contact.emailLabel[lang]}<span>{contactDetails.email}</span></a></li>
+          {
+            booking && (
+              <li>
+                {bookingLink.isPlaceholder
+                  ? <p>{bookingLink.label[lang]} <span class="placeholder">{ui.placeholder[lang]}</span></p>
+                  : <a href={bookingLink.url}>{bookingLink.label[lang]}</a>}
+              </li>
+            )
+          }
+        </ul>
+      </div>
+      <div class="form"><Form lang={lang} /></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    position: relative;
+    overflow: clip;
+    padding-block: 72px;
+  }
+  .page {
+    padding-top: 128px;
+  }
+  /* On its own page the line starts below the menu, with a dot. */
+  .page .inner::before,
+  .page .inner::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: -128px;
+    left: 0;
+    width: 100%;
+    height: 94px;
+    background: var(--ground);
+  }
+  .page .inner::after {
+    top: -34px;
+    left: var(--e);
+    width: calc(var(--stroke) * 2.6);
+    height: calc(var(--stroke) * 2.6);
+    border-radius: 50%;
+    background: var(--line);
+    transform: translate(-50%, -50%);
+  }
+  .ask::before {
+    display: none;
+  }
+  .title {
+    font-size: var(--size-heading);
+    text-wrap: balance;
+  }
+  .page .title {
+    font-size: clamp(2.5rem, 5vw, 5rem);
+  }
+  .ask p {
+    margin-top: 24px;
+  }
+  ul {
+    margin-top: 28px;
+  }
+  li {
+    border-top: 1px solid color-mix(in srgb, var(--mist) 28%, transparent);
+  }
+  li a,
+  li p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 16px;
+    min-height: 52px;
+    padding-block: 8px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .ask li p {
+    margin: 0;
+    color: var(--text-2);
+  }
+  li a span:not(.placeholder) {
+    color: var(--text-2);
+    font-weight: 400;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    overflow-wrap: anywhere;
+  }
+  li a:hover span {
+    color: var(--text);
+  }
+  .form {
+    margin-top: 56px;
+    padding-inline: 52px var(--margin);
+  }
+
+  @media (min-width: 900px) {
+    .contact {
+      padding-block: var(--section) 120px;
+    }
+    .page {
+      padding-top: 176px;
+    }
+    .page .inner::before {
+      top: -176px;
+      height: 122px;
+    }
+    .page .inner::after {
+      top: -54px;
+    }
+    .inner {
+      display: grid;
+      grid-template-columns: var(--e) 1fr;
+    }
+    .ask {
+      padding: 0 64px 0 var(--side);
+    }
+    .form {
+      margin: 0;
+      padding: 0 var(--side) 0 68px;
+    }
+  }
+</style>

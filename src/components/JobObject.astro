@@ -1,0 +1,108 @@
+---
+/**
+ * The five small objects of the working day. Each has a "todo" layer and a
+ * "done" layer; --s (0 to 1) moves from one to the other.
+ */
+interface Props {
+  name: 'email' | 'invoice' | 'booking' | 'quote' | 'sheet';
+}
+const { name } = Astro.props;
+---
+
+<svg viewBox="0 0 132 104" aria-hidden="true">
+  {
+    name === 'email' && (
+      <>
+        <rect class="paper" x="2" y="10" width="128" height="84" rx="9" />
+        <path class="ink" d="M6 16 58 56a13 13 0 0 0 16 0L126 16" />
+        <circle class="todo solid" cx="26" cy="76" r="6" />
+        <path class="done ink" d="M46 77H88M55 68l-9 9 9 9" />
+      </>
+    )
+  }
+  {
+    name === 'invoice' && (
+      <>
+        <path class="paper" d="M32 2h48l22 22v70a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8V10a8 8 0 0 1 8-8Z" />
+        <path class="ink" d="M80 2v14a8 8 0 0 0 8 8h14" />
+        <path class="todo ink" d="M38 38l22 3M38 54l46-4M38 66l30 5M40 86l36-4" />
+        <path class="done ink" d="M38 40h16M38 56h16M38 72h16M38 88h16M68 40h20M68 56h20M68 72h20M68 88h20" />
+      </>
+    )
+  }
+  {
+    name === 'booking' && (
+      <>
+        <rect class="paper" x="14" y="10" width="104" height="92" rx="9" />
+        <path class="ink" d="M14 34h104M40 3v14M92 3v14" />
+        <path class="todo ink" d="M56 56a10 10 0 1 1 14 9q-4 2-4 7M66 85v.5" />
+        <g class="done solid">
+          <circle cx="38" cy="52" r="3.5" /><circle cx="66" cy="52" r="3.5" /><circle cx="94" cy="52" r="3.5" />
+          <circle cx="38" cy="84" r="3.5" /><rect x="53" y="70" width="26" height="26" rx="5" /><circle cx="94" cy="84" r="3.5" />
+        </g>
+      </>
+    )
+  }
+  {
+    name === 'quote' && (
+      <>
+        <path class="paper" d="M12 8h108a9 9 0 0 1 9 9v52a9 9 0 0 1-9 9H54L34 98V78H12a9 9 0 0 1-9-9V17a9 9 0 0 1 9-9Z" />
+        <g class="todo solid">
+          <circle cx="44" cy="43" r="6" /><circle cx="66" cy="43" r="6" /><circle cx="88" cy="43" r="6" />
+        </g>
+        <path class="done ink" d="M26 34h54M26 52h34M88 58l10 10 20-24" transform="translate(-4 -8)" />
+      </>
+    )
+  }
+  {
+    name === 'sheet' && (
+      <>
+        <rect class="paper" x="4" y="6" width="124" height="92" rx="9" />
+        <path class="todo ink" d="M4 29h124M4 52h124M4 75h124M45 6v92M87 6v92" />
+        <path class="done ink" d="M20 82h92" />
+        <g class="done solid">
+          <rect x="26" y="58" width="16" height="24" rx="3" /><rect x="49" y="46" width="16" height="36" rx="3" />
+          <rect x="72" y="52" width="16" height="30" rx="3" /><rect x="95" y="24" width="16" height="58" rx="3" />
+        </g>
+      </>
+    )
+  }
+</svg>
+
+<style>
+  svg {
+    --s: 1;
+    --h: 0;
+    --p: calc(var(--s) * 100%);
+    --hp: calc(var(--h) * 100%);
+    --paper: color-mix(in srgb, var(--marigold) var(--hp), color-mix(in srgb, var(--pine) var(--p), var(--white)));
+    --ink: color-mix(in srgb, var(--pine) var(--hp), color-mix(in srgb, var(--mist) var(--p), var(--pine)));
+    width: 100%;
+    overflow: visible;
+  }
+  :global([data-live]) svg {
+    --s: inherit;
+    --h: inherit;
+  }
+  .paper {
+    fill: var(--paper);
+    stroke: var(--pine);
+    stroke-width: 2.5;
+  }
+  .ink {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .solid {
+    fill: var(--ink);
+  }
+  .todo {
+    opacity: calc(1 - var(--s) * 2);
+  }
+  .done {
+    opacity: calc(var(--s) * 2 - 1);
+  }
+</style>

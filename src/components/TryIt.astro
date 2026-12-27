@@ -1,0 +1,425 @@
+---
+import Icon from './Icon.astro';
+import { scenarios, tryIt } from '../content/tryit';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<!-- A scripted demo. Without JavaScript all three tasks are shown in full. -->
+<section
+  id="try" class="try on-pine zen" data-try
+  data-status={tryIt.status[lang]} data-steps={JSON.stringify(tryIt.steps.map((s) => s[lang]))}
+>
+  <div class="track">
+    <div class="inner">
+      <div class="head rail">
+        <div class="title">
+          <h2>{tryIt.headline[lang]}</h2>
+          <p class="label">{tryIt.label[lang]}</p>
+        </div>
+        <div class="choices" role="group" aria-label={tryIt.choose[lang]}>
+          {scenarios.map((s, i) => (
+            <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{s.name[lang]}</button>
+          ))}
+        </div>
+        <span class="turn a" aria-hidden="true"></span>
+      </div>
+
+      <div class="stage">
+        <span class="turn b" aria-hidden="true"></span>
+        <span class="turn c" aria-hidden="true"></span>
+        <span class="turn c2" aria-hidden="true"></span>
+        <div class="panels">
+          {
+            scenarios.map((s, i) => (
+              <div class:list={['panel', { on: i === 0 }]} role="group" aria-label={s.name[lang]} data-panel>
+                <h3>{s.name[lang]}</h3>
+                <ol>
+                  <li class="done">
+                    <h4>{tryIt.steps[0][lang]}</h4>
+                    <div class="body paper">
+                      <small>{s.source[lang]}</small>
+                      <p>{s.arrived[lang]}</p>
+                    </div>
+                  </li>
+                  <li class="done">
+                    <h4>{tryIt.steps[1][lang]}</h4>
+                    <dl class="body">
+                      {s.read.map((r) => (
+                        <div>
+                          <dt>{r.label[lang]}</dt>
+                          <dd>{r.value[lang]}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </li>
+                  <li class="done">
+                    <h4>{tryIt.steps[2][lang]}</h4>
+                    <ul class="body">{s.did.map((d) => <li><Icon name="check" />{d[lang]}</li>)}</ul>
+                  </li>
+                  <li class="done">
+                    <h4>{tryIt.steps[3][lang]}</h4>
+                    <p class="body ask">{s.approve[lang]}</p>
+                  </li>
+                </ol>
+              </div>
+            ))
+          }
+        </div>
+        <div class="controls rail">
+          <button type="button" class="button button--quiet button--small" data-replay><Icon name="replay" />{tryIt.replay[lang]}</button>
+          <button type="button" class="step" data-back aria-label={tryIt.back[lang]} title={tryIt.back[lang]}><Icon name="arrowLeft" /></button>
+          <button type="button" class="step" data-next aria-label={tryIt.next[lang]} title={tryIt.next[lang]}><Icon name="arrowRight" /></button>
+          <p class="sr-only" aria-live="polite" data-live-text></p>
+        </div>
+      </div>
+      <div class="out rail"><span class="turn d" aria-hidden="true"></span></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/tryit';
+</script>
+
+<style>
+  .try {
+    --dim: color-mix(in srgb, var(--marigold) 26%, var(--pine));
+    overflow: clip;
+  }
+  .head {
+    padding-block: 72px 36px;
+  }
+  .label {
+    margin-top: 16px;
+    color: var(--text-2);
+  }
+  .choices,
+  .controls,
+  .turn {
+    display: none;
+  }
+  [data-live] .choices {
+    display: grid;
+    gap: 10px;
+    margin-top: 32px;
+  }
+  .choices button {
+    min-height: 56px;
+    padding: 10px 18px;
+    border: 1.5px solid color-mix(in srgb, var(--mist) 45%, transparent);
+    border-radius: var(--radius);
+    background: none;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .choices [aria-pressed='true'] {
+    border-color: var(--mist);
+    background: var(--mist);
+    color: var(--pine);
+  }
+  @media (hover: hover) {
+    .choices [aria-pressed='false']:hover {
+      background: var(--pine-light);
+    }
+  }
+
+  h3 {
+    padding: 0 var(--margin) 24px 52px;
+    font-size: 1.5rem;
+  }
+  .panel {
+    position: relative;
+  }
+  /* All tasks share one place, so the page keeps its height when you switch. */
+  [data-live] .panels {
+    display: grid;
+  }
+  [data-live] .panel {
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+  [data-live] .panel.on {
+    visibility: visible;
+  }
+  /* The chosen button already shows the name; the heading stays for screen readers. */
+  [data-live] h3 {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    clip-path: inset(50%);
+  }
+
+  ol {
+    display: grid;
+  }
+  ol > li {
+    position: relative;
+    padding: 0 var(--margin) 36px 52px;
+  }
+  /* The stretch of line to the next step, faint until the work gets there. */
+  ol > li::before,
+  ol > li::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: -0.5px;
+    left: calc(24px - var(--stroke) / 2);
+    width: var(--stroke);
+    background: var(--dim);
+  }
+  ol > li::after {
+    background: var(--line);
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  ol > li.done::after {
+    transform: none;
+  }
+  .playing ol > li.done::after {
+    transition: transform 1.3s cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  h4 {
+    position: relative;
+    font: 600 1.125rem/1.3 var(--font-body);
+  }
+  h4::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: -28px;
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--dim);
+    border-radius: 50%;
+    background: var(--ground);
+    transform: translate(-50%, -50%);
+    transition: background-color 0.3s;
+  }
+  .done h4::before {
+    border-color: var(--line);
+    background: var(--line);
+  }
+  .body {
+    margin-top: 14px;
+  }
+  [data-live] .body {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  [data-live] .done .body {
+    opacity: 1;
+    transform: none;
+  }
+  .playing .done .body {
+    transition:
+      opacity 0.4s,
+      transform 0.5s var(--ease);
+  }
+  .paper {
+    max-width: 24em;
+    padding: 16px 18px 18px;
+    border-radius: 4px 14px 14px;
+    background: var(--mist);
+    color: var(--pine);
+    line-height: 1.4;
+  }
+  small {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--moss);
+    font-size: 0.9375rem;
+  }
+  dl div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 14px;
+    padding-block: 7px;
+    border-bottom: 1px solid color-mix(in srgb, var(--mist) 22%, transparent);
+    font-size: 1.0625rem;
+  }
+  dt {
+    color: var(--text-2);
+  }
+  dd {
+    font-weight: 600;
+  }
+  ul {
+    display: grid;
+    gap: 10px;
+  }
+  ul li {
+    display: flex;
+    gap: 10px;
+    line-height: 1.35;
+  }
+  ul :global(svg) {
+    flex: none;
+    margin-top: 2px;
+    color: var(--text-2);
+  }
+  .ask {
+    font: 500 1.75rem/1.08 var(--font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  [data-live] .controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .step {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    cursor: pointer;
+  }
+  .step[aria-disabled="true"] {
+    color: color-mix(in srgb, var(--mist) 40%, var(--pine));
+    cursor: default;
+  }
+  @media (hover: hover) {
+    .step:not([aria-disabled="true"]):hover {
+      background: var(--pine-light);
+    }
+  }
+  .out {
+    height: 72px;
+  }
+
+  /*
+   * Wide: the line comes down, runs back to the left, carries the four steps
+   * across the page and returns to its place.
+   */
+  @media (min-width: 900px) {
+    .inner {
+      --u: 90px;
+      --in: calc(var(--side) + var(--u) / 2);
+    }
+    .turn {
+      display: block;
+      position: absolute;
+      border: 0 solid var(--line);
+    }
+    .head {
+      display: grid;
+      grid-template-columns: var(--e) 1fr;
+      padding-block: 120px 96px;
+    }
+    .title {
+      padding-left: var(--side);
+      padding-right: 48px;
+    }
+    [data-live] .choices {
+      margin: 0;
+      padding: 0 var(--side) 0 68px;
+    }
+    .a {
+      top: 0;
+      right: calc(100% - var(--e) - var(--stroke) / 2);
+      bottom: calc(var(--stroke) / -2);
+      left: var(--in);
+      border-width: 0 var(--stroke) var(--stroke) 0;
+      border-bottom-right-radius: 60px;
+    }
+    .stage {
+      position: relative;
+      padding-top: var(--u);
+    }
+    .b {
+      top: calc(var(--stroke) / -2);
+      left: var(--side);
+      width: calc(var(--u) / 2 + 1px);
+      height: calc(var(--u) + var(--stroke));
+      border-width: var(--stroke) 0 var(--stroke) var(--stroke);
+      border-radius: calc(var(--u) / 2 + var(--stroke) / 2) 0 0 calc(var(--u) / 2 + var(--stroke) / 2);
+    }
+    .c {
+      top: calc(var(--u) - var(--stroke) / 2);
+      right: var(--side);
+      bottom: calc(var(--stroke) / -2);
+      left: calc(var(--e) + 60px);
+      border-width: 0 var(--stroke) var(--stroke) 0;
+      border-bottom-right-radius: 60px;
+      mask: linear-gradient(#000 0 0) 0 60px no-repeat;
+    }
+    .c2 {
+      top: calc(var(--u) - var(--stroke) / 2);
+      right: var(--side);
+      width: 61px;
+      height: 61px;
+      border-width: var(--stroke) var(--stroke) 0 0;
+      border-top-right-radius: 60px;
+    }
+    .panels {
+      padding: 0 calc(var(--side) + 60px) 0 var(--in);
+    }
+    h3 {
+      padding: 56px 0 32px;
+    }
+    ol {
+      grid-template-columns: 1.15fr 1.1fr 1fr 1fr;
+    }
+    ol > li {
+      padding: 48px 32px 40px 0;
+    }
+    ol > li::before,
+    ol > li::after {
+      top: calc(var(--stroke) / -2);
+      right: -0.5px;
+      bottom: auto;
+      left: 0;
+      width: auto;
+      height: var(--stroke);
+    }
+    ol > li::after {
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+    h4 {
+      position: static;
+    }
+    h4::before {
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      border-width: 5px;
+      transform: translateY(-50%);
+    }
+    .controls {
+      padding: 0 0 26px var(--in);
+    }
+    .out {
+      position: relative;
+      height: 140px;
+    }
+    .d {
+      top: calc(var(--stroke) / -2);
+      bottom: 0;
+      left: calc(var(--e) - var(--stroke) / 2);
+      width: calc(60px + var(--stroke) / 2 + 1px);
+      border-width: var(--stroke) 0 0 var(--stroke);
+      border-top-left-radius: 60px;
+    }
+  }
+</style>

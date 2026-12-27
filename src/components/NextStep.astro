@@ -1,0 +1,52 @@
+---
+/** Closing of the inner pages. */
+import Icon from './Icon.astro';
+import Ring from './Ring.astro';
+import { contact, hero } from '../content/home';
+import { href, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<section class="next on-pine zen">
+  <div class="track">
+    <div class="inner">
+      <h2>{contact.headline[lang]}</h2>
+      <div class="action">
+        <Ring><a class="button" href={href(lang, 'contact')}>{hero.primary[lang]}<Icon name="arrowRight" /></a></Ring>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .next {
+    overflow: clip;
+    padding-block: var(--section);
+  }
+  h2,
+  .action {
+    padding-inline: 52px var(--margin);
+    text-wrap: balance;
+  }
+  .action {
+    margin-top: 40px;
+  }
+  @media (min-width: 900px) {
+    .inner {
+      display: grid;
+      grid-template-columns: var(--e) 1fr;
+      align-items: end;
+    }
+    h2 {
+      padding: 0 64px 0 var(--side);
+    }
+    .action {
+      margin: 0;
+      padding: 0 var(--side) 0 68px;
+    }
+  }
+</style>

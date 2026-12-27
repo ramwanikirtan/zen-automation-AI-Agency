@@ -1,0 +1,70 @@
+---
+/** Shows nothing until there is a real quote in content/work.ts. */
+import { testimonials, testimonialsHeadline } from '../content/work';
+import { visible } from '../lib/draft';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const list = visible(testimonials);
+---
+
+{
+  list.length > 0 && (
+    <section class="words on-mist zen">
+      <span class="run" aria-hidden="true" />
+      <div class="track">
+        <div class="inner">
+          <h2>{testimonialsHeadline[lang]}</h2>
+          {list.map((t) => (
+            <figure>
+              <blockquote>{t.quote[lang]}</blockquote>
+              <figcaption>{t.name}, {t.company}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .words {
+    position: relative;
+    padding-block: 72px;
+  }
+  .run {
+    top: 0;
+    bottom: 0;
+    left: 24px;
+  }
+  .inner {
+    padding-inline: 52px var(--margin);
+  }
+  figure {
+    margin-top: 40px;
+  }
+  blockquote {
+    margin: 0;
+    font: 500 1.75rem/1.15 var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  figcaption {
+    margin-top: 14px;
+    color: var(--text-2);
+  }
+  @media (min-width: 900px) {
+    .words {
+      padding-block: 120px;
+    }
+    .run {
+      left: var(--exit);
+    }
+    .inner {
+      max-width: var(--e);
+      padding: 0 64px 0 var(--side);
+    }
+  }
+</style>

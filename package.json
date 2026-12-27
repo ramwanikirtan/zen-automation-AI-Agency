@@ -6,20 +6,19 @@
     "dev": "astro dev",
     "check": "astro check",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "preview:phone": "astro build && astro preview --host",
+    "preview:draft": "astro build --mode draft --outDir dist-draft && astro preview --outDir dist-draft",
+    "launch-check": "node scripts/launch-check.mjs"
   },
   "dependencies": {
     "@fontsource-variable/funnel-display": "^6.0.0",
     "@fontsource/hanken-grotesk": "^6.0.1",
     "@phosphor-icons/core": "^2.1.1",
-    "astro": "^7.5.3",
-    "gsap": "^3.15.1",
-    "lenis": "^1.3.32",
-    "three": "^0.188.0"
+    "astro": "^7.5.3"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@types/three": "^0.188.0",
     "simple-icons": "^16.42.0",
     "typescript": "^6.0.3"
   }

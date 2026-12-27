@@ -1,0 +1,125 @@
+---
+import { process } from '../content/about';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<section id="process" class="process on-mist zen">
+  <span class="run" aria-hidden="true"></span>
+  <div class="track">
+    <div class="inner">
+      <h2>{process.headline[lang].map((l) => <span>{l}{' '}</span>)}</h2>
+      <ol>
+        {
+          process.steps.map((s, i) => (
+            <li style={`--n:${i}`}>
+              <span class="ring" aria-hidden="true" />
+              <div>
+                <h3>{s.name[lang]}</h3>
+                <p>{s.text[lang]}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .process {
+    position: relative;
+    overflow: clip;
+    padding-block: 72px;
+  }
+  .run {
+    top: 0;
+    bottom: 0;
+    left: 24px;
+  }
+  h2,
+  li {
+    padding-inline: 60px var(--margin);
+  }
+  h2 span {
+    display: block;
+  }
+  ol {
+    display: grid;
+    gap: 40px;
+    margin-top: 48px;
+  }
+  li {
+    position: relative;
+  }
+  /* The line opens into a ring at every step, each larger than the one before. */
+  .ring {
+    --d: calc(18px + var(--n) * 8px);
+    position: absolute;
+    top: 17px;
+    left: 24px;
+    width: var(--d);
+    height: var(--d);
+    border: calc(var(--stroke) * 0.75) solid var(--line);
+    border-radius: 50%;
+    background: var(--ground);
+    transform: translate(-50%, -50%);
+  }
+  h3 {
+    font-size: 1.875rem;
+  }
+  p {
+    max-width: 24em;
+    margin-top: 10px;
+  }
+
+  @media (min-width: 900px) {
+    .process {
+      padding-block: 120px;
+    }
+    .run {
+      left: var(--exit);
+    }
+    h2 {
+      max-width: var(--e);
+      padding: 0 64px 0 var(--side);
+    }
+    ol {
+      gap: 0;
+      margin-top: 24px;
+    }
+    li {
+      --d: calc(72px + var(--n) * 64px);
+      display: grid;
+      grid-template-columns: var(--e) 1fr;
+      align-items: center;
+      min-height: calc(var(--d) + 56px);
+      padding: 0;
+    }
+    .ring {
+
+      top: 50%;
+      left: var(--e);
+      width: calc(72px + var(--n) * 64px);
+      height: calc(72px + var(--n) * 64px);
+      border-width: var(--stroke);
+    }
+    li > div {
+      grid-column: 2;
+      padding: 0 var(--side) 0 calc(var(--d) / 2 + 40px);
+    }
+    /* Every second step sits on the other side. */
+    li:nth-child(even) > div {
+      grid-column: 1;
+      padding: 0 0 0 calc(var(--side) + (var(--e) - var(--side)) * 0.34);
+      margin-right: calc(var(--d) / 2 + 32px);
+    }
+    h3 {
+      font-size: clamp(2rem, 3.4vw, 3.25rem);
+    }
+  }
+</style>

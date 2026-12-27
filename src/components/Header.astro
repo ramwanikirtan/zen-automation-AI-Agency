@@ -8,7 +8,6 @@ interface Props {
   path: string;
 }
 const { lang, path } = Astro.props;
-const current = (p: string) => (p === path ? 'page' : undefined);
 ---
 
 <header class="header on-pine">
@@ -24,7 +23,7 @@ const current = (p: string) => (p === path ? 'page' : undefined);
 
     <nav class="links" aria-label={ui.mainNav[lang]}>
       <ul>
-        {nav.map((n) => <li><a href={href(lang, n.path)} aria-current={current(n.path)}>{n.label[lang]}</a></li>)}
+        {nav.map((n) => <li><a href={href(lang, n.path)} aria-current={path === n.path ? 'page' : undefined}>{n.label[lang]}</a></li>)}
       </ul>
     </nav>
 
@@ -44,7 +43,7 @@ const current = (p: string) => (p === path ? 'page' : undefined);
     <button class="toggle" type="button" popovertarget="menu" popovertargetaction="hide" aria-label={ui.close[lang]}><Icon name="x" /></button>
     <nav aria-label={ui.mainNav[lang]}>
       <ul>
-        {nav.map((n) => <li><a href={href(lang, n.path)} aria-current={current(n.path)}>{n.label[lang]}</a></li>)}
+        {nav.map((n) => <li><a href={href(lang, n.path)} aria-current={path === n.path ? 'page' : undefined}>{n.label[lang]}</a></li>)}
       </ul>
     </nav>
     <a class="button" href={href(lang, 'contact')}>{ui.bookShort[lang]}<Icon name="arrowRight" /></a>
@@ -72,6 +71,7 @@ const current = (p: string) => (p === path ? 'page' : undefined);
     font: 500 1.25rem/1 var(--font-display);
     letter-spacing: -0.02em;
     text-decoration: none;
+    white-space: nowrap;
   }
   .links,
   .book {
@@ -131,6 +131,28 @@ const current = (p: string) => (p === path ? 'page' : undefined);
     font: 500 2.75rem/1 var(--font-display);
     letter-spacing: -0.03em;
     text-decoration: none;
+  }
+  .links [aria-current],
+  .menu [aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  /* Small phones: closer together, so the name stays on one line. */
+  @media (max-width: 419px) {
+    .brand {
+      gap: 8px;
+      font-size: 1.125rem;
+    }
+    .brand svg {
+      width: 34px;
+    }
+    .langs span {
+      display: none;
+    }
+    .langs a {
+      font-size: 0.9375rem;
+    }
   }
   @media (hover: hover) {
     .links a:hover,

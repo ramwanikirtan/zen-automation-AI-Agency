@@ -1,0 +1,377 @@
+---
+/**
+ * live:    both keys are set, messages go to Web3Forms.
+ * preview: no keys, local preview only. Fields can be tried, sending says it failed.
+ * off:     no keys on the live site. The form is disabled and says so.
+ */
+import Icon from './Icon.astro';
+import Ring from './Ring.astro';
+import { form } from '../content/form';
+import { contact } from '../content/home';
+import { services } from '../content/services';
+import { contactDetails } from '../content/site';
+import { showPlaceholders } from '../lib/draft';
+import { href, type Lang } from '../lib/i18n';
+import { mailLink, whatsappLink } from '../lib/links';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const key = import.meta.env.PUBLIC_WEB3FORMS_KEY;
+const sitekey = import.meta.env.PUBLIC_HCAPTCHA_SITEKEY;
+const mode = key && sitekey ? 'live' : showPlaceholders ? 'preview' : 'off';
+const off = mode === 'off';
+const words = Object.fromEntries(
+  (['sending', 'success', 'failure', 'unconfirmed', 'captchaBlocked'] as const).map((k) => [k, form[k][lang]]),
+);
+---
+
+<form
+  method="post" action="https://api.web3forms.com/submit" novalidate
+  data-form={mode} data-key={key} data-sitekey={sitekey} data-email={contactDetails.email} data-words={JSON.stringify(words)}
+>
+  <div class="open" data-open>
+    <fieldset class="kind" disabled={off}>
+      <legend>{form.choose[lang]}</legend>
+      <label><input type="radio" name="kind" value="project" /><span>{form.project[lang]}</span></label>
+      <label><input type="radio" name="kind" value="question" /><span>{form.question[lang]}</span></label>
+    </fieldset>
+
+    {off && <p class="note">{form.off[lang]}</p>}
+    {mode === 'preview' && <p class="note"><span class="placeholder">{form.preview[lang]}</span></p>}
+    {!off && <noscript><p class="note">{form.noScript[lang]}</p></noscript>}
+
+    {
+      !off && (
+        <div class="fields">
+          <div class="field">
+            <label for="f-name">{form.name[lang]}</label>
+            <input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name" />
+            <p class="error" id="e-name" data-text={form.errorName[lang]} />
+          </div>
+          <div class="field">
+            <label for="f-email">{form.email[lang]}</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email" />
+            <p class="error" id="e-email" data-text={form.errorEmail[lang]} />
+          </div>
+          <div class="field project">
+            <label for="f-company">{form.company[lang]}</label>
+            <input id="f-company" name="company" autocomplete="organization" required aria-describedby="e-company" />
+            <p class="error" id="e-company" data-text={form.errorCompany[lang]} />
+          </div>
+          <div class="field project">
+            <label for="f-phone">{form.phone[lang]}</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" />
+          </div>
+          <fieldset class="field full project services" id="f-services" tabindex="-1" aria-describedby="e-services">
+            <legend>{form.services[lang]}</legend>
+            {services.map((s) => (
+              <label class="tick"><input type="checkbox" name="services" value={s.name.en} data-service={s.id} /><span>{s.name[lang]}</span></label>
+            ))}
+            <label class="tick"><input type="checkbox" name="services" value={form.notSure.en} /><span>{form.notSure[lang]}</span></label>
+            <p class="error" id="e-services" data-text={form.errorServices[lang]} />
+          </fieldset>
+          <div class="field full">
+            <label for="f-message">
+              <span class="project">{form.messageProject[lang]}</span><span class="question">{form.messageQuestion[lang]}</span>
+            </label>
+            <textarea id="f-message" name="message" rows="5" required aria-describedby="e-message" />
+            <p class="error" id="e-message" data-text={form.errorMessage[lang]} />
+          </div>
+          <!-- Spam trap. People never see it, programs fill it in. -->
+          <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="field full" data-captcha-field>
+            <div id="f-captcha" data-captcha tabindex="-1" />
+            <p class="error" id="e-captcha" data-text={form.errorCaptcha[lang]} />
+          </div>
+        </div>
+      )
+    }
+  </div>
+
+  <div class="result" data-result role="status" tabindex="-1" hidden>
+    <p class="big" data-result-text></p>
+    <a href={href(lang, 'thank-you')} data-result-next hidden>{form.successNext[lang]}</a>
+    <a class="button button--quiet" href={mailLink(lang)} data-result-email hidden>{form.failureEmail[lang]}</a>
+  </div>
+
+  <div class:list={['send', { waits: !off }]}>
+    <Ring>
+      {
+        off ? (
+          <a class="button" href={whatsappLink(lang)}>{contact.whatsapp[lang]}<Icon name="arrowRight" /></a>
+        ) : (
+          <button class="button" type="submit" data-submit>
+            <span class="project">{form.sendProject[lang]}</span><span class="question">{form.sendQuestion[lang]}</span>
+            <span class="busy" data-busy></span>
+            <Icon name="arrowRight" />
+          </button>
+        )
+      }
+      <svg class="tick-mark" viewBox="0 0 64 64" width="64" height="64" fill="none" aria-hidden="true"><path d="M14 34L27 47L51 19" pathLength="1" /></svg>
+    </Ring>
+    <a class="privacy" href={href(lang, 'privacy')}>{form.privacy[lang]}</a>
+  </div>
+</form>
+
+{!off && <script>import '../scripts/form';</script>}
+
+<style>
+  fieldset {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+  legend,
+  .field > label:not(.tick) {
+    display: block;
+    margin-bottom: 8px;
+    padding: 0;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .kind {
+    --from: 28px;
+    position: relative;
+    display: grid;
+    gap: 12px;
+  }
+  /* Until something is chosen, the line leads to the choice. */
+  form:not([data-form='off']):not(:has([name='kind']:checked)) .kind::before {
+    content: '';
+    position: absolute;
+    bottom: calc(120px - var(--stroke) / 2);
+    left: calc(var(--from) * -1 - var(--stroke) / 2);
+    width: calc(var(--from) + var(--stroke) / 2);
+    height: 400vh;
+    border: solid var(--line);
+    border-width: 0 0 var(--stroke) var(--stroke);
+    border-bottom-left-radius: calc(var(--from) * 0.9);
+    pointer-events: none;
+  }
+  .kind legend {
+    margin-bottom: 14px;
+    font: 500 1.75rem/1.1 var(--font-display);
+    letter-spacing: -0.025em;
+  }
+  .kind label {
+    position: relative;
+  }
+  .kind input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .kind span {
+    display: flex;
+    align-items: center;
+    min-height: 72px;
+    padding: 14px 20px;
+    border: 1.5px solid var(--sage);
+    border-radius: var(--radius);
+    font: 500 1.375rem/1.1 var(--font-display);
+    letter-spacing: -0.02em;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .kind input:checked + span {
+    border-color: var(--mist);
+    background: var(--mist);
+    color: var(--pine);
+  }
+  .kind input:focus-visible + span {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+  }
+  .kind:disabled input {
+    cursor: not-allowed;
+  }
+  .kind:disabled span {
+    border-style: dashed;
+    color: var(--text-2);
+  }
+  @media (hover: hover) {
+    .kind:enabled input:not(:checked):hover + span {
+      background: var(--pine-light);
+    }
+  }
+  .note {
+    margin-top: 20px;
+  }
+
+  .fields {
+    display: grid;
+    gap: 22px var(--gap);
+    margin-top: 32px;
+  }
+  .field > input,
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 56px;
+    padding: 13px 16px;
+    border: 1.5px solid var(--sage);
+    border-radius: var(--radius);
+    background: var(--pine-light);
+    color: var(--mist);
+    font: inherit;
+    line-height: 1.5;
+  }
+  textarea {
+    resize: vertical;
+  }
+  [aria-invalid='true'] {
+    border-color: var(--white);
+    border-width: 3px;
+  }
+  .error {
+    width: fit-content;
+    margin-top: 8px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: var(--error);
+    color: var(--white);
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+  .error:empty {
+    display: none;
+  }
+  .services {
+    display: grid;
+    align-items: start;
+  }
+  .tick {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding-block: 6px;
+    font-size: 1rem;
+    line-height: 1.3;
+    cursor: pointer;
+  }
+  .tick input {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: var(--mist);
+  }
+  .trap {
+    display: none;
+  }
+
+  /* Nothing but the two choices until one is picked. */
+  form:not(:has([name='kind']:checked)) :is(.fields, .waits),
+  form:has([value='question']:checked) .project,
+  form:has([value='project']:checked) .question {
+    display: none;
+  }
+
+  .send {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 24px;
+    margin-top: 36px;
+  }
+  .privacy {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 1rem;
+    text-underline-offset: 5px;
+  }
+  .busy {
+    display: none;
+  }
+  [aria-busy='true'] {
+    opacity: 0.8;
+    cursor: progress;
+  }
+  [aria-busy='true'] .busy {
+    display: inline;
+  }
+  [aria-busy='true'] :is(.project, .question, :global(svg)) {
+    display: none;
+  }
+  .result {
+    outline: none;
+  }
+  .result .big {
+    font: 500 clamp(1.5rem, 2.4vw, 2.125rem) / 1.15 var(--font-display);
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+  .open:not([hidden]) + .result {
+    margin-top: 32px;
+  }
+  .result a:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 18px;
+    font-weight: 600;
+    text-underline-offset: 5px;
+  }
+
+  /* Sent: the ring closes and gets its tick. */
+  .tick-mark {
+    display: none;
+  }
+  .tick-mark path {
+    stroke: var(--line);
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+  }
+  form[data-sent] .tick-mark {
+    display: block;
+  }
+  form[data-sent] :is([data-submit], .privacy) {
+    display: none;
+  }
+  form[data-sent] .tick-mark path {
+    animation: tick 0.5s var(--ease) 0.45s backwards;
+  }
+  @keyframes tick {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .kind {
+      --from: 68px;
+    }
+  }
+  @media (min-width: 1100px) {
+    form:not([data-form='off']):not(:has([name='kind']:checked)) .kind::before {
+      bottom: calc(36px - var(--stroke) / 2);
+    }
+    .kind {
+      grid-template-columns: 1fr 1fr;
+    }
+    .fields {
+      grid-template-columns: 1fr 1fr;
+    }
+    .full {
+      grid-column: 1 / -1;
+    }
+    .services {
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--gap);
+    }
+    .services .error {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

@@ -1,0 +1,118 @@
+---
+import Contact from './Contact.astro';
+import { contactPage, faq, faqTitle } from '../content/form';
+import { contact } from '../content/home';
+import { site, ui } from '../content/site';
+import Layout from '../layouts/Layout.astro';
+import { visible } from '../lib/draft';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<Layout lang={lang} path="contact" title={`${contactPage.title[lang]} | ${site.name}`} description={contact.text[lang]}>
+  <Contact lang={lang} page />
+  <section id="faq" class="faq on-mist">
+    <div class="wrap">
+      <h2>{faqTitle[lang]}</h2>
+      <div class="list">
+        {
+          visible(faq).map((f) => (
+            <details>
+              <summary>{f.question[lang]}</summary>
+              <p>{f.isPlaceholder && <span class="placeholder">{ui.placeholder[lang]}</span>} {f.answer[lang]}</p>
+            </details>
+          ))
+        }
+      </div>
+      <h2 class="second">{contact.stepsTitle[lang]}</h2>
+      <div>
+        <ol>{contact.steps[lang].map((s) => <li>{s}</li>)}</ol>
+        <p class="status">{contact.status[lang]}</p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .faq {
+    padding-block: var(--section);
+  }
+  .wrap {
+    display: grid;
+    gap: 32px var(--gap);
+  }
+  .second {
+    margin-top: 56px;
+  }
+  h2 {
+    font-size: clamp(2rem, 3.4vw, 3.25rem);
+    text-wrap: balance;
+  }
+  details {
+    border-top: 1px solid color-mix(in srgb, var(--pine) 24%, transparent);
+  }
+  details:last-child {
+    border-bottom: 1px solid color-mix(in srgb, var(--pine) 24%, transparent);
+  }
+  summary {
+    position: relative;
+    padding: 18px 48px 18px 0;
+    font: 500 1.375rem/1.15 var(--font-display);
+    letter-spacing: -0.02em;
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  /* A curl that straightens out when the answer is open. */
+  summary::after {
+    content: '';
+    position: absolute;
+    top: calc(50% - 10px);
+    right: 6px;
+    width: 20px;
+    height: 20px;
+    border: 4px solid var(--pine);
+    border-radius: 50%;
+    transition:
+      height 0.3s var(--ease),
+      top 0.3s var(--ease),
+      border-radius 0.3s;
+  }
+  [open] summary::after {
+    top: calc(50% - 2px);
+    height: 0;
+    border-width: 2px 0;
+    border-radius: 0;
+  }
+  details p {
+    padding-bottom: 22px;
+  }
+  ol {
+    display: grid;
+    gap: 14px;
+    padding-left: 1.3em;
+    list-style: decimal;
+    max-width: 58ch;
+  }
+  .status {
+    margin-top: 32px;
+    color: var(--text-2);
+  }
+  @media (min-width: 900px) {
+    .wrap {
+      grid-template-columns: 5fr 7fr;
+    }
+    .second {
+      margin-top: 88px;
+    }
+    .second + div {
+      margin-top: 94px;
+    }
+  }
+</style>

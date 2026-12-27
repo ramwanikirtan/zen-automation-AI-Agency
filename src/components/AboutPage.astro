@@ -1,0 +1,171 @@
+---
+import NextStep from './NextStep.astro';
+import PageTop from './PageTop.astro';
+import People from './People.astro';
+import { aboutPage as copy } from '../content/about';
+import { contact } from '../content/home';
+import { site } from '../content/site';
+import Layout from '../layouts/Layout.astro';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<Layout lang={lang} path="about" title={`${copy.title[lang]} | ${site.name}`} description={`${copy.headline[lang]} ${copy.text[lang]}`}>
+  <PageTop title={copy.headline[lang]} text={copy.text[lang]} />
+  <div class="about on-mist zen">
+    <span class="run" aria-hidden="true"></span>
+    <div class="track">
+      <div class="inner">
+        <section class="story">
+          <h2>{copy.storyTitle[lang]}</h2>
+          <p>{copy.story[lang]}</p>
+        </section>
+        <section class="principles">
+          <h2>{copy.principlesTitle[lang]}</h2>
+          <ol>
+            {
+              copy.principles.map((p) => (
+                <li>
+                  <h3>{p.name[lang]}</h3>
+                  <p>{p.text[lang]}</p>
+                </li>
+              ))
+            }
+          </ol>
+        </section>
+      </div>
+    </div>
+  </div>
+  <People lang={lang} />
+  <section class="now on-mist zen">
+    <span class="run" aria-hidden="true"></span>
+    <div class="track">
+      <div class="inner">
+        <h2>{copy.nowTitle[lang]}</h2>
+        <p>{contact.status[lang]}</p>
+      </div>
+    </div>
+  </section>
+  <NextStep lang={lang} />
+</Layout>
+
+<style>
+  .about,
+  .now {
+    position: relative;
+    overflow: clip;
+    padding-block: 72px;
+  }
+  .now {
+    padding-top: 0;
+  }
+  .run {
+    top: 0;
+    bottom: 0;
+    left: 24px;
+  }
+  .inner {
+    padding-inline: 52px var(--margin);
+  }
+  .story p,
+  .now p {
+    margin-top: 20px;
+  }
+  h2 {
+    text-wrap: balance;
+  }
+  .principles {
+    margin-top: 80px;
+  }
+  ol {
+    display: grid;
+    gap: 40px;
+    margin-top: 40px;
+  }
+  li {
+    position: relative;
+  }
+  /* A bend of the line towards each principle. */
+  li::before {
+    content: '';
+    position: absolute;
+    top: 0.75rem;
+    left: -28px;
+    width: 16px;
+    height: var(--stroke);
+    background: var(--line);
+  }
+  h3 {
+    font-size: 1.625rem;
+    line-height: 1.05;
+  }
+  li p {
+    max-width: 30em;
+    margin-top: 10px;
+  }
+  @media (min-width: 900px) {
+    .about {
+      padding-block: 120px;
+    }
+    .now {
+      padding-bottom: 140px;
+    }
+    .run {
+      left: var(--exit);
+    }
+    .inner {
+      padding: 0;
+    }
+    .story,
+    .now .inner {
+      display: grid;
+      grid-template-columns: var(--e) 1fr;
+      align-items: start;
+    }
+    h2 {
+      padding: 0 64px 0 var(--side);
+    }
+    .story p,
+    .now p {
+      margin: 0.4em 0 0;
+      padding: 0 var(--side) 0 68px;
+      max-width: calc(60ch + 68px);
+    }
+    .principles {
+      margin-top: 140px;
+    }
+    .principles h2 {
+      max-width: var(--e);
+    }
+    ol {
+      gap: 0;
+      margin-top: 72px;
+    }
+    li {
+      width: var(--e);
+      padding: 0 110px 0 var(--side);
+    }
+    li:nth-child(even) {
+      width: auto;
+      margin-left: var(--e);
+      padding: 0 var(--side) 0 110px;
+    }
+    li::before {
+      top: 1.1rem;
+      right: 0;
+      left: auto;
+      width: 84px;
+    }
+    li:nth-child(even)::before {
+      right: auto;
+      left: 0;
+    }
+    h3 {
+      font-size: clamp(1.75rem, 2.8vw, 2.625rem);
+    }
+  }
+</style>

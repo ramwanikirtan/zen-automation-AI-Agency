@@ -1,0 +1,284 @@
+---
+import Icon from './Icon.astro';
+import ServiceGraphic from './ServiceGraphic.astro';
+import { servicesSection } from '../content/home';
+import { services } from '../content/services';
+import { graphics } from '../lib/service-graphics';
+import { href, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<!-- Without JavaScript every service is open, one below the other. -->
+<section id="services" class="services on-mist zen" data-services>
+  <span class="run lead-in" aria-hidden="true"></span>
+  <div class="body">
+    <div class="wrap left">
+      <h2>{servicesSection.headline[lang]}</h2>
+    </div>
+
+    <ol>
+      {
+        services.map((s, i) => (
+          <li data-service class:list={{ open: i === 0 }}>
+            <h3>
+              <button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`service-${s.id}`}>{s.name[lang]}</button>
+            </h3>
+            <div class="detail" id={`service-${s.id}`}>
+              <div class="inner">
+                <ServiceGraphic id={s.id} />
+                <div class="text">
+                  <p>{s.sentence[lang]}</p>
+                  <a class="more" href={`${href(lang, 'services')}#${s.id}`}>
+                    {servicesSection.more[lang]}<span class="sr-only">: {s.name[lang]}</span><Icon name="arrowRight" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <!-- Desktop: one line that redraws itself into each graphic. -->
+    <div class="live-line" aria-hidden="true">
+      <svg viewBox="0 0 600 520" fill="none">
+        <path class="line" data-morph d={graphics[services[0].id].d} vector-effect="non-scaling-stroke" stroke-linejoin="round" />
+      </svg>
+      <span></span>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/services';
+</script>
+
+<style>
+  .services {
+    --rail: 24px;
+    --indent: 52px;
+    position: relative;
+    overflow: clip;
+    padding-bottom: var(--section);
+  }
+  .services :global(.line) {
+    stroke: var(--line);
+    stroke-width: var(--stroke);
+  }
+  .services :global(svg) {
+    overflow: visible;
+  }
+  .live-line {
+    display: none;
+  }
+
+  /* Phones: the line runs down the left side and detours into the open graphic. */
+  .lead-in {
+    left: var(--rail);
+    top: 0;
+    height: 56px;
+  }
+  .body {
+    position: relative;
+    padding-top: 56px;
+  }
+  .body::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: calc(var(--rail) - var(--stroke) / 2);
+    width: var(--stroke);
+    height: var(--section);
+    background: var(--line);
+  }
+  .left {
+    position: relative;
+    padding-left: var(--indent);
+    padding-bottom: 28px;
+  }
+  .left::before,
+  h3::before,
+  .text::before {
+    content: '';
+    position: absolute;
+    top: -0.5px;
+    bottom: -0.5px;
+    left: calc(var(--rail) - var(--stroke) / 2);
+    width: var(--stroke);
+    background: var(--line);
+  }
+  h3,
+  .text {
+    position: relative;
+    padding-left: var(--indent);
+    padding-right: var(--margin);
+  }
+  h3 {
+    font-size: 1.25rem;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+  h3 button {
+    display: block;
+    width: 100%;
+    min-height: 56px;
+    padding: 14px 0;
+    border: 0;
+    border-top: 1px solid color-mix(in srgb, var(--pine) 18%, transparent);
+    background: none;
+    color: var(--text-2);
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    text-wrap: balance;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .open h3 button {
+    color: var(--text);
+  }
+  .detail :global(.graphic) {
+    width: calc(100% - var(--rail) - var(--margin));
+    max-width: 480px;
+    margin-left: var(--rail);
+  }
+  .text {
+    padding-block: 20px 28px;
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 6px;
+    font-weight: 600;
+    text-underline-offset: 5px;
+  }
+  .more :global(svg) {
+    transition: transform 0.2s var(--ease);
+  }
+  .more:hover :global(svg) {
+    transform: translateX(4px);
+  }
+  [data-live] :global(.bit) {
+    opacity: 0;
+  }
+  [data-live] .open :global(.bit) {
+    opacity: 1;
+    transition: opacity 0.25s linear calc(0.45s + var(--i) * 0.025s);
+  }
+
+  @media (max-width: 899px) {
+    [data-live] .detail {
+      display: grid;
+      grid-template-rows: 0fr;
+      visibility: hidden;
+      transition:
+        grid-template-rows 0.5s var(--ease),
+        visibility 0s 0.5s;
+    }
+    [data-live] .open .detail {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      transition: grid-template-rows 0.5s var(--ease);
+    }
+    [data-live] .inner {
+      min-height: 0;
+      overflow: hidden;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .services {
+      --lead: clamp(48px, 11svh, 110px);
+      --graphic: calc(var(--content) * 0.46 - var(--margin));
+      --indent: calc(50% - var(--content) / 2 + var(--margin));
+    }
+    .lead-in {
+      left: var(--exit);
+      height: var(--lead);
+    }
+    .body {
+      padding-top: var(--lead);
+    }
+    .left,
+    h3,
+    .text {
+      padding-right: calc(50% - var(--content) * 0.04 + 44px);
+    }
+    .body::after,
+    .left::before,
+    h3::before,
+    .text::before {
+      display: none;
+    }
+    .left {
+      max-width: none;
+      padding-bottom: 36px;
+    }
+    h2 {
+      text-wrap: balance;
+    }
+    h3 {
+      font-size: clamp(1.0625rem, 1.62vw, 1.4375rem);
+    }
+    h3 button {
+      min-height: clamp(44px, 6svh, 56px);
+      padding: 8px 0;
+      background: linear-gradient(var(--pine), var(--pine)) 0 0 / 0 2px no-repeat;
+      transition:
+        color 0.2s,
+        background-size 0.5s var(--ease);
+    }
+    [data-live] .open h3 button {
+      background-size: 100% 2px;
+    }
+
+    [data-live] .detail {
+      position: absolute;
+      top: var(--lead);
+      left: var(--exit);
+      z-index: 1;
+      width: var(--graphic);
+      visibility: hidden;
+    }
+    [data-live] .open .detail {
+      visibility: visible;
+    }
+    [data-live] .detail :global(.graphic) {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+    }
+    [data-live] .detail :global(.line) {
+      display: none;
+    }
+    [data-live] .text {
+      padding: 36px 0 0 68px;
+    }
+    [data-live] .live-line {
+      position: absolute;
+      top: var(--lead);
+      bottom: calc(var(--section) * -1);
+      left: var(--exit);
+      width: var(--graphic);
+      display: flex;
+      flex-direction: column;
+      pointer-events: none;
+    }
+    .live-line svg {
+      flex: none;
+      width: 100%;
+    }
+    .live-line span {
+      flex: 1;
+      width: var(--stroke);
+      margin: -0.5px 0 0 calc(var(--stroke) / -2);
+      background: var(--line);
+    }
+  }
+</style>

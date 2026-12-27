@@ -1,15 +1,6 @@
-import {
-  BufferAttribute,
-  BufferGeometry,
-  Color,
-  DoubleSide,
-  Mesh,
-  OrthographicCamera,
-  Scene,
-  ShaderMaterial,
-  Vector2,
-  WebGLRenderer,
-} from 'three';
+/**
+ * The live 3D line, in plain WebGL: one tube, two draw calls.
+ */
 import { RADIUS, straight, tangle, VIEW, wave, type Vec3 } from '../lib/zen-line';
 
 const RINGS = 1100;
@@ -48,14 +39,15 @@ function buildGeometry() {
   const spread = (list: Vec3[]) => {
     const out = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) out.set(list[Math.floor(i / SIDES)], i * 3);
-    return new BufferAttribute(out, 3);
+    return out;
   };
 
-  const geometry = new BufferGeometry();
+  /** Three numbers per corner, except "angle" with one. */
+  const attributes: Record<string, Float32Array> = {};
   ['A', 'B', 'C'].forEach((name, k) => {
-    geometry.setAttribute(`p${name}`, spread(states[k]));
-    geometry.setAttribute(`t${name}`, spread(dirs[k]));
-    geometry.setAttribute(`n${name}`, spread(sides[k]));
+    attributes[`p${name}`] = spread(states[k]);
+    attributes[`t${name}`] = spread(dirs[k]);
+    attributes[`n${name}`] = spread(sides[k]);
   });
 
   const ring = new Float32Array(count);
@@ -70,12 +62,12 @@ function buildGeometry() {
       }
     }
   }
-  geometry.setAttribute('angle', new BufferAttribute(ring, 1));
-  geometry.setIndex(index);
-  return geometry;
+  attributes.angle = ring;
+  return { attributes, index: new Uint16Array(index) };
 }
 
 const vertexShader = /* glsl */ `
+  precision highp float;
   attribute vec3 pA, pB, pC, tA, tB, tC, nA, nB, nC;
   attribute float angle;
   uniform float uProgress, uTime, uRadius, uPull, uHalf, uBias;
@@ -120,6 +112,7 @@ const vertexShader = /* glsl */ `
 `;
 
 const fragmentShader = /* glsl */ `
+  precision highp float;
   uniform vec3 uPine, uMarigold;
   uniform float uCasing;
   varying vec3 vNormal;
@@ -135,74 +128,96 @@ const fragmentShader = /* glsl */ `
   }
 `;
 
+function compile(gl: WebGLRenderingContext) {
+  const program = gl.createProgram()!;
+  for (const [type, source] of [[gl.VERTEX_SHADER, vertexShader], [gl.FRAGMENT_SHADER, fragmentShader]] as const) {
+    const shader = gl.createShader(type)!;
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    gl.attachShader(program, shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) ?? 'WebGL program failed');
+  return program;
+}
+
 export function mountHeroLine(hero: HTMLElement) {
   const art = hero.querySelector<HTMLElement>('.art')!;
   const box = hero.querySelector<HTMLElement>('[data-hero-box]')!;
   const canvas = document.createElement('canvas');
-  const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
+  const context = canvas.getContext('webgl', { antialias: true, alpha: true });
+  if (!context) throw new Error('WebGL is not available');
+  const gl = context;
 
-  // Colours go out exactly as written, to match the CSS.
-  const raw = (hex: string) => {
-    const c = new Color();
-    c.setStyle(hex, '');
-    return c;
+  const program = compile(gl);
+  gl.useProgram(program);
+  const { attributes, index } = buildGeometry();
+  for (const [name, data] of Object.entries(attributes)) {
+    const place = gl.getAttribLocation(program, name);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(place);
+    gl.vertexAttribPointer(place, name === 'angle' ? 1 : 3, gl.FLOAT, false, 0, 0);
+  }
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, index, gl.STATIC_DRAW);
+  gl.enable(gl.DEPTH_TEST);
+  gl.depthFunc(gl.LEQUAL);
+
+  const at = (name: string) => gl.getUniformLocation(program, name);
+  const uniforms = {
+    progress: at('uProgress'), time: at('uTime'), pull: at('uPull'), pointer: at('uPointer'),
+    half: at('uHalf'), size: at('uSize'), centre: at('uCentre'),
+    radius: at('uRadius'), bias: at('uBias'), casing: at('uCasing'),
   };
-  const shared = {
-    uProgress: { value: 0 },
-    uTime: { value: 0 },
-    uPull: { value: 0 },
-    uHalf: { value: 1 },
-    uSize: { value: new Vector2(1, 1) },
-    uCentre: { value: new Vector2() },
-    uPointer: { value: new Vector2() },
-    uPine: { value: raw('rgb(11, 43, 36)') },
-    uMarigold: { value: raw('rgb(255, 181, 46)') },
-  };
-  const geometry = buildGeometry();
-  const scene = new Scene();
-  const camera = new OrthographicCamera();
-  const add = (radius: number, bias: number, casing: number) => {
-    const material = new ShaderMaterial({
-      vertexShader,
-      fragmentShader,
-      side: DoubleSide,
-      uniforms: { ...shared, uRadius: { value: radius }, uBias: { value: bias }, uCasing: { value: casing } },
-    });
-    const mesh = new Mesh(geometry, material);
-    mesh.frustumCulled = false;
-    scene.add(mesh);
-  };
-  add(RADIUS.wide, 0, 0);
-  // A slightly thicker Pine tube just behind it leaves a clean gap where strands cross.
-  add(RADIUS.wide * 1.7, 0.03, 1);
+  gl.uniform3f(at('uPine'), 11 / 255, 43 / 255, 36 / 255);
+  gl.uniform3f(at('uMarigold'), 1, 181 / 255, 46 / 255);
+
+  const state = { progress: 0, time: 0, pull: 0, x: 0, y: 0 };
+
+  function paint() {
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.uniform1f(uniforms.progress, state.progress);
+    gl.uniform1f(uniforms.time, state.time);
+    gl.uniform1f(uniforms.pull, state.pull);
+    gl.uniform2f(uniforms.pointer, state.x, state.y);
+    // The line, then a slightly thicker Pine tube just behind it. That one leaves
+    // a clean gap where strands cross.
+    for (const [radius, bias, casing] of [[RADIUS.wide, 0, 0], [RADIUS.wide * 1.7, 0.03, 1]]) {
+      gl.uniform1f(uniforms.radius, radius);
+      gl.uniform1f(uniforms.bias, bias);
+      gl.uniform1f(uniforms.casing, casing);
+      gl.drawElements(gl.TRIANGLES, index.length, gl.UNSIGNED_SHORT, 0);
+    }
+  }
 
   function measure() {
     const frame = art.getBoundingClientRect();
     const square = box.getBoundingClientRect();
-    renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio, 1.5), 1.75));
-    renderer.setSize(frame.width, frame.height, false);
-    shared.uSize.value.set(frame.width, frame.height);
-    shared.uHalf.value = square.width / 2;
-    shared.uCentre.value.set(
-      square.left - frame.left + square.width / 2,
-      square.top - frame.top + square.height / 2,
-    );
+    const ratio = Math.min(Math.max(devicePixelRatio, 1.5), 1.75);
+    canvas.width = Math.round(frame.width * ratio);
+    canvas.height = Math.round(frame.height * ratio);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(uniforms.size, frame.width, frame.height);
+    gl.uniform1f(uniforms.half, square.width / 2);
+    gl.uniform2f(uniforms.centre, square.left - frame.left + square.width / 2, square.top - frame.top + square.height / 2);
   }
 
   let visible = true;
   let running = 0;
   let last = 0;
   let pull = 0;
-  const target = new Vector2();
+  const target = { x: 0, y: 0 };
 
   function render(now: number) {
     const dt = Math.min(0.05, last ? (now - last) / 1000 : 0);
     last = now;
-    shared.uTime.value += dt;
+    state.time += dt;
     const ease = 1 - Math.exp(-dt * 5);
-    shared.uPull.value += (pull - shared.uPull.value) * ease;
-    shared.uPointer.value.lerp(target, ease);
-    renderer.render(scene, camera);
+    state.pull += (pull - state.pull) * ease;
+    state.x += (target.x - state.x) * ease;
+    state.y += (target.y - state.y) * ease;
+    paint();
     running = requestAnimationFrame(render);
   }
   function update() {
@@ -214,10 +229,8 @@ export function mountHeroLine(hero: HTMLElement) {
   hero.addEventListener('pointermove', (event) => {
     if (event.pointerType !== 'mouse') return;
     const square = box.getBoundingClientRect();
-    target.set(
-      ((event.clientX - square.left) / square.width) * 2 - 1,
-      ((event.clientY - square.top) / square.height) * 2 - 1,
-    );
+    target.x = ((event.clientX - square.left) / square.width) * 2 - 1;
+    target.y = ((event.clientY - square.top) / square.height) * 2 - 1;
     pull = 1;
   });
   hero.addEventListener('pointerleave', () => (pull = 0));
@@ -231,7 +244,7 @@ export function mountHeroLine(hero: HTMLElement) {
     // Below the desktop width the still SVG takes over again.
     if (matchMedia('(min-width: 900px)').matches) art.dataset.live = '';
     else delete art.dataset.live;
-    if ('live' in art.dataset) renderer.render(scene, camera);
+    if ('live' in art.dataset) paint();
     update();
   }).observe(art);
   canvas.addEventListener('webglcontextlost', () => {
@@ -241,13 +254,13 @@ export function mountHeroLine(hero: HTMLElement) {
 
   measure();
   art.append(canvas);
-  renderer.render(scene, camera);
+  paint();
   art.dataset.live = '';
   update();
 
   return {
     setProgress(value: number) {
-      shared.uProgress.value = value;
+      state.progress = value;
     },
   };
 }

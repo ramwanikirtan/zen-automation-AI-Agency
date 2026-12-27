@@ -1,0 +1,175 @@
+---
+import * as logos from 'simple-icons';
+import Icon from './Icon.astro';
+import { tools } from '../content/home';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const list = tools.list.map((t) => ({
+  name: t.name,
+  path: t.icon ? (logos as unknown as Record<string, { path: string }>)[t.icon].path : undefined,
+}));
+---
+
+<!-- Stands still without JavaScript and for visitors who ask for less motion. -->
+<section class="tools on-mist zen" data-tools>
+  <span class="run" aria-hidden="true"></span>
+  <div class="track">
+    <div class="inner">
+      <p class="text">{tools.text[lang]}</p>
+      <div class="window">
+        <div class="belt">
+          {
+            [false, true].map((copy) => (
+              <ul aria-hidden={copy ? 'true' : undefined} class:list={{ copy }}>
+                {list.map((t) => (
+                  <li>
+                    {t.path && <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d={t.path} /></svg>}
+                    {t.name}
+                  </li>
+                ))}
+              </ul>
+            ))
+          }
+        </div>
+      </div>
+      <button type="button" aria-pressed="false" aria-label={tools.pause[lang]} title={tools.pause[lang]}>
+        <span class="pause"><Icon name="pause" /></span><span class="play"><Icon name="play" /></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { calm } from '../scripts/motion';
+  const row = document.querySelector<HTMLElement>('[data-tools]');
+  const button = row?.querySelector('button');
+  if (row && button && !calm) {
+    row.dataset.live = '';
+    button.addEventListener('click', () => {
+      const paused = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(paused));
+      row.toggleAttribute('data-paused', paused);
+    });
+  }
+</script>
+
+<style>
+  .tools {
+    position: relative;
+    padding-block: 44px;
+  }
+  .run {
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+  }
+  .text {
+    padding-inline: var(--margin) 56px;
+    font: 500 1.5rem/1.15 var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .window {
+    margin: 24px 17px 0 0;
+    padding-inline: var(--margin) 31px;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 28px;
+    color: var(--text-2);
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .copy,
+  button,
+  .play,
+  [aria-pressed='true'] .pause {
+    display: none;
+  }
+  [aria-pressed='true'] .play {
+    display: block;
+  }
+
+  /* The row comes out from behind the line. */
+  [data-live] .window {
+    overflow: hidden;
+    padding-inline: 0;
+  }
+  [data-live] .belt {
+    display: flex;
+    width: max-content;
+    animation: belt 70s linear infinite;
+  }
+  [data-live] ul {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 44px;
+    padding-right: 44px;
+  }
+  [data-live] button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 12px 0 -10px calc(var(--margin) - 12px);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    color: var(--text);
+    cursor: pointer;
+  }
+  [data-paused] .belt {
+    animation-play-state: paused;
+  }
+  @media (hover: hover) {
+    .window:hover .belt {
+      animation-play-state: paused;
+    }
+    button:hover {
+      background: color-mix(in srgb, var(--pine) 10%, transparent);
+    }
+  }
+  @keyframes belt {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .tools {
+      padding-block: 56px;
+    }
+    .inner {
+      display: grid;
+      grid-template-columns: calc(var(--e) - 68px) 68px 1fr;
+      align-items: center;
+    }
+    .text {
+      padding: 0 24px 0 var(--side);
+      font-size: 1.75rem;
+    }
+    .window {
+      grid-column: 3;
+      grid-row: 1;
+      margin: 0;
+      padding-inline: 44px var(--side);
+    }
+    [data-live] button {
+      grid-column: 2;
+      grid-row: 1;
+      margin: 0;
+    }
+  }
+</style>

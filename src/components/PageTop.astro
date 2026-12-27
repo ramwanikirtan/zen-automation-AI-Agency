@@ -1,0 +1,78 @@
+---
+/** Opening of every inner page: the line comes in from the edge and turns down. */
+interface Props {
+  title: string;
+  text: string;
+}
+const { title, text } = Astro.props;
+---
+
+<div class="top on-pine zen">
+  <div class="track">
+    <div class="inner">
+      <h1>{title}</h1>
+      <div class="turn">
+        <span class="line" aria-hidden="true"></span>
+        <p>{text}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .top {
+    overflow: clip;
+    padding-top: 128px;
+  }
+  h1 {
+    padding-inline: var(--margin);
+    font-size: clamp(2.5rem, 6vw, 6rem);
+    text-wrap: balance;
+  }
+  .turn {
+    position: relative;
+    margin-top: 36px;
+    padding: 44px var(--margin) 56px 52px;
+  }
+  .line {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: calc(var(--e) - var(--stroke) / 2);
+    border: solid var(--line);
+    border-width: var(--stroke) 0 0 var(--stroke);
+    border-top-left-radius: 40px;
+    animation: draw 0.8s var(--ease) 0.1s backwards;
+  }
+  @keyframes draw {
+    from {
+      clip-path: inset(0 0 100% 100%);
+    }
+  }
+  @media (min-width: 900px) {
+    .top {
+      padding-top: 168px;
+    }
+    h1 {
+      padding-left: var(--side);
+      max-width: calc(var(--e) + 24vw);
+    }
+    .turn {
+      margin-top: 64px;
+      padding: 72px var(--side) 96px calc(var(--e) + 68px);
+    }
+    .line {
+      right: auto;
+      left: 0;
+      width: calc(var(--e) + var(--stroke) / 2);
+      border-width: var(--stroke) var(--stroke) 0 0;
+      border-radius: 0 120px 0 0;
+    }
+    @keyframes draw {
+      from {
+        clip-path: inset(0 100% 100% 0);
+      }
+    }
+  }
+</style>

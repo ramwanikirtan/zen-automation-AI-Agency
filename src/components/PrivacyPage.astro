@@ -1,0 +1,71 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageTop from './PageTop.astro';
+import { privacy, privacySections } from '../content/privacy';
+import { registration, site, ui } from '../content/site';
+import { showPlaceholders } from '../lib/draft';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<Layout lang={lang} path="privacy" title={`${privacy.title[lang]} ${site.name}`} description={privacy.intro[lang]}>
+  <PageTop title={privacy.title[lang]} text={privacy.intro[lang]} />
+  <div class="wrap body">
+    <p class="draft"><strong>{privacy.badge[lang]}.</strong> {privacy.draft[lang]}</p>
+    {(showPlaceholders || !registration.isPlaceholder) && <p class="reg">{registration.isPlaceholder && <span class="placeholder">{ui.placeholder[lang]}</span>} {registration.text[lang]}</p>}
+    {
+      privacySections.map((s) => (
+        <section>
+          <h2>{s.title[lang]}</h2>
+          <div>
+            {s.body.map((b) => (Array.isArray(b) ? <ul>{b.map((item) => <li>{item[lang]}</li>)}</ul> : <p>{b[lang]}</p>))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</Layout>
+
+<style>
+  .reg {
+    margin-top: 16px;
+  }
+  .body {
+    padding-block: 56px var(--section);
+    overflow-wrap: break-word;
+  }
+  section {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid color-mix(in srgb, var(--pine) 18%, transparent);
+  }
+  h2 {
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  section div {
+    display: grid;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  ul {
+    max-width: 60ch;
+    padding-left: 1.2em;
+    list-style: disc;
+  }
+  @media (min-width: 900px) {
+    section {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      column-gap: var(--gap);
+    }
+    section div {
+      margin-top: 0;
+    }
+  }
+</style>

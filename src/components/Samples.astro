@@ -1,0 +1,216 @@
+---
+import LineRow from './LineRow.astro';
+import { samples, workSection } from '../content/work';
+import type { Lang } from '../lib/i18n';
+import { sampleGraphics, sampleHeights, webshopWide } from '../lib/sample-graphics';
+
+interface Props {
+  lang: Lang;
+  /** The Work page has its own heading. */
+  heading?: boolean;
+}
+const { lang, heading = true } = Astro.props;
+const [accounting, clinic, webshop] = samples;
+const Name = heading ? 'h3' : 'h2';
+/** The line crosses the drawing at 716 of 1320, which the width of .art svg relies on. */
+const wide = webshopWide(716);
+---
+
+<section id="samples" class="samples on-mist zen">
+  <div class="track">
+    {
+      heading && (
+        <div class="title rail">
+          <span class="stretch" aria-hidden="true" />
+          <h2>{workSection.headline[lang]}</h2>
+        </div>
+      )
+    }
+    {
+      [accounting, clinic].map((s, i) => (
+        <LineRow graphic={sampleGraphics[s.id]} height={sampleHeights[s.id]} layout={i ? 'left' : 'right'}>
+          <Fragment slot="head">
+            <p class="label">{workSection.label[lang]}</p>
+            <Name class="name">{s.name[lang]}</Name>
+          </Fragment>
+          <Fragment slot="art">
+            <span class="mark first">{workSection.before[lang]}</span>
+            <span class="mark last">{workSection.after[lang]}</span>
+          </Fragment>
+          <p>{s.problem[lang]}</p>
+          <p>{s.built[lang]}</p>
+        </LineRow>
+      ))
+    }
+
+    <!-- Phones -->
+    <div class="narrow">
+      <LineRow graphic={sampleGraphics.webshop} height={sampleHeights.webshop} layout="right">
+        <Fragment slot="head">
+          <p class="label">{workSection.label[lang]}</p>
+          <Name class="name">{webshop.name[lang]}</Name>
+        </Fragment>
+        <Fragment slot="art">
+          <span class="mark first">{workSection.before[lang]}</span>
+          <span class="mark last">{workSection.after[lang]}</span>
+        </Fragment>
+        <p>{webshop.problem[lang]}</p>
+        <p>{webshop.built[lang]}</p>
+      </LineRow>
+    </div>
+
+    <!-- Wide screens: one drawing across the page. -->
+    <article class="wide">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 1320 440" fill="none">
+          <path d={wide.d.replace(' 0', ' -3')} vector-effect="non-scaling-stroke" stroke-linejoin="round" />
+          {wide.bits.map((b) => <rect fill={`var(--${b.fill})`} x={b.x - b.w / 2} y={b.y - b.h / 2} width={b.w} height={b.h} rx={b.r} />)}
+        </svg>
+        <span class="mark">{workSection.before[lang]}</span>
+        <span class="mark right">{workSection.after[lang]}</span>
+      </div>
+      <div class="cols">
+        <span class="stretch" aria-hidden="true"></span>
+        <div>
+          <p class="label">{workSection.label[lang]}</p>
+          <Name class="name">{webshop.name[lang]}</Name>
+        </div>
+        <div class="says">
+          <p>{webshop.problem[lang]}</p>
+          <p>{webshop.built[lang]}</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .samples {
+    overflow: clip;
+  }
+  .title {
+    padding-top: 72px;
+  }
+  .stretch {
+    display: none;
+  }
+  .label {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 3px 10px;
+    border: 1.5px solid var(--pine);
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .name {
+    font-size: 1.75rem;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+  p + p {
+    margin-top: 14px;
+  }
+  .mark {
+    position: absolute;
+    color: var(--moss);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .narrow .first,
+  .samples :global(.right) .first {
+    right: 0;
+    top: 51%;
+  }
+  .samples :global(.right) .last {
+    right: 0;
+    top: 95.5%;
+  }
+  /* Between the two gaps. */
+  .samples :global(.left) .first {
+    right: 0;
+    left: 0;
+    top: 36%;
+    margin-left: 6%;
+    text-align: center;
+  }
+  .samples :global(.left) .last {
+    right: 0;
+    top: 93%;
+  }
+  .wide {
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    .title {
+      position: relative;
+      padding: 120px 0 64px;
+    }
+    .title h2 {
+      max-width: var(--e);
+      text-wrap: balance;
+      padding: 0 64px 0 var(--side);
+    }
+    .stretch {
+      display: block;
+      position: absolute;
+      top: -2px;
+      bottom: -1px;
+      left: calc(var(--e) - var(--stroke) / 2);
+      width: var(--stroke);
+      background: var(--line);
+    }
+    .name {
+      font-size: clamp(1.75rem, 3vw, 2.75rem);
+    }
+    .samples :global(.left) .first {
+      margin: 0 6% 0 0;
+    }
+    .samples :global(.left) .last {
+      right: auto;
+      left: 0;
+    }
+    .narrow {
+      display: none;
+    }
+    .wide {
+      display: block;
+    }
+    .art {
+      position: relative;
+      margin-inline: var(--side);
+    }
+    .art svg {
+      width: calc((var(--e) - var(--side)) / (716 / 1320));
+      aspect-ratio: 1320 / 440;
+      overflow: visible;
+    }
+    .art path {
+      stroke: var(--line);
+      stroke-width: var(--stroke);
+    }
+    .art .mark {
+      left: 0;
+      bottom: 0;
+    }
+    .art .right {
+      left: auto;
+      right: 0;
+    }
+    .cols {
+      position: relative;
+      display: grid;
+      grid-template-columns: var(--e) 1fr;
+      padding-block: 40px 140px;
+    }
+    .cols > div {
+      padding: 0 64px 0 var(--side);
+    }
+    .cols > .says {
+      padding: 0 var(--side) 0 68px;
+    }
+  }
+</style>

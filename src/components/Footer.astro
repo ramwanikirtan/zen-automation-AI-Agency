@@ -1,0 +1,91 @@
+---
+import { contactDetails, nav, registration, site, ui } from '../content/site';
+import { showPlaceholders } from '../lib/draft';
+import { href, type Lang } from '../lib/i18n';
+import { mailLink, whatsappLink } from '../lib/links';
+
+interface Props {
+  lang: Lang;
+  path: string;
+}
+const { lang, path } = Astro.props;
+const other = lang === 'en' ? 'hu' : 'en';
+---
+
+<footer class="on-pine">
+  <div class="wrap">
+    <a class="brand" href={href(lang)}>{site.name}</a>
+    <nav aria-label={ui.footerNav[lang]}>
+      <ul>
+        {nav.map((n) => <li><a href={href(lang, n.path)}>{n.label[lang]}</a></li>)}
+        <li><a href={href(lang, 'privacy')}>{ui.privacy[lang]}</a></li>
+      </ul>
+    </nav>
+    <ul class="direct">
+      <li><a href={whatsappLink(lang)}>WhatsApp {contactDetails.whatsappShown}</a></li>
+      <li><a href={mailLink(lang)}>{contactDetails.email}</a></li>
+      <li><a href={href(other, path)} lang={other} hreflang={other}>{other === 'hu' ? 'Magyarul' : 'In English'}</a></li>
+    </ul>
+    {
+      (showPlaceholders || !registration.isPlaceholder) && (
+        <p>{registration.isPlaceholder && <span class="placeholder">{ui.placeholder[lang]}</span>} {registration.text[lang]}</p>
+      )
+    }
+  </div>
+</footer>
+
+<style>
+  .wrap {
+    display: grid;
+    gap: 20px;
+    padding-block: 40px;
+    color: var(--text-2);
+    font-size: 1rem;
+  }
+  .wrap::before {
+    content: '';
+    height: 1px;
+    margin-bottom: 20px;
+    background: color-mix(in srgb, var(--mist) 28%, transparent);
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  a:hover {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  .brand {
+    color: var(--text);
+    font: 500 1.5rem/1 var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  nav ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  @media (min-width: 900px) {
+    .wrap {
+      grid-template-columns: 5fr 3fr 4fr;
+      gap: 24px var(--gap);
+    }
+    .wrap::before,
+    .wrap > p {
+      grid-column: 1 / -1;
+    }
+    .wrap::before {
+      margin-bottom: 8px;
+    }
+    .brand {
+      align-self: start;
+    }
+    nav ul {
+      display: block;
+    }
+  }
+</style>

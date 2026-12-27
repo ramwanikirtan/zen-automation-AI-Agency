@@ -61,6 +61,99 @@
   color: var(--text);
 }
 
+/* The Zen line: its place and thickness, shared by every section it runs through. */
+.zen {
+  --content: min(100%, var(--max));
+  --exit: calc(100% - 17px);
+  --size: min(88vw, 400px);
+  --stroke: calc(var(--size) * 0.021);
+}
+/* Whole pixels, so CSS stretches and SVG stretches of the line meet exactly. */
+@supports (width: round(1.5px, 2px)) {
+  .zen {
+    --exit: round(calc(100% - 17px), 1px);
+    --stroke: round(calc(var(--size) * 0.021), 2px);
+  }
+}
+/* A straight stretch of the line. Give it a top, a bottom and, if needed, a left. */
+.run {
+  position: absolute;
+  left: var(--exit);
+  width: var(--stroke);
+  margin-left: calc(var(--stroke) / -2);
+  background: var(--line);
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .zen {
+    --size: min(76vw, 52svh);
+  }
+}
+@media (min-width: 900px) {
+  .zen {
+    --exit: calc(50% + var(--content) * 0.04);
+    --size: min(54vw, 84svh, 860px);
+    --stroke: calc(var(--size) * 0.0165);
+  }
+}
+@supports (width: round(1.5px, 2px)) {
+  @media (min-width: 900px) {
+    .zen {
+      --exit: round(calc(50% + var(--content) * 0.04), 1px);
+      --stroke: round(calc(var(--size) * 0.0165), 2px);
+    }
+  }
+}
+/* The hero text is taller here, so the tangle is smaller to keep clear of it. */
+@media (min-width: 900px) and (max-width: 1399px) {
+  .zen {
+    --size: clamp(280px, (100svh - 420px) * 1.46, 54vw);
+  }
+}
+
+/*
+ * Layout for sections with the line between two columns. Children of .track know
+ * where the line is (--e), where the page content starts (--side) and how wide a
+ * graphic to the right of the line can be (--graphic).
+ */
+.track {
+  position: relative;
+  container-type: inline-size;
+}
+.track > * {
+  --e: 24px;
+  --side: var(--margin);
+  --indent: 52px;
+  --graphic: min(480px, 100cqw - 24px - var(--margin));
+}
+/* Phones: a block of text with the line running down its left side. */
+.rail {
+  position: relative;
+  padding-inline: 52px var(--margin);
+}
+.rail::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  bottom: -1px;
+  left: calc(24px - var(--stroke) / 2);
+  width: var(--stroke);
+  background: var(--line);
+}
+@media (min-width: 900px) {
+  .track > * {
+    --wide: min(100cqw, var(--max));
+    --e: round(calc(50cqw + var(--wide) * 0.04), 1px);
+    --side: calc(50cqw - var(--wide) / 2 + var(--margin));
+    --graphic: calc(var(--wide) * 0.46 - var(--margin));
+  }
+  .rail {
+    padding-inline: 0;
+  }
+  .rail::before {
+    display: none;
+  }
+}
+
 *,
 *::before,
 *::after {
@@ -71,6 +164,28 @@
 }
 html {
   -webkit-text-size-adjust: 100%;
+}
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+/* From page to page: the next page is drawn across from the left. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: none;
+  }
+  ::view-transition-new(root) {
+    animation: sweep 0.6s var(--ease);
+  }
+}
+@keyframes sweep {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
 }
 body {
   background: var(--mist);
@@ -95,7 +210,11 @@ p {
 a {
   color: inherit;
 }
-ul {
+[hidden] {
+  display: none !important;
+}
+ul,
+ol {
   padding: 0;
   list-style: none;
 }
@@ -170,6 +289,24 @@ button {
   .button:hover svg {
     transform: translateX(4px);
   }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* Marks what is still made up. Only ever visible in the local preview. */
+.placeholder {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1.5px dashed currentColor;
+  border-radius: 6px;
+  font: 600 0.875rem/1.4 var(--font-body);
+  letter-spacing: 0;
 }
 
 .skip {

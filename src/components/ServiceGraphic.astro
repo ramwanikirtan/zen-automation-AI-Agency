@@ -1,0 +1,21 @@
+---
+import { graphics } from '../lib/service-graphics';
+
+interface Props {
+  id: string;
+}
+const g = graphics[Astro.props.id];
+---
+
+<svg class="graphic" viewBox="0 0 600 520" fill="none" aria-hidden="true">
+  <path class="line" d={g.d} vector-effect="non-scaling-stroke" stroke-linejoin="round" />
+  {
+    g.bits.map((b, i) => (
+      <rect
+        class="bit" style={`--i:${i}`} fill={`var(--${b.fill})`}
+        x={b.x - b.w / 2} y={b.y - b.h / 2} width={b.w} height={b.h} rx={b.r}
+        transform={b.turn ? `rotate(${b.turn} ${b.x} ${b.y})` : undefined}
+      />
+    ))
+  }
+</svg>

@@ -1,0 +1,209 @@
+---
+/** Left out completely while every person is still a placeholder. */
+import { people, peopleSection } from '../content/about';
+import { visible } from '../lib/draft';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const list = visible(people);
+const base = import.meta.env.BASE_URL;
+---
+
+{
+  list.length > 0 && (
+    <section id="people" class="people on-mist zen">
+      <span class="run" aria-hidden="true" />
+      <div class="track">
+        <div class="inner">
+          <h2>{peopleSection.headline[lang]}</h2>
+          <ul>
+            {list.map((p) => (
+              <li>
+                <div class="photo">
+                  {p.photo ? <img src={`${base}people/${p.photo}`} alt={p.name} loading="lazy" /> : <span aria-hidden="true">{p.initials}</span>}
+                </div>
+                <div class="who">
+                  {p.isPlaceholder && <span class="placeholder">{peopleSection.placeholder[lang]}</span>}
+                  <h3>{p.name}</h3>
+                  <p class="role">{p.role[lang]}</p>
+                  <p>{p.sentence[lang]}</p>
+                  {p.linkedin && <a href={p.linkedin}>LinkedIn<span class="sr-only">, {p.name}</span></a>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .people {
+    position: relative;
+    overflow: clip;
+    padding-block: 72px;
+  }
+  .run {
+    top: 0;
+    bottom: 0;
+    left: 24px;
+  }
+  h2 {
+    padding-inline: 52px var(--margin);
+    text-wrap: balance;
+  }
+  ul {
+    display: grid;
+    gap: 44px;
+    margin-top: 44px;
+  }
+  li {
+    position: relative;
+    padding-inline: 52px var(--margin);
+  }
+  /* The panels hang on the line. */
+  .photo {
+    position: relative;
+    width: 44%;
+    max-width: 200px;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius-panel);
+    background: var(--sage);
+    color: var(--pine);
+  }
+  .photo::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    width: 28px;
+    height: var(--stroke);
+    background: var(--line);
+    transform: translateY(-50%);
+  }
+  li:nth-child(1) .photo,
+  li:nth-child(4) .photo {
+    background: var(--pine);
+    color: var(--mist);
+  }
+  li:first-child .photo {
+    width: 100%;
+    max-width: 360px;
+  }
+  .photo span {
+    position: absolute;
+    bottom: 14px;
+    left: 18px;
+    font: 500 3.5rem/1 var(--font-display);
+    letter-spacing: -0.03em;
+  }
+  li:first-child .photo span {
+    font-size: clamp(6rem, 10vw, 9rem);
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+  }
+  .who {
+    margin-top: 16px;
+  }
+  h3 {
+    margin-top: 10px;
+    font-size: 1.5rem;
+  }
+  .role {
+    margin-block: 6px 8px;
+    color: var(--text-2);
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    text-underline-offset: 5px;
+  }
+
+  @media (min-width: 900px) {
+    .people {
+      padding-block: 120px;
+    }
+    .run {
+      left: var(--exit);
+    }
+    h2 {
+      max-width: var(--e);
+      padding: 0 64px 0 var(--side);
+    }
+    /* Uneven: the founder large on one side, the others stepping down the line. */
+    ul {
+      grid-template-columns: var(--e) minmax(0, 1fr);
+      gap: 72px 0;
+      align-items: start;
+      margin-top: 72px;
+    }
+    li {
+      --gap-x: 68px;
+      --photo: clamp(120px, 13.9vw, 200px);
+      min-width: 0;
+      display: grid;
+      grid-template-columns: var(--photo) minmax(0, 1fr);
+      gap: 28px;
+      align-items: end;
+      grid-column: 2;
+      padding: 0 var(--side) 0 var(--gap-x);
+    }
+    .photo {
+      width: 100%;
+    }
+    .photo::before {
+      width: var(--gap-x);
+    }
+    li:first-child {
+      display: block;
+      grid-column: 1;
+      grid-row: 1 / 4;
+      padding: 0 var(--gap-x) 0 var(--side);
+    }
+    li:first-child .photo {
+      max-width: none;
+      aspect-ratio: 1;
+    }
+    li:first-child .photo::before {
+      right: auto;
+      left: 100%;
+    }
+    li:first-child h3 {
+      font-size: 2.5rem;
+    }
+    li:nth-child(3) {
+      --gap-x: clamp(68px, 9.7vw, 140px);
+    }
+    li:nth-child(5) {
+      grid-column: 1;
+      grid-row: 4;
+      grid-template-columns: minmax(0, 1fr) var(--photo);
+      padding: 0 var(--gap-x) 0 var(--side);
+    }
+    li:nth-child(5) .photo {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    li:nth-child(5) .who {
+      grid-row: 1;
+    }
+    li:nth-child(5) .photo::before {
+      right: auto;
+      left: 100%;
+    }
+    li:nth-child(4) {
+      grid-row: 3 / 5;
+    }
+  }
+</style>
