@@ -206,6 +206,7 @@ const heroJobs: { at: number; title: string; detail: string; icon: IconName; col
 ];
 
 export const homeEn = {
+  language: "en" as "en" | "hu",
   brand: "Zen Automation",
   skip: "Skip to content",
   nav: {
@@ -412,9 +413,15 @@ export const homeEn = {
       email: "Work email",
       company: "Company",
       message: "Which job eats your week?",
-      submit: "Prepare my message",
-      note: "In this preview, the button opens your email app with the message filled in.",
-      sent: "Your email app should open now. If it doesn’t, write to ramwanikirtan@gmail.com.",
+      submit: "Send my message",
+      sending: "Sending",
+      note: "We use your details only to answer you.",
+      results: {
+        sent: "Your message has arrived. We will answer you by email.",
+        invalid: "Please check your name, email address and message, then send again.",
+        tooMany: "You have sent several messages in a short time. Please try again in an hour, or write to ramwanikirtan@gmail.com.",
+        error: "Your message could not be sent. Please try again, or write to ramwanikirtan@gmail.com.",
+      },
     },
   },
   footer: {

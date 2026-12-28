@@ -3,7 +3,7 @@ import { ContactForm } from "./ContactForm";
 import { ContactGarden } from "./ContactGarden";
 import { Icon } from "./Icon";
 
-export function Contact({ content }: { content: HomeContent["contact"] }) {
+export function Contact({ content, language }: { content: HomeContent["contact"]; language: HomeContent["language"] }) {
   return (
     <section className="contact" id="contact">
       <ContactGarden />
@@ -16,7 +16,7 @@ export function Contact({ content }: { content: HomeContent["contact"] }) {
             <a href={content.whatsappUrl}><Icon name="chat" />{content.whatsappLabel}</a>
           </div>
         </div>
-        <ContactForm content={content.form} email={content.email} />
+        <ContactForm content={content.form} language={language} />
       </div>
     </section>
   );

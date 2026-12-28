@@ -24,7 +24,7 @@ export function HomePage({ content }: { content: HomeContent }) {
         <Crew content={content.team} />
         <Faq content={content.faq} />
       </main>
-      <Contact content={content.contact} />
+      <Contact content={content.contact} language={content.language} />
       <Footer brand={content.brand} content={content.footer} />
     </>
   );

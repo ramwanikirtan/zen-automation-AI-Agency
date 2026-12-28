@@ -1,6 +1,6 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { pathToFileURL } from "node:url";
 import { expect, test, type Browser, type Page } from "@playwright/test";
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
@@ -11,7 +11,7 @@ const DESIGN = pathToFileURL(resolve(__dirname, "../../../design/zen-home.html")
 const OUT = resolve(__dirname, "../../test-results/compare");
 mkdirSync(OUT, { recursive: true });
 
-async function open(browser: Browser, url: string, options: { frozen?: boolean; reducedMotion?: "reduce"; recordEmail?: boolean } = {}) {
+async function open(browser: Browser, url: string, options: { frozen?: boolean; reducedMotion?: "reduce" } = {}) {
   const { viewport, baseURL } = test.info().project.use;
   const context = await browser.newContext({ viewport, baseURL, reducedMotion: options.reducedMotion });
   // The design loads its fonts from a CDN. Ours are the same files, so a slow network cannot affect the result.
@@ -20,25 +20,19 @@ async function open(browser: Browser, url: string, options: { frozen?: boolean; 
       path: resolve(__dirname, "../../styles/fonts", route.request().url().split("/").pop()!),
       headers: { "access-control-allow-origin": "*", "content-type": "font/woff2" },
     }));
-  // Never open the email app of whoever runs the tests: store the link instead of following it.
-  let swapped = 0;
-  if (options.recordEmail) {
-    await context.route(/zen-home\.html$|\/_next\/static\/.*\.js/, async (route) => {
-      const url = route.request().url();
-      const code = url.startsWith("file:") ? readFileSync(fileURLToPath(url), "utf8") : await (await route.fetch()).text();
-      swapped += code.split("location.href=`mailto:").length - 1;
-      await route.fulfill({
-        body: code.replaceAll("location.href=`mailto:", "window.emailLink=`mailto:"),
-        contentType: url.startsWith("file:") ? "text/html; charset=utf-8" : "text/javascript; charset=utf-8",
-      });
-    });
-  }
   const page = await context.newPage();
   if (options.frozen) await page.addInitScript(() => { window.KEEP = true; });
   await page.goto(url);
+  if (url === DESIGN) {
+    // Approved for Phase 2: the form really sends, so these two texts changed.
+    await page.evaluate(() => {
+      document.querySelector("#form button")!.firstChild!.textContent = "Send my message ";
+      document.querySelector("#form .note")!.textContent = "We use your details only to answer you.";
+      dispatchEvent(new Event("resize")); // The new note can be shorter, so the garden behind it is drawn again.
+    });
+  }
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(300);
-  if (options.recordEmail) expect(swapped, "the email link must be recorded, not opened").toBe(1);
   return page;
 }
 
@@ -82,11 +76,15 @@ async function snapshot(page: Page) {
       return all;
     };
     return JSON.stringify([...document.body.querySelectorAll("*")]
-      .filter((el) => !el.matches("script,style,link,template,next-route-announcer,[hidden]"))
+      .filter((el) => !el.matches("script,style,link,template,next-route-announcer,[hidden],input[type=hidden],[data-trap],[data-trap] *"))
       .map((el) => {
         const r = el.getBoundingClientRect();
         const attributes = Object.fromEntries(
-          [...el.attributes].filter((a) => a.name !== "style" && a.value !== "").map((a) => [a.name, a.value]),
+          [...el.attributes]
+            .filter((a) => a.name !== "style" && a.value !== "")
+            // What sending needs. None of it can be seen.
+            .filter((a) => !(el.closest("form") && ["name", "value", "maxlength", "action", "method", "enctype"].includes(a.name)))
+           .map((a) => [a.name, a.value]),
         );
         const text = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").replace(/\s+/g, " ").trim();
         const pseudo = ["::before", "::after"].map((p) => (getComputedStyle(el, p).content === "none" ? null : styles(el, p)));
@@ -237,23 +235,6 @@ for (const part of ["menu and scrolling", "questions and form"]) test(`same ${pa
   }
 });
 
-test("the form prepares the same email", async ({ browser }) => {
-  const pages = await openBoth(browser, { frozen: true, recordEmail: true });
-  const links = await Promise.all(pages.map(async (page) => {
-    await page.fill("#fname", "Teszt Éva");
-    await page.fill("#fmail", "eva@example.com");
-    await page.fill("#fco", "Példa & Co");
-    await page.fill("#fmsg", "Line one\nLine two");
-    await settle(page);
-    await page.locator("#form button").click();
-    await settle(page);
-    return page.evaluate(() => (window as unknown as { emailLink?: string }).emailLink);
-  }));
-  expect(links[0]).toContain("mailto:");
-  expect(links[1]).toBe(links[0]);
-  await expectSame(pages[0], pages[1], "after sending");
-});
-
 test("the live garden runs at the design's pace without errors", async ({ browser }) => {
   test.skip(test.info().project.name === "768", "the narrow layout is covered at 390");
   const errors: string[] = [];
@@ -285,7 +266,7 @@ test("the live garden runs at the design's pace without errors", async ({ browse
 
 test("fonts and everything else load from our own site", async ({ page }) => {
   const outside: string[] = [];
-  page.on("request", (r) => { if (!r.url().startsWith("http://localhost:3100") && !r.url().startsWith("data:")) outside.push(r.url()); });
+  page.on("request", (r) => { if (!r.url().startsWith("http://localhost:3200") && !r.url().startsWith("data:")) outside.push(r.url()); });
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => [...document.fonts].filter((f) => f.status === "loaded").length)).toBe(2);
