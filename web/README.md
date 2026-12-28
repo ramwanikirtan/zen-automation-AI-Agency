@@ -8,6 +8,7 @@ Next.js app. The approved design is `../design/zen-home.html`.
 | `npm run build` | Builds the site for production |
 | `npm test` | Checks that the garden code and stylesheet still match the design |
 | `npm run test:design` | Compares the built site with the design in Chrome. Run `npm run build` first |
+| `npm run test:live` | Tries to break into the real database. Needs the keys in `.env.local` |
 | `npm run typecheck`, `npm run lint` | Code checks |
 
 - Words: `content/home.ts`
