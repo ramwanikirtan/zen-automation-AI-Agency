@@ -24,7 +24,10 @@ async function open(browser: Browser, url: string, options: { frozen?: boolean; 
   const page = await context.newPage();
   if (options.frozen) await page.addInitScript(() => { window.KEEP = true; });
   await page.goto(url);
-  if (url !== DESIGN) await page.addStyleTag({ content: "[data-added]{display:none!important}" });
+  if (url !== DESIGN) {
+    await page.addStyleTag({ content: "[data-added]{display:none!important}" });
+    await page.evaluate(() => dispatchEvent(new Event("resize"))); // The form is shorter now, as below.
+  }
   if (url === DESIGN) {
     // Approved for Phase 2: the form really sends, so these two texts changed.
     await page.evaluate(() => {

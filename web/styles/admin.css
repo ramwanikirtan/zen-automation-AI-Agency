@@ -89,6 +89,8 @@ form.stack > .button { justify-self: start; }
 /* one lead */
 .split { display: grid; grid-template-columns: 7fr 4fr; gap: 40px 56px; }
 .message { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--mist); border-radius: 12px; padding: 18px 20px; }
+.split .chat { gap: 14px; margin-bottom: 28px; }
+.chat dd { white-space: pre-wrap; overflow-wrap: anywhere; }
 .split dl { display: grid; gap: 2px; }
 .split dt { color: var(--soft); font-size: 14px; }
 .split dd { margin-bottom: 12px; font-weight: 550; overflow-wrap: anywhere; }

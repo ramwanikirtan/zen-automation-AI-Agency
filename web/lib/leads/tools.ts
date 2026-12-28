@@ -7,6 +7,12 @@ import type { SubmitTools } from "./submit";
 /** Attempts allowed per hour. */
 const LIMITS = { visitor: 5, email: 3 };
 
+/** Writes the reason to the server's log, never what the visitor wrote. */
+export function report(problem: string, error: unknown) {
+  const { code, name, message } = (error ?? {}) as { code?: string; name?: string; message?: string };
+  console.error(problem, { code, name, message });
+}
+
 /** Real database and email. */
 export function liveTools(): SubmitTools {
   return {
@@ -25,10 +31,6 @@ export function liveTools(): SubmitTools {
     },
     sendNotification,
     sendConfirmation,
-    report(problem, error) {
-      // Only the reason is logged, never what the visitor wrote.
-      const { code, name, message } = (error ?? {}) as { code?: string; name?: string; message?: string };
-      console.error(problem, { code, name, message });
-    },
+    report,
   };
 }

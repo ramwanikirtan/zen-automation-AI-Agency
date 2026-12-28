@@ -9,5 +9,10 @@ export default defineConfig({
   timeout: 60_000,
   reporter: "list",
   use: { baseURL: "http://localhost:3300", channel: "chrome", actionTimeout: 10_000, viewport: { width: 1280, height: 850 } },
-  webServer: { command: "npx next start -p 3300", url: "http://localhost:3300/admin/login", reuseExistingServer: false },
+  webServer: {
+    command: "npx next start -p 3300",
+    url: "http://localhost:3300/admin/login",
+    reuseExistingServer: false,
+    env: { CHAT_MODEL: "groq", GROQ_API_KEY: "test", CHAT_MONTHLY_CAP_USD: "10", NODE_OPTIONS: "--import=./tests/dashboard/no-outside-services.mjs" },
+  },
 });

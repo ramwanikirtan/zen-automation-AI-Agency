@@ -1,0 +1,8 @@
+# Only the website itself is uploaded: no keys, tests or notes.
+.env*
+/.next*
+/node_modules
+/tests
+/test-results
+/supabase
+/*.md

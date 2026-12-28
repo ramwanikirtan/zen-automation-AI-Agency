@@ -60,8 +60,25 @@ export const privacySections: { title: Text; body: (Text | Text[])[] }[] = [
         hu: "Ezeket csak arra használjuk, hogy válaszoljunk, megértsük, illenek-e Önhöz a szolgáltatásaink, és szükség esetén ajánlatot készítsünk. Egy automatikus e-mailt kap arról, hogy az üzenete megérkezett. Nem tesszük fel hírlevélre, és nem adjuk el az adatait.",
       },
       {
-        en: "To stop spam, we count how often the form is used. For this we turn your IP address and email address into a code that we cannot read back. A code counts for one hour and is deleted the next time someone uses the form after that.",
-        hu: "A spam ellen számoljuk, milyen gyakran használják az űrlapot. Ehhez az IP-címét és az e-mail-címét olyan kóddá alakítjuk, amelyet nem tudunk visszafejteni. A kód egy óráig érvényes, és az ezt követő első űrlaphasználatkor törlődik.",
+        en: "To stop spam, we count how often the form is used. For this we turn your IP address and email address into a code that we cannot read back. A code counts for one hour and is deleted the next time someone uses the form or the chat after that.",
+        hu: "A spam ellen számoljuk, milyen gyakran használják az űrlapot. Ehhez az IP-címét és az e-mail-címét olyan kóddá alakítjuk, amelyet nem tudunk visszafejteni. A kód egy óráig érvényes, és az űrlap vagy a csevegés ezt követő első használatakor törlődik.",
+      },
+    ],
+  },
+  {
+    title: { en: "When you chat with our AI", hu: "Amikor az AI-asszisztensünkkel cseveg" },
+    body: [
+      {
+        en: "The chat is answered by an AI, not by a person. Your questions and the earlier messages of the same chat are sent to the company that runs the AI model, listed below, only to write the answer. Please do not write private details in the chat.",
+        hu: "A csevegésben AI válaszol, nem ember. A kérdéseit és ugyanannak a csevegésnek a korábbi üzeneteit elküldjük az AI-modellt működtető, lent felsorolt cégnek, kizárólag azért, hogy elkészüljön a válasz. Kérjük, ne írjon személyes adatokat a csevegésbe.",
+      },
+      {
+        en: "We do not store the chat. It stays in your browser tab until you close the tab. We save it only if you ask for a person, fill in your name and email address and tick the box that you agree. You can take that consent back at any time by writing to us, and we will delete the chat and your details.",
+        hu: "A csevegést nem tároljuk. A böngészőlapján marad, amíg be nem zárja a lapot. Csak akkor mentjük el, ha munkatársunkkal szeretne beszélni, megadja a nevét és az e-mail-címét, és bejelöli, hogy hozzájárul. A hozzájárulását bármikor visszavonhatja, ha ír nekünk, és akkor töröljük a csevegést és az adatait.",
+      },
+      {
+        en: "To limit the number of questions, we count them with the same kind of code as for the form. This code counts for one day.",
+        hu: "A kérdések számát ugyanolyan kóddal korlátozzuk, mint az űrlapnál. Ez a kód egy napig érvényes.",
       },
     ],
   },
@@ -69,8 +86,8 @@ export const privacySections: { title: Text; body: (Text | Text[])[] }[] = [
     title: { en: "Why we are allowed to", hu: "Milyen alapon tesszük" },
     body: [
       {
-        en: "Under the GDPR, our legal basis is taking steps at your request before a contract (Article 6(1)(b)), and our legitimate interest in answering business enquiries and keeping the website safe (Article 6(1)(f)). If we ever need your consent for something, we will ask for it separately and clearly.",
-        hu: "A GDPR szerint jogalapunk a szerződéskötést megelőző, az Ön kérésére tett lépések megtétele (6. cikk (1) bekezdés b) pont), valamint az üzleti megkeresések megválaszolásához és a weboldal biztonságához fűződő jogos érdekünk (6. cikk (1) bekezdés f) pont). Ha valamihez a hozzájárulására lenne szükség, azt külön és egyértelműen kérjük.",
+        en: "Under the GDPR, our legal basis is taking steps at your request before a contract (Article 6(1)(b)), and our legitimate interest in answering business enquiries and keeping the website safe (Article 6(1)(f)). We answer your chat questions on the same basis. When you send us a chat with your details, we rely on your consent (Article 6(1)(a)).",
+        hu: "A GDPR szerint jogalapunk a szerződéskötést megelőző, az Ön kérésére tett lépések megtétele (6. cikk (1) bekezdés b) pont), valamint az üzleti megkeresések megválaszolásához és a weboldal biztonságához fűződő jogos érdekünk (6. cikk (1) bekezdés f) pont). A csevegésben feltett kérdéseire ugyanezen az alapon válaszolunk. Amikor a csevegést az adataival együtt elküldi nekünk, az Ön hozzájárulása a jogalap (6. cikk (1) bekezdés a) pont).",
       },
     ],
   },
@@ -81,6 +98,8 @@ export const privacySections: { title: Text; body: (Text | Text[])[] }[] = [
       [
         { en: "Supabase stores the messages in a database in Ireland, in the European Union.", hu: "A Supabase egy írországi, vagyis európai uniós adatbázisban tárolja az üzeneteket." },
         { en: "Resend sends the emails: your message to us and the confirmation to you.", hu: "A Resend küldi az e-maileket: az Ön üzenetét nekünk és a visszaigazolást Önnek." },
+        // Must name the company behind CHAT_MODEL. For "claude" that is Anthropic.
+        { en: "Groq runs the AI model that answers the chat, in the United States. It may keep chat messages for up to 30 days to fix faults or investigate misuse.", hu: "A csevegésben válaszoló AI-modellt a Groq működteti az Egyesült Államokban. Hibaelhárításhoz vagy visszaélés kivizsgálásához legfeljebb 30 napig megőrizheti az üzeneteket." },
         { en: "Vercel hosts the website.", hu: "A weboldalt a Vercel üzemelteti." },
         { en: "Google runs the Gmail inbox where we read your message.", hu: "A Google működteti azt a Gmail-postafiókot, ahol az üzenetét olvassuk." },
       ],

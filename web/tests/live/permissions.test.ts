@@ -47,6 +47,10 @@ describe("a logged-out visitor", () => {
     ["delete a note", () => visitor.from("lead_notes").delete().eq("id", note)],
     ["read the attempt counter", () => visitor.from("rate_limits").select("*")],
     ["use the attempt counter", () => visitor.rpc("allow_attempt", { p_key: "x", p_limit: 1, p_seconds: 60 })],
+    ["read the chat of a lead", () => visitor.from("leads").select("chat")],
+    ["read what the AI cost", () => visitor.from("ai_spending").select("*")],
+    ["use up the AI money", () => visitor.rpc("reserve_ai_spending", { p_amount: 1, p_cap: 1 })],
+    ["give back AI money", () => visitor.rpc("return_ai_spending", { p_month: "2020-01-01", p_amount: 1 })],
     ["add a question", () => visitor.from("faqs").insert({ question_en: "x", answer_en: "x" })],
   ];
   test.each(attempts)("cannot %s", async (_, attempt) => {

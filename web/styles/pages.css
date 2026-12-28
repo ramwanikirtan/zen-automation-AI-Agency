@@ -78,3 +78,41 @@ html[lang=hu] .v1 dt{flex:none}
 .prose .draft strong{display:block}
 .prose .updated{color:var(--soft)}
 @media(max-width:860px){.prose section{grid-template-columns:1fr}}
+
+/* AI chat. The form rules of site.css are for the big contact form, so they are undone here. */
+.zchat{position:relative;z-index:60}
+.zchat .ask{position:fixed;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;border:0;border-radius:99px;background:#fff;color:var(--ink);font-weight:600;cursor:pointer;box-shadow:0 0 0 1px rgba(23,26,43,.12),0 14px 34px -10px rgba(20,26,54,.55);transition:background .2s}
+.zchat .ask:hover{background:var(--sand)}.zchat .ask svg{width:22px}
+.zchat dialog{position:fixed;inset:auto clamp(14px,2vw,28px) clamp(14px,2vw,28px) auto;width:400px;height:min(640px,calc(100dvh - 40px));max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:22px;overflow:hidden;background:#fff;color:var(--ink);box-shadow:0 40px 90px -24px rgba(20,26,54,.65),0 0 0 1px rgba(23,26,43,.1)}
+.zchat dialog[open]{display:flex;flex-direction:column;animation:zchat .25s ease-out}@keyframes zchat{from{opacity:0;transform:translateY(14px)}}
+.zchat header{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--night);color:#fff;padding:14px 12px 14px 20px}
+.zchat h2{font-size:19px;line-height:1.25;letter-spacing:-.015em;font-weight:640;font-stretch:100%}.zchat header p{font-size:15px;color:#cdd3ec}
+.zchat .shut{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:#fff;cursor:pointer}.zchat .shut:hover{background:rgba(255,255,255,.12)}.zchat .shut svg{width:22px;transform:rotate(45deg)}
+.zchat .log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.45}
+.zchat .log>*{flex:none}
+.zchat .ai,.zchat .me{max-width:86%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.zchat .ai{align-self:flex-start;background:var(--mist);border-bottom-left-radius:5px}.zchat .me{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:5px}
+.zchat .who{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.zchat .wait{display:flex;gap:5px;padding-block:16px}.zchat .wait i{width:7px;height:7px;border-radius:50%;background:var(--soft);animation:zwait 1s infinite alternate}.zchat .wait i+i{animation-delay:.2s}.zchat .wait i+i+i{animation-delay:.4s}@keyframes zwait{from{opacity:.25}}
+.zchat .problem{font-weight:600}
+.zchat .people{display:grid;gap:2px;justify-items:start;background:var(--sand);border-radius:16px;padding:14px 16px}
+.zchat .people a{display:inline-flex;align-items:center;gap:10px;min-height:44px;max-width:100%;font-weight:600;overflow-wrap:anywhere;text-underline-offset:4px}.zchat .people svg{width:20px;flex:none}
+.zchat .btn{min-height:46px;padding:0 18px;font-size:16px}
+.zchat .people .btn{margin-top:6px}
+.zchat form{display:block;background:none;border-radius:0;box-shadow:none;padding:0}
+.zchat .bottom{border-top:1px solid var(--line);padding:12px 18px 0}
+.zchat label{font-size:15px}
+.zchat .row{display:flex;gap:8px;align-items:flex-end;margin-top:6px}
+.zchat .row textarea{margin:0;min-height:52px;max-height:140px;resize:none;font-size:16px;line-height:1.35;padding:8px 12px}
+.zchat .row .btn{width:52px;min-height:52px;padding:0;flex:none}.zchat .btn:disabled{opacity:.55;cursor:default}
+.zchat .small{padding:8px 18px 12px;font-size:14px;line-height:1.4;color:var(--soft)}
+.zchat .small a,.zchat .small button,.zchat .back{color:var(--ink);font-size:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:5px 0;cursor:pointer}
+.zchat .small a{margin-right:12px}
+.zchat .back{align-self:flex-start;font-size:15px;min-height:32px}
+.zchat .details{display:grid;grid-template-columns:1fr;gap:14px;margin-top:8px}
+.zchat .details textarea{min-height:90px}
+.zchat .details .agree{display:flex;gap:12px;align-items:flex-start;font-weight:400;line-height:1.4;cursor:pointer}.zchat .details .agree input{width:22px;min-height:22px;height:22px;margin:0;padding:0;flex:none;accent-color:var(--ink)}
+.zchat .outcome{font-weight:600}.zchat .outcome:empty{display:none}
+/* Only the icon on a phone, so it covers no text. Screen readers use the label of the button. */
+@media(max-width:600px){.zchat .ask{width:56px;height:56px;padding:0;justify-content:center}.zchat .ask svg{width:26px}.zchat .ask span{display:none}.zchat dialog{inset:0;width:100%;height:100dvh;border-radius:0}}
+@media print{.zchat{display:none}}

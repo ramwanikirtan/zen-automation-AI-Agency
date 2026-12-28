@@ -1,6 +1,6 @@
 # Hungarian text for review
 
-A native speaker has not checked these 366 texts yet. Please read the Hungarian, compare it with the English, and write any correction in the last column. The website addresses the reader as "Ön".
+A native speaker has not checked these 399 texts yet. Please read the Hungarian, compare it with the English, and write any correction in the last column. The website addresses the reader as "Ön".
 
 ## Home page, team and questions
 
@@ -355,6 +355,41 @@ Where it is: content/contact.ts
 | The address may be mistyped, or the page has moved. | Lehet, hogy elírta a címet, vagy az oldal máshová került. | |
 | Go to the home page | Vissza a főoldalra | |
 
+## AI chat
+
+Where it is: content/chat.ts
+
+| English | Hungarian | Correction |
+|---|---|---|
+| Please tick the box first. Without it we may not save your details. | Kérjük, először jelölje be a négyzetet. Enélkül nem menthetjük el az adatait. | |
+| I can’t answer that one well. A person on our team can. | Erre nem tudok jó választ adni. Egy munkatársunk viszont tud. | |
+| Ask our AI | Kérdezze az AI-t | |
+| Zen AI assistant | Zen AI-asszisztens | |
+| A computer, not a person | Számítógép, nem ember | |
+| Close the chat | Csevegés bezárása | |
+| Hello! I am an AI, not a person. I can answer questions about our services and how we work. | Jó napot! AI vagyok, nem ember. A szolgáltatásainkról és a munkamódszerünkről tudok válaszolni. | |
+| I can make mistakes. Please leave out private details. | Tévedhetek. Kérjük, ne írjon személyes adatokat. | |
+| Privacy | Adatvédelem | |
+| Your question | Az Ön kérdése | |
+| Send | Küldés | |
+| You: | Ön: | |
+| The AI is writing | Az AI ír | |
+| Talk to a person | Emberrel beszélnék | |
+| Reach a person | Így éri el munkatársunkat | |
+| Nobody joins this chat live. Write to us, and a person will answer you. | Ebbe a csevegésbe nem kapcsolódik be élőben senki. Írjon nekünk, és egy munkatársunk válaszol. | |
+| Leave your details | Adja meg az elérhetőségét | |
+| What would you like to know? | Mit szeretne tudni? | |
+| I agree that Zen Automation saves these details and this chat to answer me. | Hozzájárulok, hogy a Zen Automation a válaszadáshoz elmentse ezeket az adatokat és ezt a csevegést. | |
+| Send to a person | Küldés munkatársunknak | |
+| Back to the chat | Vissza a csevegéshez | |
+| Start a new chat | Új csevegés | |
+| This chat can’t go on. Please start a new one. | Ez a csevegés nem folytatható. Kérjük, kezdjen újat. | |
+| This chat has reached its limit of 20 questions. A person can help you from here. | Ez a csevegés elérte a 20 kérdéses határt. Innen egy munkatársunk segít tovább. | |
+| You have reached today’s limit of questions. A person can help you from here. | Elérte a mai kérdések számát. Innen egy munkatársunk segít tovább. | |
+| The AI is busy. Please try again in a minute. | Az AI most túlterhelt. Kérjük, próbálja újra egy perc múlva. | |
+| The AI is not available right now. A person can help you. | Az AI most nem érhető el. Egy munkatársunk tud segíteni. | |
+| The AI could not answer. Please try again, or ask a person. | Az AI nem tudott válaszolni. Kérjük, próbálja újra, vagy kérdezze munkatársunkat. | |
+
 ## Privacy page (also needs legal review)
 
 Where it is: content/privacy.ts
@@ -379,13 +414,18 @@ Where it is: content/privacy.ts
 | the language of the page and the time you sent it. | az oldal nyelvét és a küldés időpontját. | |
 | We may add our own notes, such as what we agreed with you. If you write by email or WhatsApp instead, we receive your address or phone number and your message. | Saját jegyzeteket is hozzáfűzhetünk, például arról, miben állapodtunk meg. Ha inkább e-mailben vagy WhatsAppon ír, az e-mail-címét vagy telefonszámát és az üzenetét kapjuk meg. | |
 | We use this only to answer you, to understand whether our services fit and to prepare a possible quote. You will get one automatic email that confirms your message arrived. We do not add you to a newsletter and we do not sell your details. | Ezeket csak arra használjuk, hogy válaszoljunk, megértsük, illenek-e Önhöz a szolgáltatásaink, és szükség esetén ajánlatot készítsünk. Egy automatikus e-mailt kap arról, hogy az üzenete megérkezett. Nem tesszük fel hírlevélre, és nem adjuk el az adatait. | |
-| To stop spam, we count how often the form is used. For this we turn your IP address and email address into a code that we cannot read back. A code counts for one hour and is deleted the next time someone uses the form after that. | A spam ellen számoljuk, milyen gyakran használják az űrlapot. Ehhez az IP-címét és az e-mail-címét olyan kóddá alakítjuk, amelyet nem tudunk visszafejteni. A kód egy óráig érvényes, és az ezt követő első űrlaphasználatkor törlődik. | |
+| To stop spam, we count how often the form is used. For this we turn your IP address and email address into a code that we cannot read back. A code counts for one hour and is deleted the next time someone uses the form or the chat after that. | A spam ellen számoljuk, milyen gyakran használják az űrlapot. Ehhez az IP-címét és az e-mail-címét olyan kóddá alakítjuk, amelyet nem tudunk visszafejteni. A kód egy óráig érvényes, és az űrlap vagy a csevegés ezt követő első használatakor törlődik. | |
+| When you chat with our AI | Amikor az AI-asszisztensünkkel cseveg | |
+| The chat is answered by an AI, not by a person. Your questions and the earlier messages of the same chat are sent to the company that runs the AI model, listed below, only to write the answer. Please do not write private details in the chat. | A csevegésben AI válaszol, nem ember. A kérdéseit és ugyanannak a csevegésnek a korábbi üzeneteit elküldjük az AI-modellt működtető, lent felsorolt cégnek, kizárólag azért, hogy elkészüljön a válasz. Kérjük, ne írjon személyes adatokat a csevegésbe. | |
+| We do not store the chat. It stays in your browser tab until you close the tab. We save it only if you ask for a person, fill in your name and email address and tick the box that you agree. You can take that consent back at any time by writing to us, and we will delete the chat and your details. | A csevegést nem tároljuk. A böngészőlapján marad, amíg be nem zárja a lapot. Csak akkor mentjük el, ha munkatársunkkal szeretne beszélni, megadja a nevét és az e-mail-címét, és bejelöli, hogy hozzájárul. A hozzájárulását bármikor visszavonhatja, ha ír nekünk, és akkor töröljük a csevegést és az adatait. | |
+| To limit the number of questions, we count them with the same kind of code as for the form. This code counts for one day. | A kérdések számát ugyanolyan kóddal korlátozzuk, mint az űrlapnál. Ez a kód egy napig érvényes. | |
 | Why we are allowed to | Milyen alapon tesszük | |
-| Under the GDPR, our legal basis is taking steps at your request before a contract (Article 6(1)(b)), and our legitimate interest in answering business enquiries and keeping the website safe (Article 6(1)(f)). If we ever need your consent for something, we will ask for it separately and clearly. | A GDPR szerint jogalapunk a szerződéskötést megelőző, az Ön kérésére tett lépések megtétele (6. cikk (1) bekezdés b) pont), valamint az üzleti megkeresések megválaszolásához és a weboldal biztonságához fűződő jogos érdekünk (6. cikk (1) bekezdés f) pont). Ha valamihez a hozzájárulására lenne szükség, azt külön és egyértelműen kérjük. | |
+| Under the GDPR, our legal basis is taking steps at your request before a contract (Article 6(1)(b)), and our legitimate interest in answering business enquiries and keeping the website safe (Article 6(1)(f)). We answer your chat questions on the same basis. When you send us a chat with your details, we rely on your consent (Article 6(1)(a)). | A GDPR szerint jogalapunk a szerződéskötést megelőző, az Ön kérésére tett lépések megtétele (6. cikk (1) bekezdés b) pont), valamint az üzleti megkeresések megválaszolásához és a weboldal biztonságához fűződő jogos érdekünk (6. cikk (1) bekezdés f) pont). A csevegésben feltett kérdéseire ugyanezen az alapon válaszolunk. Amikor a csevegést az adataival együtt elküldi nekünk, az Ön hozzájárulása a jogalap (6. cikk (1) bekezdés a) pont). | |
 | Who else handles your data | Ki kezeli még az adatait | |
 | These companies work for us and process your data on our behalf: | Ezek a cégek nekünk dolgoznak, és a megbízásunkból kezelik az adatait: | |
 | Supabase stores the messages in a database in Ireland, in the European Union. | A Supabase egy írországi, vagyis európai uniós adatbázisban tárolja az üzeneteket. | |
 | Resend sends the emails: your message to us and the confirmation to you. | A Resend küldi az e-maileket: az Ön üzenetét nekünk és a visszaigazolást Önnek. | |
+| Groq runs the AI model that answers the chat, in the United States. It may keep chat messages for up to 30 days to fix faults or investigate misuse. | A csevegésben válaszoló AI-modellt a Groq működteti az Egyesült Államokban. Hibaelhárításhoz vagy visszaélés kivizsgálásához legfeljebb 30 napig megőrizheti az üzeneteket. | |
 | Vercel hosts the website. | A weboldalt a Vercel üzemelteti. | |
 | Google runs the Gmail inbox where we read your message. | A Google működteti azt a Gmail-postafiókot, ahol az üzenetét olvassuk. | |
 | If you contact us on WhatsApp, Meta handles your message under its own privacy rules. | Ha WhatsAppon keres minket, az üzenetét a Meta a saját adatvédelmi szabályai szerint kezeli. | |

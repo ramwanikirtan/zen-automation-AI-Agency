@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ChatButton } from "@/components/chat/ChatButton";
 import "@/styles/site.css";
 import "@/styles/pages.css";
 
@@ -13,7 +14,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 export default function EnglishLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>{children}<ChatButton language="en" /></body>
     </html>
   );
 }

@@ -1,6 +1,7 @@
 // Writes HUNGARIAN-REVIEW.md, the list for the native speaker: npm run hungarian
 import { writeFileSync } from "node:fs";
 import * as about from "../content/about.ts";
+import * as chat from "../content/chat.ts";
 import * as contact from "../content/contact.ts";
 import { homeEn } from "../content/home.ts";
 import { homeHu } from "../content/home.hu.ts";
@@ -42,6 +43,7 @@ const parts: [title: string, file: string, texts: Pair[]][] = [
   ["Services page", "content/services.ts", list(services)],
   ["About page", "content/about.ts", list(about)],
   ["Contact and 404 pages", "content/contact.ts", list(contact)],
+  ["AI chat", "content/chat.ts", list(chat)],
   ["Privacy page (also needs legal review)", "content/privacy.ts", list(privacy)],
   ["Confirmation email", "lib/email/messages.ts", mail[0].map((en, i): Pair => [en, mail[1][i]])],
 ];

@@ -1,3 +1,5 @@
+import type { ChatMessage } from "@/lib/chat/schema";
+
 export const STATUSES = ["new", "contacted", "quoted", "won", "lost"] as const;
 export type LeadStatus = (typeof STATUSES)[number];
 export const isStatus = (value: unknown): value is LeadStatus => STATUSES.includes(value as LeadStatus);
@@ -23,6 +25,8 @@ export interface Lead {
   notification_email: "pending" | "sent" | "failed";
   confirmation_email: "pending" | "sent" | "failed";
   created_at: string;
+  /** The chat with the AI. Not part of LEAD_COLUMNS, because the list does not need it. */
+  chat?: ChatMessage[] | null;
 }
 export const LEAD_COLUMNS =
   "id, type, name, email, company, message, status, language, notification_email, confirmation_email, created_at";

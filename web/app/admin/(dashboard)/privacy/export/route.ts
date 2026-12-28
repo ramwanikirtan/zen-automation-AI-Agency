@@ -7,7 +7,7 @@ export async function POST(request: Request) {
   const email = String((await request.formData()).get("email") ?? "").trim().toLowerCase();
   const { data, error } = await db
     .from("leads")
-    .select(`${LEAD_COLUMNS}, lead_notes(body, created_at)`)
+    .select(`${LEAD_COLUMNS}, chat, lead_notes(body, created_at)`)
     .eq("email_key", email)
     .order("created_at");
   if (error) return new Response("The data could not be read. Please try again.", { status: 502 });

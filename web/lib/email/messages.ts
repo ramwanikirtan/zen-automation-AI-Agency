@@ -20,6 +20,7 @@ const page = (language: string, body: string) => `<!DOCTYPE html>
 /** Tells the team about a new lead. */
 export function notificationMessage(lead: NewLead): Message {
   const kind = lead.type === "project" ? "New project enquiry" : "New question";
+  const note = lead.chat ? "They used the chat first. You can read it with the lead in the dashboard.\n\n" : "";
   const rows: [string, string][] = [
     ["Name", lead.name],
     ["Email", lead.email],
@@ -28,7 +29,7 @@ export function notificationMessage(lead: NewLead): Message {
   ];
   return {
     subject: `${kind} from ${lead.name}`,
-    text: `${kind}\n\n${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${lead.message}\n\nReply to this email to answer ${lead.name}.`,
+    text: `${kind}\n\n${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${lead.message}\n\n${note}Reply to this email to answer ${lead.name}.`,
     html: page(
       "en",
       `<h1 style="margin:0 0 18px;font-size:24px;line-height:1.2">${kind}</h1>
@@ -36,7 +37,7 @@ export function notificationMessage(lead: NewLead): Message {
         .map(([k, v]) => `<tr><td style="padding:4px 20px 4px 0;color:#565a70">${k}</td><td style="padding:4px 0">${escape(v)}</td></tr>`)
         .join("")}</table>
 <p style="margin:20px 0;padding:18px 20px;background:#f2eff3;border-radius:12px;white-space:pre-wrap">${escape(lead.message)}</p>
-<p style="margin:0;color:#565a70">Reply to this email to answer ${escape(lead.name)}.</p>`,
+<p style="margin:0;color:#565a70">${note.trim()} Reply to this email to answer ${escape(lead.name)}.</p>`,
     ),
   };
 }

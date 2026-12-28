@@ -17,7 +17,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   if (!z.uuid().safeParse(id).success) notFound();
   const [{ data }, { data: notes }] = await Promise.all([
-    db.from("leads").select(LEAD_COLUMNS).eq("id", id).maybeSingle(),
+    db.from("leads").select(`${LEAD_COLUMNS}, chat`).eq("id", id).maybeSingle(),
     db.from("lead_notes").select("id, body, created_at").eq("lead_id", id).order("created_at", { ascending: false }),
   ]);
   if (!data) notFound();
@@ -39,6 +39,16 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
         <section>
           <h2>Message</h2>
           <p className="message">{lead.message}</p>
+          {lead.chat && (
+            <>
+              <h2>Chat with the AI</h2>
+              <dl className="chat">
+                {lead.chat.map(({ role, content }, i) => (
+                  <div key={i}><dt>{role === "user" ? "Visitor" : "AI"}</dt><dd>{content}</dd></div>
+                ))}
+              </dl>
+            </>
+          )}
           <h2>Notes</h2>
           <AdminForm action={addNote.bind(null, lead.id)} submit="Add note">
             <label>New note<textarea name="body" maxLength={5000} required /></label>

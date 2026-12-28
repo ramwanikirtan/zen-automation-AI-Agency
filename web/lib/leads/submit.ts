@@ -1,3 +1,4 @@
+import type { ChatMessage } from "@/lib/chat/schema";
 import { leadSchema, TRAP_FIELD, type NewLead } from "./schema";
 
 export type SubmitResult = "sent" | "invalid" | "tooMany" | "error";
@@ -13,13 +14,13 @@ export interface SubmitTools {
   report(problem: string, error: unknown): void;
 }
 
-export async function submitLead(fields: Record<string, unknown>, visitor: string, tools: SubmitTools): Promise<SubmitResult> {
+export async function submitLead(fields: Record<string, unknown>, visitor: string, tools: SubmitTools, chat: ChatMessage[] = []): Promise<SubmitResult> {
   // A filled trap looks like success, so the spam program learns nothing.
   if (fields[TRAP_FIELD]) return "sent";
 
   const parsed = leadSchema.safeParse(fields);
   if (!parsed.success) return "invalid";
-  const lead = parsed.data;
+  const lead: NewLead = chat.length ? { ...parsed.data, chat } : parsed.data;
 
   let id: string;
   try {

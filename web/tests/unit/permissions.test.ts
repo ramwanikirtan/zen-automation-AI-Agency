@@ -57,7 +57,7 @@ const LEAD = `insert into public.leads (type, name, email, message) values ('pro
 
 test("every table has Row Level Security", async () => {
   const { rows } = await db.query("select relname, relrowsecurity from pg_class where relnamespace = 'public'::regnamespace and relkind = 'r'");
-  expect(rows).toHaveLength(6);
+  expect(rows).toHaveLength(7);
   expect(rows.filter((r) => !(r as { relrowsecurity: boolean }).relrowsecurity)).toEqual([]);
 });
 
@@ -72,6 +72,10 @@ test.each([
   "select * from public.rate_limits",
   "select public.allow_attempt('x', 1, 60)",
   "select private.is_admin()",
+  "select chat from public.leads",
+  "select * from public.ai_spending",
+  "select public.reserve_ai_spending(1, 100)",
+  "select public.return_ai_spending(current_date, 1)",
   "insert into public.faqs (question_en, answer_en) values ('x', 'x')",
   "update public.team_members set name = 'x'",
   "delete from public.projects",
@@ -89,6 +93,8 @@ test("a signed-in person without the admin role sees and changes nothing", async
   await expect(nonAdmin(LEAD)).rejects.toThrow(/permission denied/);
   await expect(nonAdmin(`insert into public.lead_notes (lead_id, body) values ('${ADMIN}', 'x')`)).rejects.toThrow(/row-level security/);
   await expect(nonAdmin("select public.allow_attempt('x', 1, 60)")).rejects.toThrow(/permission denied/);
+  await expect(nonAdmin("select * from public.ai_spending")).rejects.toThrow(/permission denied/);
+  await expect(nonAdmin("select public.return_ai_spending(current_date, 1)")).rejects.toThrow(/permission denied/);
   await expect(nonAdmin("select * from auth.users")).rejects.toThrow(/permission denied/);
 });
 
@@ -130,6 +136,21 @@ test("the attempt counter allows the limit, then refuses, then starts again", as
   expect(tries).toEqual([true, true, true, false]);
   await db.exec("update public.rate_limits set resets_at = now() - interval '1 second'");
   expect((await db.query("select public.allow_attempt('k', 3, 60) as ok")).rows).toEqual([{ ok: true }]);
+});
+
+test("the AI cap is never passed, and unused money comes back", async () => {
+  const run = async (sql: string) => (await as("service_role", "", sql)) as { month: Date | null }[];
+  expect((await run("select public.reserve_ai_spending(101, 100) as month"))[0].month).toBeNull();
+  expect((await run("select public.reserve_ai_spending(1, 0) as month"))[0].month).toBeNull();
+  await expect(run("select public.reserve_ai_spending(-5, 100)")).rejects.toThrow(/negative/);
+  const reserve = async (amount: number) => (await db.query<{ month: string | null }>(`select public.reserve_ai_spending(${amount}, 100)::text as month`)).rows[0].month;
+  const month = await reserve(60);
+  expect(month).toMatch(/^\d{4}-\d\d-01$/);
+  expect(await reserve(60)).toBeNull();
+  await db.exec(`select public.return_ai_spending('${month}', 40)`);
+  expect(await reserve(60)).toBe(month);
+  expect(await reserve(21)).toBeNull();
+  expect((await db.query("select spent::int as spent from public.ai_spending")).rows).toEqual([{ spent: 80 }]);
 });
 
 test("deleting a lead deletes its notes", async () => {

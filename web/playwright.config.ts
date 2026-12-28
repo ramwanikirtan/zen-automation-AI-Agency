@@ -17,6 +17,6 @@ export default defineConfig({
     timeout: 120_000,
     url: "http://localhost:3200",
     reuseExistingServer: false,
-    env: { NEXT_DIST_DIR: ".next-test", NEXT_PUBLIC_SUPABASE_URL: "", NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "", SUPABASE_SECRET_KEY: "", RESEND_API_KEY: "" },
+    env: { NEXT_DIST_DIR: ".next-test", NEXT_PUBLIC_SUPABASE_URL: "", NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "", SUPABASE_SECRET_KEY: "", RESEND_API_KEY: "", CHAT_MODEL: "groq", GROQ_API_KEY: "", ANTHROPIC_API_KEY: "" },
   },
 });
