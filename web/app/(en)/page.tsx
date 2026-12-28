@@ -1,8 +1,9 @@
 import { HomePage } from "@/components/home/HomePage";
-import { homeEn } from "@/content/home";
-import { getHomeContent } from "@/lib/content";
+import { getHome } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata("en", "home");
 
 export default async function Page() {
-  const { members, items } = await getHomeContent();
-  return <HomePage content={{ ...homeEn, team: { ...homeEn.team, members }, faq: { ...homeEn.faq, items } }} />;
+  return <HomePage content={await getHome("en")} />;
 }

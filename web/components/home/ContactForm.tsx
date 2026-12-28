@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { sendContactForm, type ContactState } from "@/app/actions/contact";
 import type { HomeContent } from "@/content/home";
+import { path, site } from "@/content/site";
 import { TRAP_FIELD } from "@/lib/leads/schema";
 import { Icon } from "./Icon";
 
@@ -22,7 +23,7 @@ export function ContactForm({ content, language }: { content: HomeContent["conta
       <label className="full">{content.company}<input id="fco" name="company" autoComplete="organization" maxLength={160} defaultValue={values.company} /></label>
       <label className="full">{content.message}<textarea id="fmsg" name="message" required maxLength={5000} defaultValue={values.message} /></label>
       <button className="btn full" type="submit" disabled={pending}>{pending ? content.sending : content.submit} <Icon name="arrow" /></button>
-      <p className="note full">{content.note}</p>
+      <p className="note full">{content.note} <a data-added="" href={path(language, "privacy")}>{site.yourDetails[language]}</a></p>
       <p id="sent" role="status">{!pending && result ? content.results[result] : ""}</p>
       <input type="hidden" name="language" value={language} />
       <div data-trap="" aria-hidden="true" style={{ position: "absolute", left: -9999, width: 1, height: 1, overflow: "hidden" }}>

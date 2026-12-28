@@ -35,7 +35,7 @@ export default async function EditPage({ params }: { params: Promise<{ section: 
       <AdminForm action={saveContent.bind(null, key, id)} submit="Save">
         {fields.map((field) => <FieldInput field={field} value={row[field.name] as string | null} key={field.name} />)}
         <label>Order<input name="position" type="number" min={0} max={9999} defaultValue={String(row.position)} /></label>
-        <label className="check"><input name="published" type="checkbox" defaultChecked={Boolean(row.published)} />{key === "projects" ? "Ready for the website" : "Show on the website"}</label>
+        <label className="check"><input name="published" type="checkbox" defaultChecked={Boolean(row.published)} />Show on the website</label>
       </AdminForm>
       {id !== "new" && <Delete action={deleteContent.bind(null, key, id)} what={`this ${one}`} />}
     </div>

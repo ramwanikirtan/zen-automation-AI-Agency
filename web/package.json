@@ -12,7 +12,8 @@
     "test:design": "playwright test",
     "test:live": "vitest run tests/live",
     "invite": "node scripts/invite-admin.ts",
-    "test:dashboard": "playwright test -c playwright.live.config.ts"
+    "test:dashboard": "playwright test -c playwright.live.config.ts",
+    "hungarian": "node scripts/hungarian-review.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

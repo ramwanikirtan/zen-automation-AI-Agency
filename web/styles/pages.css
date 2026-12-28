@@ -1,0 +1,80 @@
+/* Everything the approved design does not have: the other pages and the few added links.
+   Colours, type and spacing come from site.css. */
+
+/* Added links */
+.head [data-added],.note [data-added]{color:var(--ink);font-weight:600;text-underline-offset:4px}
+nav a[aria-current=page]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+/* The row has no room for the language here. It stays in the footer. */
+@media(min-width:941px) and (max-width:1120px){nav [data-added]{display:none}}
+/* Hungarian words are longer */
+@media(min-width:941px) and (max-width:1240px){html[lang=hu] nav .wrap{gap:20px}html[lang=hu] nav ul{gap:18px}}
+
+html[lang=hu] .v1 dt{flex:none}
+
+/* Page title in front of the garden */
+.phead{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#12183a,#2a2f5c 60%,#5a3350);color:#fff;padding-block:clamp(132px,14vw,208px) clamp(72px,9vw,136px)}
+.phead canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.phead::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(13,16,38,.66),rgba(13,16,38,.3) 50%,transparent 72%)}
+.phead h1{font-size:clamp(40px,6vw,88px);line-height:1;max-width:10.5em;text-wrap:balance}
+.phead p{font-size:clamp(17px,1.4vw,20px);line-height:1.5;max-width:31em;margin-top:24px}
+.phead .btn{margin-top:28px}
+.phead.tall{min-height:min(100svh,900px);display:grid;align-items:center}
+@media(max-width:600px){.phead::before{background:rgba(13,16,38,.5)}}
+
+/* Services */
+.index{padding-block:clamp(52px,6vw,88px)}
+.index .wrap{display:grid;grid-template-columns:4fr 8fr;gap:28px 8%}
+.index h2,.story h2,.next h2,.prose h2{font-size:clamp(28px,2.8vw,40px);line-height:1.1}
+.index p{margin-top:12px;color:var(--soft)}
+.index ul{columns:2;column-gap:36px}
+.index li{break-inside:avoid;border-top:1px solid var(--line)}
+.index a{display:block;padding:12px 0;font-weight:550;line-height:1.35;text-decoration:none}.index a:hover{text-decoration:underline;text-underline-offset:4px}
+.svcs{display:grid;gap:clamp(48px,6vw,88px);padding-bottom:clamp(76px,10vw,152px)}
+.svc{display:grid;grid-template-columns:7fr 5fr;gap:24px clamp(28px,5vw,72px);align-items:center;scroll-margin-top:100px}
+.svc .t{grid-column:auto}
+.svc>dl{display:grid}
+.svc>dl>div{border-top:1px solid var(--line);padding:16px 0}
+.svc>dl dt{color:var(--soft);font-size:16px}
+.svc>dl dd{margin-top:2px;font-size:19px;line-height:1.4;font-weight:550}
+.svc .yours{border-top:3px solid var(--sun)}
+.svc.whole{grid-template-columns:1fr}
+.svc.whole>dl{grid-template-columns:repeat(4,1fr);gap:0 24px}
+@media(max-width:940px){.svc,.index .wrap{grid-template-columns:1fr}.svc.whole>dl{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.index ul{columns:1}.svc.whole>dl{grid-template-columns:1fr}}
+
+/* About */
+.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px 8%}
+.story p{margin-top:18px;font-size:19px;color:var(--soft);max-width:34em}
+.rules{background:var(--mist)}
+.rules dl{display:grid;grid-template-columns:1fr 1fr;gap:0 8%;margin-top:clamp(32px,4vw,56px)}
+.rules dl div{border-top:1.5px solid var(--ink);padding:20px 0 36px}
+.rules dt{font-size:24px;line-height:1.2;letter-spacing:-.02em;font-weight:620}
+.rules dd{margin-top:8px;font-size:18px;color:var(--soft);max-width:32em}
+.projects{padding-top:0}
+.projects .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:40px 18px;margin-top:clamp(36px,5vw,64px)}
+.projects article{max-width:760px}
+.projects .pic{position:relative;aspect-ratio:1.5;border-radius:20px;overflow:hidden;background:var(--mist);margin-bottom:18px}
+.projects h3{font-size:27px;letter-spacing:-.025em;font-weight:620;line-height:1.2}
+.projects p{margin-top:8px;font-size:18px;color:var(--soft);max-width:34em;white-space:pre-line}
+.projects .client{font-size:16px;color:var(--ink);font-weight:600}
+.projects a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;font-weight:600;text-underline-offset:5px}.projects a svg{width:18px}
+@media(max-width:760px){.story .wrap,.rules dl{grid-template-columns:1fr}}
+
+/* Contact */
+.contact.first{padding-top:clamp(124px,13vw,190px)}
+.contact.first h1{font-size:clamp(40px,5.4vw,80px);line-height:1.03;letter-spacing:-.034em;font-weight:600;font-stretch:108%;max-width:none;text-wrap:balance}
+.next .wrap{display:grid;grid-template-columns:5fr 7fr;gap:28px 8%}
+.next ol{counter-reset:step;display:grid;gap:22px}
+.next li{counter-increment:step;display:grid;grid-template-columns:40px 1fr;gap:18px;font-size:20px;line-height:1.45}
+.next li::before{content:counter(step);width:40px;height:40px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:17px;font-weight:650}
+@media(max-width:860px){.next .wrap{grid-template-columns:1fr}}
+
+/* Privacy */
+.prose{display:grid;gap:clamp(36px,4vw,56px)}
+.prose section{display:grid;grid-template-columns:4fr 8fr;gap:16px 8%;border-top:1px solid var(--line);padding-top:clamp(28px,3vw,40px)}
+.prose section div{display:grid;gap:16px;max-width:42em;font-size:18px;overflow-wrap:break-word}
+.prose ul{display:grid;gap:8px;list-style:disc;padding-left:22px}
+.prose .draft{background:var(--sand);border-radius:14px;padding:18px 22px;max-width:56em}
+.prose .draft strong{display:block}
+.prose .updated{color:var(--soft)}
+@media(max-width:860px){.prose section{grid-template-columns:1fr}}

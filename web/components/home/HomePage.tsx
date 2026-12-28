@@ -1,4 +1,5 @@
 import type { HomeContent } from "@/content/home";
+import { path } from "@/content/site";
 import { Contact } from "./Contact";
 import { Crew } from "./Crew";
 import { Faq } from "./Faq";
@@ -16,21 +17,25 @@ export function HomePage({ content }: { content: HomeContent }) {
   const shown = <T extends { href: string }>(links: T[]) =>
     links.filter(({ href }) => (href !== "#people" || team) && (href !== "#questions" || faq));
 
+  const { language } = content;
+  const footerLinks = shown(content.footer.links).map((link) =>
+    link.href === "#services" ? { ...link, href: path(language, "services") } : link);
+
   return (
     <>
       <a href="#main" className="skip">{content.skip}</a>
-      <Nav brand={content.brand} content={{ ...content.nav, links: shown(content.nav.links) }} />
+      <Nav brand={content.brand} content={{ ...content.nav, links: shown(content.nav.links) }} language={language} page="home" />
       <Hero content={content.hero} />
       <main id="main">
         <Tools content={content.tools} />
         <Morning content={content.morning} />
-        <Services content={content.services} />
+        <Services content={content.services} language={language} />
         <Process content={content.process} />
         {team && <Crew content={content.team} />}
         {faq && <Faq content={content.faq} />}
       </main>
-      <Contact content={content.contact} language={content.language} />
-      <Footer brand={content.brand} content={{ ...content.footer, links: shown(content.footer.links) }} />
+      <Contact content={content.contact} language={language} />
+      <Footer brand={content.brand} legal={content.footer.legal} links={footerLinks} language={language} page="home" />
     </>
   );
 }

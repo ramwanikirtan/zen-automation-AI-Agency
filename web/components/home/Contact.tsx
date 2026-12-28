@@ -3,13 +3,21 @@ import { ContactForm } from "./ContactForm";
 import { ContactGarden } from "./ContactGarden";
 import { Icon } from "./Icon";
 
-export function Contact({ content, language }: { content: HomeContent["contact"]; language: HomeContent["language"] }) {
+interface ContactProps {
+  content: HomeContent["contact"];
+  language: HomeContent["language"];
+  first?: boolean;
+}
+
+export function Contact({ content, language, first }: ContactProps) {
+  // On the Contact page this section comes first, so its title is the title of the page.
+  const Title = first ? "h1" : "h2";
   return (
-    <section className="contact" id="contact">
+    <section className={first ? "contact first" : "contact"} id="contact">
       <ContactGarden />
       <div className="wrap">
         <div>
-          <h2>{content.title}</h2>
+          <Title>{content.title}</Title>
           <p className="say">{content.text}</p>
           <div className="reach">
             <a href={`mailto:${content.email}`}><Icon name="mail" />{content.email}</a>

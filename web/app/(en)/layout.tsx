@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import "@/styles/site.css";
+import "@/styles/pages.css";
 
 export const metadata: Metadata = {
-  title: "Zen Automation home",
-  description:
-    "Zen Automation builds AI agents that answer customers, file invoices, fill your calendar and chase quotes.",
+  metadataBase: new URL(process.env.SITE_URL || "http://localhost:3000"),
   // Keeps search engines away until launch is approved.
   robots: { index: false, follow: false },
 };

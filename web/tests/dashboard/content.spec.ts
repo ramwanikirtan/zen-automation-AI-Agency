@@ -80,7 +80,7 @@ test("a team member with a photo appears on the website", async ({ page, browser
   }
 });
 
-test("a project keeps its details and refuses a bad link", async ({ page, account, tag }) => {
+test("a project keeps its details, refuses a bad link and appears on the About page", async ({ page, account, tag }) => {
   const title = `Test project ${tag}`;
   try {
     await signIn(page, await account("admin"));
@@ -94,6 +94,18 @@ test("a project keeps its details and refuses a bad link", async ({ page, accoun
     await page.getByRole("button", { name: "Save" }).click();
     await page.getByRole("link", { name: title }).click();
     await expect(page.getByLabel("Link")).toHaveValue("https://example.com/work");
+    const about = async (path: string) => (await page.request.get(path)).text();
+    expect(await about("/about"), "still a draft").not.toContain(title);
+    await page.getByLabel("Show on the website").check();
+    await page.getByRole("button", { name: "Save" }).click();
+    await expect(page.getByText("Saved.")).toBeVisible();
+    expect(await about("/about")).toContain(title);
+    expect(await about("/hu/about"), "has no Hungarian title").not.toContain(title);
+    await page.getByRole("link", { name: title }).click();
+    await page.locator(".delete summary").click();
+    await page.getByRole("button", { name: "Yes, delete this project" }).click();
+    await expect(page.getByText("Deleted.")).toBeVisible();
+    expect(await about("/about")).not.toContain(title);
   } finally {
     await server.from("projects").delete().eq("title_en", title);
   }

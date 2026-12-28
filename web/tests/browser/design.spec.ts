@@ -5,7 +5,8 @@ import { expect, test, type Browser, type Page } from "@playwright/test";
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
 
-// Opens the approved design and the website side by side and compares them.
+// Opens the approved design and the website side by side and compares them. The links added
+// in Phase 4 carry data-added. They are hidden here, so everything else is still compared exactly.
 
 const DESIGN = pathToFileURL(resolve(__dirname, "../../../design/zen-home.html")).href;
 const OUT = resolve(__dirname, "../../test-results/compare");
@@ -23,11 +24,13 @@ async function open(browser: Browser, url: string, options: { frozen?: boolean; 
   const page = await context.newPage();
   if (options.frozen) await page.addInitScript(() => { window.KEEP = true; });
   await page.goto(url);
+  if (url !== DESIGN) await page.addStyleTag({ content: "[data-added]{display:none!important}" });
   if (url === DESIGN) {
     // Approved for Phase 2: the form really sends, so these two texts changed.
     await page.evaluate(() => {
       document.querySelector("#form button")!.firstChild!.textContent = "Send my message ";
       document.querySelector("#form .note")!.textContent = "We use your details only to answer you.";
+      document.querySelector("footer li a")!.setAttribute("href", "/services"); // Now has its own page.
       dispatchEvent(new Event("resize")); // The new note can be shorter, so the garden behind it is drawn again.
     });
   }
@@ -76,7 +79,7 @@ async function snapshot(page: Page) {
       return all;
     };
     return JSON.stringify([...document.body.querySelectorAll("*")]
-      .filter((el) => !el.matches("script,style,link,template,next-route-announcer,[hidden],input[type=hidden],[data-trap],[data-trap] *"))
+      .filter((el) => !el.matches("script,style,link,template,next-route-announcer,[hidden],input[type=hidden],[data-trap],[data-trap] *,[data-added],[data-added] *"))
       .map((el) => {
         const r = el.getBoundingClientRect();
         const attributes = Object.fromEntries(
