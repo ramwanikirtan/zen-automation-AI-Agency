@@ -1,34 +1,23 @@
 import "server-only";
-import { createHmac } from "node:crypto";
-import { createClient } from "@supabase/supabase-js";
 import { sendConfirmation, sendNotification } from "@/lib/email/send";
-import { env } from "@/lib/env";
+import { allowAttempt } from "@/lib/rate-limit";
+import { serviceClient } from "@/lib/supabase/service";
 import type { SubmitTools } from "./submit";
 
 /** Attempts allowed per hour. */
 const LIMITS = { visitor: 5, email: 3 };
 
-/** Real database and email. The secret key skips Row Level Security, so this stays on the server. */
+/** Real database and email. */
 export function liveTools(): SubmitTools {
-  const database = () =>
-    createClient(env("NEXT_PUBLIC_SUPABASE_URL"), env("SUPABASE_SECRET_KEY"), {
-      auth: { persistSession: false, autoRefreshToken: false },
-    });
-
   return {
-    async allowAttempt(kind, value) {
-      const key = createHmac("sha256", env("RATE_LIMIT_SALT")).update(`${kind}:${value}`).digest("hex");
-      const { data, error } = await database().rpc("allow_attempt", { p_key: key, p_limit: LIMITS[kind], p_seconds: 3600 });
-      if (error) throw error;
-      return data === true;
-    },
+    allowAttempt: (kind, value) => allowAttempt(kind, value, LIMITS[kind], 3600),
     async saveLead(lead) {
-      const { data, error } = await database().from("leads").insert(lead).select("id").single();
+      const { data, error } = await serviceClient().from("leads").insert(lead).select("id").single();
       if (error) throw error;
       return data.id as string;
     },
     async recordEmails(id, notification, confirmation) {
-      const { error } = await database()
+      const { error } = await serviceClient()
         .from("leads")
         .update({ notification_email: notification, confirmation_email: confirmation })
         .eq("id", id);

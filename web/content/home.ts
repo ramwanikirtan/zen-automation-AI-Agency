@@ -32,7 +32,13 @@ export interface TeamMember {
   name: string;
   role: string;
   quote?: string;
-  colours: { background: string; line: string; stone: string };
+  /** Full address of the photo. Without one, a drawn stone takes its place. */
+  photo?: string;
+}
+
+export interface Question {
+  question: string;
+  answer: string;
 }
 
 const contact = {
@@ -170,20 +176,11 @@ const team: TeamMember[] = [
     name: "Founder name",
     role: "Founder",
     quote: "“I started Zen because good teams lose their evenings to admin.”",
-    colours: { background: "#2a3466", line: "#4a5695", stone: "#ff8258" },
   },
-  { name: "CEO name", role: "CEO", colours: { background: "#f0d8c9", line: "#dcb9a4", stone: "#4a2a4e" } },
-  {
-    name: "Team member",
-    role: "Automation engineer",
-    colours: { background: "#c8d6f0", line: "#a3b7df", stone: "#141a36" },
-  },
-  {
-    name: "Team member",
-    role: "AI solutions designer",
-    colours: { background: "#ff8258", line: "#ffab8b", stone: "#141a36" },
-  },
-  { name: "Team member", role: "Client success", colours: { background: "#4a2a4e", line: "#6f4873", stone: "#f0d8c9" } },
+  { name: "CEO name", role: "CEO" },
+  { name: "Team member", role: "Automation engineer" },
+  { name: "Team member", role: "AI solutions designer" },
+  { name: "Team member", role: "Client success" },
 ];
 
 const tools: { name: string; icon?: IconName }[] = [
@@ -399,7 +396,7 @@ export const homeEn = {
         answer:
           "We list every service that would touch your data in the plan, so you can approve it before we build.",
       },
-    ],
+    ] as Question[],
   },
   contact: {
     ...contact,

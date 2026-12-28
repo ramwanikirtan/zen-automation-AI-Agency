@@ -1,8 +1,18 @@
-import type { HomeContent, TeamMember } from "@/content/home";
+import Image from "next/image";
+import type { HomeContent } from "@/content/home";
 import { vars } from "@/lib/css-vars";
 
+/** The design's colours, in order. They start again after the fifth person. */
+const COLOURS = [
+  { background: "#2a3466", line: "#4a5695", stone: "#ff8258" },
+  { background: "#f0d8c9", line: "#dcb9a4", stone: "#4a2a4e" },
+  { background: "#c8d6f0", line: "#a3b7df", stone: "#141a36" },
+  { background: "#ff8258", line: "#ffab8b", stone: "#141a36" },
+  { background: "#4a2a4e", line: "#6f4873", stone: "#f0d8c9" },
+];
+
 /** Stands in for a photo: a stone in raked sand. */
-function Portrait({ colours, bend }: { colours: TeamMember["colours"]; bend: number }) {
+function Portrait({ colours, bend }: { colours: (typeof COLOURS)[number]; bend: number }) {
   const { background, line, stone } = colours;
   return (
     <svg viewBox="0 0 400 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -30,17 +40,26 @@ export function Crew({ content }: { content: HomeContent["team"] }) {
       <div className="wrap">
         <h2>{content.title}</h2>
         <div className="crew" id="crew">
-          {content.members.map((person, i) => (
+          {content.members.map((person, i) => {
+            const colours = COLOURS[i % COLOURS.length];
+            return (
             <article className={i ? "" : "big"} key={i}>
-              <div className="pic" style={vars({ "--b": person.colours.background })}>
-                <Portrait colours={person.colours} bend={i - 2} />
-                <span>{content.photoToCome}</span>
+              <div className="pic" style={vars({ "--b": colours.background })}>
+                {person.photo ? (
+                  <Image src={person.photo} alt="" fill sizes="(max-width: 940px) 100vw, 640px" style={{ objectFit: "cover" }} />
+                ) : (
+                  <>
+                    <Portrait colours={colours} bend={(i % COLOURS.length) - 2} />
+                    <span>{content.photoToCome}</span>
+                  </>
+                )}
               </div>
               <h3>{person.name}</h3>
               <p>{person.role}</p>
               {person.quote && <blockquote>{person.quote}</blockquote>}
             </article>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

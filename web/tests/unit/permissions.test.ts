@@ -18,6 +18,12 @@ beforeAll(async () => {
     grant usage on schema auth, public to anon, authenticated, service_role;
     alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
     alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
+    create schema storage;
+    create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
+    create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text, name text);
+    alter table storage.objects enable row level security;
+    grant usage on schema storage to anon, authenticated, service_role;
+    grant all on storage.objects to anon, authenticated, service_role;
     insert into auth.users values ('${ADMIN}', '{"role":"admin"}'), ('${OTHER}', '{}');
   `);
   const folder = new URL("../../supabase/migrations/", import.meta.url);
@@ -25,6 +31,8 @@ beforeAll(async () => {
   await db.exec(`
     insert into public.leads (id, type, name, email, message) values ('${ADMIN}', 'project', 'Eva', 'eva@example.com', 'Hi');
     insert into public.lead_notes (lead_id, body) values ('${ADMIN}', 'Call back');
+    delete from public.faqs; delete from public.team_members;
+    insert into storage.objects (bucket_id, name) values ('media', 'a.jpg');
     insert into public.faqs (question_en, answer_en, published) values ('Shown', 'a', true), ('Draft', 'a', false);
     insert into public.team_members (name, role_en, published) values ('Shown', 'a', true), ('Draft', 'a', false);
     insert into public.projects (title_en, published) values ('Shown', true), ('Draft', false);
@@ -96,6 +104,18 @@ test("an admin reads, updates the status, writes notes and deletes", async () =>
   expect(await admin(`insert into public.lead_notes (lead_id, body) values ('${ADMIN}', 'x') returning author_id`)).toEqual([{ author_id: ADMIN }]);
   expect(await admin("delete from public.leads returning id")).toHaveLength(1);
   await expect(admin("update public.leads set message = 'changed'")).rejects.toThrow(/permission denied/);
+});
+
+test("only an admin touches stored pictures", async () => {
+  const add = "insert into storage.objects (bucket_id, name) values ('media', 'x.jpg')";
+  for (const person of [visitor, nonAdmin]) {
+    expect(await person("select * from storage.objects")).toEqual([]);
+    expect(await person("delete from storage.objects returning id")).toEqual([]);
+    await expect(person(add)).rejects.toThrow(/row-level security/);
+  }
+  await admin(add);
+  expect(await admin("delete from storage.objects returning id")).toHaveLength(1);
+  await expect(admin("insert into storage.objects (bucket_id, name) values ('other', 'x.jpg')")).rejects.toThrow(/row-level security/);
 });
 
 test("the server may save a lead", async () => {

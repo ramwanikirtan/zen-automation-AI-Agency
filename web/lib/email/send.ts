@@ -2,7 +2,7 @@ import "server-only";
 import { Resend } from "resend";
 import { env } from "@/lib/env";
 import type { NewLead } from "@/lib/leads/schema";
-import { confirmationMessage, notificationMessage, type Message } from "./messages";
+import { accountMessage, confirmationMessage, notificationMessage, type Message } from "./messages";
 
 async function send(to: string, replyTo: string, message: Message, idempotencyKey: string) {
   // Resend reports problems in the answer instead of throwing.
@@ -18,3 +18,6 @@ export const sendNotification = (id: string, lead: NewLead) =>
 
 export const sendConfirmation = (id: string, lead: NewLead) =>
   send(lead.email, env("LEAD_NOTIFY_EMAIL"), confirmationMessage(lead.language), `lead-confirmation/${id}`);
+
+export const sendRecovery = (to: string, link: string, key: string) =>
+  send(to, env("LEAD_NOTIFY_EMAIL"), accountMessage("recovery", link), `recovery/${key}`);

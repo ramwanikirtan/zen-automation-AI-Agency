@@ -80,3 +80,23 @@ export function confirmationMessage(language: NewLead["language"]): Message {
     ),
   };
 }
+
+/** Sends an admin to the page where they choose a password. */
+export function accountMessage(kind: "invite" | "recovery", link: string): Message {
+  const invite = kind === "invite";
+  const lines = [
+    invite ? "You have been invited to the Zen Automation dashboard." : "Someone asked for a new password for your Zen Automation dashboard login.",
+    "Use this link to choose a password. It works once and only for a short time.",
+  ];
+  const end = invite ? "If you did not expect this, ignore this email." : "If it was not you, ignore this email. Your password stays the same.";
+  return {
+    subject: invite ? "Your Zen Automation dashboard login" : "Choose a new dashboard password",
+    text: [...lines, link, end].join("\n\n"),
+    html: page(
+      "en",
+      lines.map((line) => `<p style="margin:0 0 16px">${line}</p>`).join("") +
+        `<p style="margin:0 0 20px"><a href="${escape(link)}" style="display:inline-block;background:#ff8258;color:#171a2b;font-weight:600;text-decoration:none;padding:14px 22px;border-radius:12px">Choose a password</a></p>` +
+        `<p style="margin:0;color:#565a70">${end}</p>`,
+    ),
+  };
+}

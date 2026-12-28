@@ -2,7 +2,9 @@ import "server-only";
 
 type ServerVariable =
   | "NEXT_PUBLIC_SUPABASE_URL"
+  | "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"
   | "SUPABASE_SECRET_KEY"
+  | "SITE_URL"
   | "RESEND_API_KEY"
   | "EMAIL_FROM"
   | "LEAD_NOTIFY_EMAIL"
