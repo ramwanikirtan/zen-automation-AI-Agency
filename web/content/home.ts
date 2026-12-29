@@ -173,14 +173,27 @@ const jobs: Job[] = [
 
 const team: TeamMember[] = [
   {
-    name: "Founder name",
-    role: "Founder",
-    quote: "“I started Zen because good teams lose their evenings to admin.”",
+    name: "Kirtan Ramwani",
+    role: "CEO & Founder · Computer Science Graduate · AI Automation Architect",
+    quote: "“We started Zen Automation because great teams shouldn’t lose their evenings to repetitive admin. As computer science graduates, we build reliable AI agents that quietly handle the busywork inside the tools you already use.”",
   },
-  { name: "CEO name", role: "CEO" },
-  { name: "Team member", role: "Automation engineer" },
-  { name: "Team member", role: "AI solutions designer" },
-  { name: "Team member", role: "Client success" },
+  {
+    name: "Umer Shehzad",
+    role: "Co-Founder · Computer Science Graduate · AI & Workflow Automation Specialist",
+    quote: "“Good automation feels calm—fast replies, clean integrations and clear human handoffs so nothing ever slips through the cracks.”",
+  },
+  {
+    name: "Workflow & API Engineering",
+    role: "Computer Science & Systems · CRM, Calendar, Invoicing & Webhook Integrations",
+  },
+  {
+    name: "Conversational AI & Voice",
+    role: "AI Solutions Design · Bilingual EN/HU Chatbots, Guardrails & Voice Agents",
+  },
+  {
+    name: "Client Onboarding & Care",
+    role: "Implementation & Support · Free Automation Checks, Testing & Ongoing Monitoring",
+  },
 ];
 
 const tools: { name: string; icon?: IconName }[] = [

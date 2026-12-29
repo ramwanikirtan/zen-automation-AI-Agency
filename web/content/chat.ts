@@ -11,13 +11,13 @@ export const UNSURE: Text = {
 };
 
 export const chat = {
-  open: { en: "Ask our AI", hu: "Kérdezze az AI-t" },
-  title: { en: "Zen AI assistant", hu: "Zen AI-asszisztens" },
-  notPerson: { en: "A computer, not a person", hu: "Számítógép, nem ember" },
+  open: { en: "Ask Zee", hu: "Kérdezze Zee-t" },
+  title: { en: "Zee — Zen AI assistant", hu: "Zee — Zen AI-asszisztens" },
+  notPerson: { en: "Zen Automation AI assistant", hu: "Zen Automation AI-asszisztens" },
   close: { en: "Close the chat", hu: "Csevegés bezárása" },
   hello: {
-    en: "Hello! I am an AI, not a person. I can answer questions about our services and how we work.",
-    hu: "Jó napot! AI vagyok, nem ember. A szolgáltatásainkról és a munkamódszerünkről tudok válaszolni.",
+    en: "Hello! I am Zee, Zen Automation’s AI assistant. I can answer questions about our services, team and how we work.",
+    hu: "Jó napot! Zee vagyok, a Zen Automation AI-asszisztense. A szolgáltatásainkról, a csapatunkról és a munkamódszerünkről tudok válaszolni.",
   },
   care: { en: "I can make mistakes. Please leave out private details.", hu: "Tévedhetek. Kérjük, ne írjon személyes adatokat." },
   privacy: { en: "Privacy", hu: "Adatvédelem" },

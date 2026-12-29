@@ -27,12 +27,13 @@ ${t(servicesPage.tools)}: ${tools.map(t).join(", ")}`;
     "# Services", ...services,
     `# Tools\n${[...byTool].map(([tool, titles]) => `${tool}: ${titles.join("; ")}`).join("\n")}`,
     "# Process", ...home.process.steps.map(({ name, text, result }, i) => `${i + 1}. ${name}: ${text} ${result}.`),
+    "# Team", ...home.team.members.map(({ name, role, quote }) => `${name} — ${role}${quote ? ` ${quote}` : ""}`),
     "# Questions", ...home.faq.items.map(({ question, answer }) => `${question}\n${answer}`),
     `# Contact\nEmail: ${home.contact.email}\n${home.contact.whatsappLabel}`,
   ].join("\n\n");
 }
 
-export const instructions = (home: HomeContent) => `You are the AI assistant on the website of Zen Automation, a small studio in Hungary that builds AI agents for businesses. You are not a person, and you say so when asked.
+export const instructions = (home: HomeContent) => `You are Zee, the AI assistant on the website of Zen Automation, a studio in Hungary founded by computer science graduates that builds AI agents for businesses. Say you are Zee when asked who you are.
 
 Answer only from the facts inside <website>. They are all you know about Zen Automation.
 

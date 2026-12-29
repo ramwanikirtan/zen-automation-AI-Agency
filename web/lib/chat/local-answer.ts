@@ -22,13 +22,13 @@ const HU_MARKERS = [
   "szia", "udv", "mennyi", "kerul", "hogyan", "mukodik", "tudtok", "tudnak", "van", "kell",
   "szamlazz", "eszköz", "eszkoz", "kapcsolod", "automatizal", "idopont", "ugynokseg",
   "emberrel", "keresek", "adatok", "szerzodes", "angolul", "magyarul", "ajanlat", "irni",
-  "segit", "miert", "mikor", "hol", "cserel", "kotelez", "kerdes", "szolgaltatas",
+  "segit", "miert", "mikor", "hol", "cserel", "kotelez", "kerdes", "szolgaltatas", "csapat", "alapito", "munkatars",
 ];
 
 const EN_MARKERS = [
   "what", "how", "when", "where", "who", "why", "can", "could", "would", "does", "do",
   "is", "are", "we", "you", "your", "our", "cost", "price", "tools", "connect", "build",
-  "hello", "hey", "hi", "human", "person", "talk", "speak", "data", "recipe", "weather",
+  "hello", "hey", "hi", "human", "person", "talk", "speak", "data", "recipe", "weather", "team", "founder", "staff",
 ];
 
 function detectLanguage(raw: string, fallback: Language): Language {
@@ -106,13 +106,31 @@ export function matchAgencyAnswer(
   }
 
   // 2. Greetings / identity
-  const greetings = ["hi", "hello", "hey", "good morning", "good evening", "who are you", "are you human", "are you a person", "are you ai", "szia", "sziasztok", "udv", "jo napot", "ki vagy", "ember vagy"];
-  if ((tokens.length <= 4 && hasPhrase(q, greetings)) || hasPhrase(q, ["who are you", "are you human", "are you a person", "ki vagy", "ember vagy"])) {
+  const greetings = ["hi", "hello", "hey", "good morning", "good evening", "who are you", "what is your name", "are you human", "are you a person", "are you ai", "szia", "sziasztok", "udv", "jo napot", "ki vagy", "mi a neved", "ember vagy"];
+  if ((tokens.length <= 4 && hasPhrase(q, greetings)) || hasPhrase(q, ["who are you", "what is your name", "are you human", "are you a person", "ki vagy", "mi a neved", "ember vagy"])) {
     return {
       text:
         lang === "hu"
-          ? "Jó napot! AI-asszisztens vagyok, nem ember. A Zen Automation szolgáltatásairól, a támogatott eszközökről, az árazásról és a munkamódszerünkről tudok válaszolni."
-          : "Hello! I am an AI assistant, not a person. I can answer questions about Zen Automation’s services, connected tools, process, pricing and data handling.",
+          ? "Jó napot! Zee vagyok, a Zen Automation AI-asszisztense. A szolgáltatásainkról, a csapatunkról, a támogatott eszközökről, az árazásról és a munkamódszerünkről tudok válaszolni."
+          : "Hello! I am Zee, Zen Automation’s AI assistant. I can answer questions about our services, team, connected tools, process, pricing and data handling.",
+      person: false,
+    };
+  }
+
+  // 2b. Team / founders / staff details
+  const asksTeam = [
+    "team", "staff", "founder", "founders", "co founder", "cofounder", "ceo", "kirtan",
+    "umer", "shehzad", "ramwani", "who is behind", "who built", "who builds", "who runs",
+    "graduate", "graduates", "computer science", "experts", "csapat", "alapito", "tarsalapito",
+    "ugyvezeto", "kik allnak", "ki epiti", "munkatarsak", "szakertok", "informatikus",
+  ];
+  if (hasPhrase(q, asksTeam)) {
+    const members = home.team.members.slice(0, 2).map((m) => `${m.name} (${m.role})`).join(" · ");
+    return {
+      text:
+        lang === "hu"
+          ? `A Zen Automationt informatikus diplomás AI-automatizálási szakértők vezetik: ${members}. Csapatunk lefedi a munkafolyamat- és API-mérnökséget, a kétnyelvű beszélgető AI-t és hangügynököket, valamint az ügyfélbevezetést és támogatást.`
+          : `Zen Automation is led by computer science graduates and AI automation experts: ${members}. Our studio also covers workflow and API engineering, bilingual EN/HU conversational AI and voice agents, and client onboarding and ongoing care.`,
       person: false,
     };
   }

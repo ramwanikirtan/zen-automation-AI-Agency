@@ -42,6 +42,25 @@ test("answers Hungarian questions politely as Ön", () => {
   expect(unsure.person).toBe(false);
 });
 
+test("introduces itself as Zee and answers team/founder questions", () => {
+  const hiEn = matchAgencyAnswer("Hello!", homeEn, homeHu, "en");
+  expect(hiEn.text).toContain("Zee");
+  expect(hiEn.text).not.toMatch(/not a person/i);
+
+  const hiHu = matchAgencyAnswer("Szia!", homeEn, homeHu, "hu");
+  expect(hiHu.text).toContain("Zee");
+
+  const teamEn = matchAgencyAnswer("Who is behind Zen Automation?", homeEn, homeHu, "en");
+  expect(teamEn.text).toContain("Kirtan Ramwani");
+  expect(teamEn.text).toContain("Umer Shehzad");
+  expect(teamEn.person).toBe(false);
+
+  const teamHu = matchAgencyAnswer("Kik állnak a csapat mögött?", homeEn, homeHu, "hu");
+  expect(teamHu.text).toContain("Kirtan Ramwani");
+  expect(teamHu.text).toContain("Umer Shehzad");
+  expect(teamHu.person).toBe(false);
+});
+
 test("keeps signed multi-turn history and enforces the 20-question limit", async () => {
   const first = await answerLocally({ history: [], signature: "", question: "What do you build?", language: "en" }, getContent, SECRET);
   expect("problem" in first).toBe(false);
