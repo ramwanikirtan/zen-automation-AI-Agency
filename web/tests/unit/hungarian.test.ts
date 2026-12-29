@@ -22,8 +22,11 @@ test("the ten services are in the order of the home page", () => {
   expect(Object.keys(serviceDetails)).toEqual(Object.keys(homeEn.services).slice(2));
 });
 
-test("the database step carries the same five questions", () => {
-  const sql = readFileSync(new URL("../../supabase/migrations/20261228180000_hungarian_questions.sql", import.meta.url), "utf8");
+test("the database steps carry all published English and Hungarian questions", () => {
+  const sql = [
+    readFileSync(new URL("../../supabase/migrations/20261228180000_hungarian_questions.sql", import.meta.url), "utf8"),
+    readFileSync(new URL("../../supabase/migrations/20261229120000_common_agency_faqs.sql", import.meta.url), "utf8"),
+  ].join("\n");
   homeHu.faq.items.forEach((item, i) => {
     for (const text of [homeEn.faq.items[i].question, item.question, item.answer]) expect(sql).toContain(`'${text}'`);
   });

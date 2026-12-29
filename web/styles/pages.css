@@ -112,6 +112,9 @@ html[lang=hu] .v1 dt{flex:none}
 .zchat .details{display:grid;grid-template-columns:1fr;gap:14px;margin-top:8px}
 .zchat .details textarea{min-height:90px}
 .zchat .details .agree{display:flex;gap:12px;align-items:flex-start;font-weight:400;line-height:1.4;cursor:pointer}.zchat .details .agree input{width:22px;min-height:22px;height:22px;margin:0;padding:0;flex:none;accent-color:var(--ink)}
+.zchat .prompts{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.zchat .prompts button{border:1px solid var(--line);border-radius:99px;background:var(--sand);color:var(--ink);font:inherit;font-size:14px;font-weight:500;line-height:1.25;padding:7px 12px;cursor:pointer;transition:background .15s}
+.zchat .prompts button:hover{background:var(--mist)}
 .zchat .outcome{font-weight:600}.zchat .outcome:empty{display:none}
 /* Only the icon on a phone, so it covers no text. Screen readers use the label of the button. */
 @media(max-width:600px){.zchat .ask{width:56px;height:56px;padding:0;justify-content:center}.zchat .ask svg{width:26px}.zchat .ask span{display:none}.zchat dialog{inset:0;width:100%;height:100dvh;border-radius:0}}

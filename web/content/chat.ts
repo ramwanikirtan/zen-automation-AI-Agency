@@ -56,4 +56,8 @@ export const NO_CONSENT: Text = {
   en: "Please tick the box first. Without it we may not save your details.",
   hu: "Kérjük, először jelölje be a négyzetet. Enélkül nem menthetjük el az adatait.",
 };
+export const chatPrompts: Record<"en" | "hu", string[]> = {
+  en: ["What do you build?", "What does it cost?", "Do we change our tools?", "What if the AI is unsure?"],
+  hu: ["Mit építenek?", "Mennyibe kerül?", "Kell új eszköz?", "Ha bizonytalan az AI?"],
+};
 export type ChatLeadResult = SubmitResult | "noConsent";

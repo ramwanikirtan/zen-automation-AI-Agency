@@ -348,6 +348,36 @@ export const homeHu: HomeContent = {
         question: "Hol tároljuk az adatokat?",
         answer: "A tervben felsorolunk minden szolgáltatást, amely az adataihoz hozzáférne, így még az építés előtt jóváhagyhatja.",
       },
+      {
+        question: "Mit épít valójában egy AI-automatizálási ügynökség?",
+        answer:
+          "Gyakorlatias munkafolyamatokat és AI-ügynököket építünk az ismétlődő feladatokra – érdeklődők megválaszolása, időpontfoglalás, CRM-frissítés, ügyfélszolgálat, értékelések, e-mailek, számlák, riportok és egyedi folyamatok –, hogy a csapata kevesebb időt töltsön adminisztrációval.",
+      },
+      {
+        question: "Kell műszaki csapat a működtetéshez?",
+        answer:
+          "Nem. Mindent beállítunk, együtt leteszteljük, és egyszerű, érthető kezelést adunk át. Ha változnak a folyamatai vagy az eszközei, együtt módosítjuk.",
+      },
+      {
+        question: "Nem lesz robotikus az AI, és nem hibázik az ügyfelekkel?",
+        answer:
+          "Élesítés előtt Ön hagyja jóvá a hangnemet, a szabályokat és azokat az adatokat, amelyekből válaszolhat. Az ajánlatok, panaszok és kivételek mindig megállnak egy embernél.",
+      },
+      {
+        question: "Elkezdhetjük egyetlen kis automatizálással is?",
+        answer:
+          "Igen. A legtöbb csapat egyetlen visszatérő, időrabló feladattal kezd, meggyőződik róla, hogy jól működik, és csak ott bővít, ahol valóban megéri.",
+      },
+      {
+        question: "Tudnak az automatizálások angolul és magyarul is működni?",
+        answer:
+          "Igen. A válaszok, chatasszisztensek, emlékeztetők és utánkövetések angolul, magyarul vagy mindkét nyelven is működhetnek, az ügyfél nyelvéhez igazodva.",
+      },
+      {
+        question: "Vannak hosszú távú szerződések vagy kötöttségek?",
+        answer:
+          "Nincsenek. Minden projekt írásos tervvel és fix árral indul, a fiókjai, az adatai és a folyamatai pedig Önnél maradnak.",
+      },
     ],
   },
   contact: {

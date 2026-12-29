@@ -1,6 +1,9 @@
 import { answerQuestion } from "@/lib/chat/answer";
+import { answerLocally } from "@/lib/chat/local-answer";
+import { chosenModel } from "@/lib/chat/models";
 import type { ChatResult } from "@/lib/chat/schema";
 import { liveChatTools } from "@/lib/chat/tools";
+import { getHome } from "@/lib/content";
 import { visitorAddress } from "@/lib/rate-limit";
 
 export const maxDuration = 40;
@@ -18,5 +21,8 @@ export async function POST(request: Request) {
   } catch {
     return answer({ problem: "invalid" });
   }
-  return answer(await answerQuestion(body, await visitorAddress(), liveChatTools()));
+  if (chosenModel() && process.env.RATE_LIMIT_SALT) {
+    return answer(await answerQuestion(body, await visitorAddress(), liveChatTools()));
+  }
+  return answer(await answerLocally(body, getHome, process.env.RATE_LIMIT_SALT || "zen-local-chat-preview"));
 }

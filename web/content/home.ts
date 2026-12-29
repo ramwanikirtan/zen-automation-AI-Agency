@@ -396,6 +396,36 @@ export const homeEn = {
         answer:
           "We list every service that would touch your data in the plan, so you can approve it before we build.",
       },
+      {
+        question: "What does an AI automation agency actually build?",
+        answer:
+          "We build practical workflows and AI agents for recurring work—lead replies, booking, CRM updates, support, reviews, email sorting, invoices, reporting and custom jobs—so your team spends less time on routine admin.",
+      },
+      {
+        question: "Do we need technical staff to run it?",
+        answer:
+          "No. We set everything up, test it with you and leave simple controls in plain language. When your process or tools change, we adjust it with you.",
+      },
+      {
+        question: "Will the AI sound robotic or make mistakes with customers?",
+        answer:
+          "You approve the tone, rules and facts it may answer from before anything goes live. Quotes, complaints and unusual requests always stop for a person.",
+      },
+      {
+        question: "Can we start with just one small automation?",
+        answer:
+          "Yes. Most teams start with one recurring task that costs hours every week, verify that it works smoothly and expand only where it clearly pays off.",
+      },
+      {
+        question: "Can the automations work in both English and Hungarian?",
+        answer:
+          "Yes. Replies, chat assistants, reminders and follow-ups can run in English, Hungarian or both, matching the language each customer uses.",
+      },
+      {
+        question: "Are there long-term contracts or lock-ins?",
+        answer:
+          "No. Every project has a written scope and a fixed price before we begin, and your accounts, data and workflows stay yours.",
+      },
     ] as Question[],
   },
   contact: {

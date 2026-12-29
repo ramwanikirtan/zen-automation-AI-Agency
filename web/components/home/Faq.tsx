@@ -8,7 +8,7 @@ export function Faq({ content }: { content: HomeContent["faq"] }) {
         <h2>{content.title}</h2>
         <div>
           {content.items.map((item, i) => (
-            <details open={i === 0} key={item.question}>
+            <details open={i === 0} data-added={i >= 5 ? "" : undefined} key={item.question}>
               <summary>{item.question}<Icon name="plus" /></summary>
               <p>{item.answer}</p>
             </details>

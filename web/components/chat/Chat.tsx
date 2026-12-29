@@ -4,7 +4,7 @@ import { useActionState, useEffect, useRef, useState, type FormEvent, type Keybo
 import { flushSync } from "react-dom";
 import { sendChatLead, type ChatLeadState } from "@/app/actions/chat-lead";
 import { Icon } from "@/components/home/Icon";
-import { chat as words, chatProblems, NO_CONSENT } from "@/content/chat";
+import { chat as words, chatProblems, chatPrompts, NO_CONSENT } from "@/content/chat";
 import type { HomeContent } from "@/content/home";
 import { path, type Language } from "@/content/site";
 import { MAX_QUESTION, type ChatMessage, type ChatProblem, type ChatResult } from "@/lib/chat/schema";
@@ -51,9 +51,9 @@ export function Chat({ language, contact }: { language: Language; contact: Conta
     input.current?.focus();
   }
 
-  async function ask(event?: FormEvent) {
+  async function ask(event?: FormEvent, preset?: string) {
     event?.preventDefault();
-    const question = draft.trim();
+    const question = (preset ?? draft).trim();
     if (!question || asking) return;
     setAsking(question);
     setDraft("");
@@ -107,6 +107,13 @@ export function Chat({ language, contact }: { language: Language; contact: Conta
           <>
             <div className="log" ref={log} role="log" tabIndex={0} aria-label={t("title")}>
               <p className="ai">{t("hello")}</p>
+              {chat.history.length === 0 && !asking && !problem && (
+                <div className="prompts">
+                  {chatPrompts[language].map((prompt) => (
+                    <button type="button" key={prompt} onClick={() => ask(undefined, prompt)}>{prompt}</button>
+                  ))}
+                </div>
+              )}
               {chat.history.map(({ role, content }, i) => (
                 <p className={role === "user" ? "me" : "ai"} key={i}><span className="who">{t(role === "user" ? "you" : "ai")} </span>{content}</p>
               ))}
