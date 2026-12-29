@@ -317,11 +317,13 @@ export const homeHu: HomeContent = {
         name: "Kirtan Ramwani",
         role: "Ügyvezető és alapító · Informatikus diplomás · AI-automatizálási tervező",
         quote: "„Azért indítottuk a Zen Automationt, mert a jó csapatok estéit nem viheti el az ismétlődő adminisztráció. Informatikus diplomásként olyan megbízható AI-ügynököket építünk, amelyek csendben elvégzik a rutinmunkát a már használt eszközeiben.”",
+        photo: "/team/kirtan-ramwani-v2.jpg",
       },
       {
         name: "Umer Shehzad",
         role: "Társalapító · Informatikus diplomás · AI- és munkafolyamat-automatizálási szakértő",
         quote: "„A jó automatizálás nyugodt működést ad: gyors válaszokat, tiszta integrációkat és világos emberi átadást, így semmi sem csúszik el.”",
+        photo: "/team/umer-shehzad.jpg",
       },
       {
         name: "Munkafolyamat- és API-mérnökség",

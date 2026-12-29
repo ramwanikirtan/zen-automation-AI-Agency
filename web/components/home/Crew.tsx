@@ -46,7 +46,7 @@ export function Crew({ content }: { content: HomeContent["team"] }) {
             <article className={i ? "" : "big"} key={i}>
               <div className="pic" style={vars({ "--b": colours.background })}>
                 {person.photo ? (
-                  <Image src={person.photo} alt="" fill sizes="(max-width: 940px) 100vw, 640px" style={{ objectFit: "cover" }} />
+                  <Image src={person.photo} alt="" fill sizes="(max-width: 940px) 100vw, 640px" style={{ objectFit: "cover", objectPosition: i === 0 ? "50% 100%" : "50% 20%" }} />
                 ) : (
                   <>
                     <Portrait colours={colours} bend={(i % COLOURS.length) - 2} />

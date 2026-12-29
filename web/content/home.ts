@@ -176,11 +176,13 @@ const team: TeamMember[] = [
     name: "Kirtan Ramwani",
     role: "CEO & Founder · Computer Science Graduate · AI Automation Architect",
     quote: "“We started Zen Automation because great teams shouldn’t lose their evenings to repetitive admin. As computer science graduates, we build reliable AI agents that quietly handle the busywork inside the tools you already use.”",
+    photo: "/team/kirtan-ramwani-v2.jpg",
   },
   {
     name: "Umer Shehzad",
     role: "Co-Founder · Computer Science Graduate · AI & Workflow Automation Specialist",
     quote: "“Good automation feels calm—fast replies, clean integrations and clear human handoffs so nothing ever slips through the cracks.”",
+    photo: "/team/umer-shehzad.jpg",
   },
   {
     name: "Workflow & API Engineering",
